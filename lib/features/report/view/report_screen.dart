@@ -39,27 +39,30 @@ class ReportScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          DropdownButtonFormField<String>(
-            initialValue: vm.selectedMonthKey,
-            decoration: InputDecoration(labelText: l10n.selectMonthLabel),
-            items: monthKeys
-                .map((k) => DropdownMenuItem(value: k, child: Text(k)))
-                .toList(),
-            onChanged: (v) {
-              if (v != null) vm.selectMonth(v);
+          SizedBox(height: 42.spMin, child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: monthKeys.length,
+            separatorBuilder: (_, __) => SizedBox(width: 8.spMin),
+            itemBuilder: (context, index) {
+              final key = monthKeys[index];
+              final selected = key == vm.selectedMonthKey;
+              final date = DateTime(int.parse(key.substring(0, 4)), int.parse(key.substring(5, 7)));
+              return ChoiceChip(label: Text(DateFormat('MMM yyyy').format(date)), selected: selected, onSelected: (_) => vm.selectMonth(key), selectedColor: const Color(0xFF10B981), labelStyle: tsS12W600.copyWith(color: selected ? Colors.white : brand.onSurfaceVariant));
             },
-          ),
+          )),
           SizedBox(height: AppSpacing.lg.spMin),
           if (data != null)
             AppCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '${l10n.reportPreviewTitle} (${data.monthKey})',
+                  Row(children: [Container(width: 30.spMin, height: 30.spMin, decoration: BoxDecoration(color: const Color(0xFF10B981), borderRadius: BorderRadius.circular(9.spMin)), child: Icon(Icons.account_balance_wallet_outlined, size: 18.spMin, color: Colors.white)), SizedBox(width: 8.spMin), Text('SALARY PLANNER', style: tsS12W600.copyWith(color: brand.onSurfaceVariant, letterSpacing: 1.2))]),
+                  SizedBox(height: 12.spMin),
+                  Text('${DateFormat('MMMM yyyy').format(DateTime(int.parse(data.monthKey.substring(0, 4)), int.parse(data.monthKey.substring(5, 7))))} Report',
                     style: tsS16W600.copyWith(color: brand.onSurface),
                   ),
                   SizedBox(height: AppSpacing.md.spMin),
+                  Container(padding: EdgeInsets.all(16.spMin), decoration: BoxDecoration(color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFF1F5F9) : const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(16.spMin)), child: Column(children: [
                   _PreviewRow(
                     label: l10n.monthlyTakeHomeLabel,
                     paise: data.worksheet.takeHomePaise,
@@ -79,6 +82,9 @@ class ReportScreen extends StatelessWidget {
                     label: l10n.flexibleLabel,
                     paise: data.worksheet.flexiblePaise,
                   ),
+                  SizedBox(height: 10.spMin),
+                  ClipRRect(borderRadius: BorderRadius.circular(99.spMin), child: SizedBox(height: 7.spMin, child: Row(children: [Expanded(flex: 52, child: Container(color: const Color(0xFF6366F1))), Expanded(flex: 24, child: Container(color: const Color(0xFF10B981))), Expanded(flex: 24, child: Container(color: const Color(0xFFF59E0B)))]))),
+                  ])),
                   Divider(height: AppSpacing.xl.spMin),
                   Text(
                     '${l10n.upcomingBillsTitle}: ${data.worksheet.bills.length} '
@@ -89,7 +95,8 @@ class ReportScreen extends StatelessWidget {
               ),
             ),
           SizedBox(height: AppSpacing.lg.spMin),
-          FilledButton.icon(
+          if (vm.status == ReportStatus.generating) AppCard(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [SizedBox(width: 34.spMin, height: 34.spMin, child: const CircularProgressIndicator()), SizedBox(width: 12.spMin), Text('Preparing your report…', style: tsS14W600.copyWith(color: brand.onSurface))])),
+          if (vm.status != ReportStatus.generating && vm.status != ReportStatus.success) FilledButton.icon(
             onPressed: vm.status == ReportStatus.generating
                 ? null
                 : vm.generateReport,
@@ -121,10 +128,10 @@ class ReportScreen extends StatelessWidget {
                 ? Padding(
                     key: const ValueKey('report_actions'),
                     padding: EdgeInsets.only(top: AppSpacing.md.spMin),
-                    child: Row(
+                    child: Column(children: [AppCard(child: Row(children: [Icon(Icons.check_circle, color: const Color(0xFF10B981), size: 24.spMin), SizedBox(width: 8.spMin), Expanded(child: Text('Saved as salary-report-${vm.selectedMonthKey}.pdf', style: tsS12W600.copyWith(color: brand.onSurface)))])), SizedBox(height: 10.spMin), Row(
                       children: [
                         Expanded(
-                          child: OutlinedButton.icon(
+                          child: FilledButton.icon(
                             onPressed: () async {
                               final path = await vm.savePdfToDevice();
                               if (path != null && context.mounted) {
@@ -167,7 +174,7 @@ class ReportScreen extends StatelessWidget {
                           ),
                         ),
                       ],
-                    ),
+                    )]),
                   )
                 : const SizedBox.shrink(),
           ),
