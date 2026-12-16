@@ -56,6 +56,12 @@ class AppTheme {
           ),
         ),
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        elevation: 1,
+        indicatorColor: colorScheme.secondaryContainer,
+        labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
+        surfaceTintColor: colorScheme.surfaceTint,
+      ),
       extensions: const <ThemeExtension<dynamic>>[tokens],
     );
   }
@@ -108,6 +114,12 @@ class AppTheme {
             borderRadius: BorderRadius.circular(AppRadius.md.spMin),
           ),
         ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        elevation: 1,
+        indicatorColor: colorScheme.secondaryContainer,
+        labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
+        surfaceTintColor: colorScheme.surfaceTint,
       ),
       extensions: const <ThemeExtension<dynamic>>[tokens],
     );

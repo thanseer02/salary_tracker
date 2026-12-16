@@ -76,13 +76,19 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Text('Worksheet',
+                      style: tsS22W700.copyWith(color: brand.onSurface)),
+                  SizedBox(height: 4.spMin),
+                  Text('Give every rupee a job',
+                      style: tsS12W400.copyWith(color: brand.onSurfaceVariant)),
+                  SizedBox(height: 12.spMin),
                   _MonthSelector(
                     selectedMonthKey: vm.selectedMonthKey,
                     onChanged: (key) => vm.load(key),
                   ),
                   SizedBox(height: 12.spMin),
                   _BalanceHero(worksheet: ws),
-                  SizedBox(height: 12.spMin),
+                  SizedBox(height: 24.spMin),
                   LayoutBuilder(builder: (context, constraints) {
                     final cards = <Widget>[
                       _AmountCard(
@@ -98,7 +104,7 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
                           controller: _essentialsController,
                           onChanged: vm.updateEssentials)
                     ];
-                    if (constraints.maxWidth < 340.spMin) {
+                    if (constraints.maxWidth < 390.spMin) {
                       return Column(children: [
                         for (final card in cards)
                           Padding(
@@ -128,7 +134,7 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
                           controller: _flexibleController,
                           onChanged: vm.updateFlexible)
                     ];
-                    if (constraints.maxWidth < 340.spMin) {
+                    if (constraints.maxWidth < 390.spMin) {
                       return Column(children: [
                         for (final card in cards)
                           Padding(
@@ -389,17 +395,30 @@ class _BalanceHero extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(18.spMin),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('LEFT TO ASSIGN',
+              style: tsS12W600.copyWith(
+                  color: brand.onSurfaceVariant, letterSpacing: 1.2)),
+          SizedBox(height: 4.spMin),
           Row(children: [
             Expanded(
-                child: Text(
-                    balanced
-                        ? '₹0 left to assign'
-                        : CurrencyFormatter.formatPaise(
-                                worksheet.balancePaise.abs()) +
-                            (worksheet.isOverBudget
-                                ? ' over budget'
-                                : ' left to assign'),
-                    style: tsS22W700.copyWith(color: brand.onSurface))),
+                child: TweenAnimationBuilder<double>(
+                    tween: Tween(
+                        begin: 0, end: worksheet.balancePaise.abs() / 100.0),
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 300),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, value, _) => Text(
+                        balanced
+                            ? '₹0'
+                            : '${CurrencyFormatter.symbol}${NumberFormat('#,##,##0').format(value.round())}${worksheet.isOverBudget ? ' over' : ''}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium
+                            ?.copyWith(
+                                fontSize: 36.spMin,
+                                fontWeight: FontWeight.w800,
+                                color: brand.onSurface)))),
             Container(
                 width: 34.spMin,
                 height: 34.spMin,
