@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/currency_formatter.dart';
 import '../../../core/widgets/donut_split_chart.dart';
-import '../../../core/widgets/money_text.dart';
 import '../../../utils/brand_colors.dart';
 import '../../../utils/styles.dart';
 import '../../../widgets/disclaimer_card.dart';

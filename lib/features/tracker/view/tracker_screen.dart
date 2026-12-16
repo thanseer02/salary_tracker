@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -67,7 +67,7 @@ class _TrackerScreenState extends State<TrackerScreen> {
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<int>(
-                          value: tracker.startMonth,
+                          initialValue: tracker.startMonth,
                           decoration: InputDecoration(
                             labelText: l10n.startMonthLabel,
                           ),
@@ -235,7 +235,7 @@ class _TrackerTable extends StatelessWidget {
               return Container(
                 padding: EdgeInsets.symmetric(vertical: 6.spMin),
                 color: isMissed
-                    ? brand.danger.withOpacity(0.06)
+                    ? brand.danger.withValues(alpha: 0.06)
                     : Colors.transparent,
                 child: Row(
                   children: [

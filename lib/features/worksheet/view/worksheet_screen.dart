@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -374,7 +374,7 @@ class _MonthSelector extends StatelessWidget {
     }
 
     return DropdownButtonFormField<String>(
-      value: selectedMonthKey,
+      initialValue: selectedMonthKey,
       decoration: InputDecoration(labelText: l10n.selectMonthLabel),
       items: keys
           .map((k) => DropdownMenuItem(value: k, child: Text(k)))
@@ -417,7 +417,7 @@ class _BalanceCheckCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(14.spMin),
       decoration: BoxDecoration(
-        color: accentColor.withOpacity(0.1),
+        color: accentColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12.spMin),
         border: Border.all(color: accentColor),
       ),
