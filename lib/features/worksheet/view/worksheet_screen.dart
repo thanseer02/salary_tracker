@@ -71,7 +71,8 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
       child: ws == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(16.spMin, 8.spMin, 16.spMin, 24.spMin),
+              padding:
+                  EdgeInsets.fromLTRB(16.spMin, 8.spMin, 16.spMin, 24.spMin),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -82,56 +83,67 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
                   SizedBox(height: 12.spMin),
                   _BalanceHero(worksheet: ws),
                   SizedBox(height: 12.spMin),
-                  Row(children: [Expanded(child: _AmountCard(label: l10n.monthlyTakeHomeLabel, icon: Icons.account_balance_wallet_outlined, color: const Color(0xFF10B981), controller: _incomeController, onChanged: vm.updateTakeHome)), SizedBox(width: 10.spMin), Expanded(child: _AmountCard(label: l10n.essentialsBillsDebtLabel, icon: Icons.home_work_outlined, color: const Color(0xFF6366F1), controller: _essentialsController, onChanged: vm.updateEssentials))]),
+                  LayoutBuilder(builder: (context, constraints) {
+                    final cards = <Widget>[
+                      _AmountCard(
+                          label: l10n.monthlyTakeHomeLabel,
+                          icon: Icons.account_balance_wallet_outlined,
+                          color: const Color(0xFF10B981),
+                          controller: _incomeController,
+                          onChanged: vm.updateTakeHome),
+                      _AmountCard(
+                          label: l10n.essentialsBillsDebtLabel,
+                          icon: Icons.home_work_outlined,
+                          color: const Color(0xFF6366F1),
+                          controller: _essentialsController,
+                          onChanged: vm.updateEssentials)
+                    ];
+                    if (constraints.maxWidth < 340.spMin) {
+                      return Column(children: [
+                        for (final card in cards)
+                          Padding(
+                              padding: EdgeInsets.only(bottom: 8.spMin),
+                              child: card)
+                      ]);
+                    }
+                    return Row(children: [
+                      Expanded(child: cards.first),
+                      SizedBox(width: 10.spMin),
+                      Expanded(child: cards.last)
+                    ]);
+                  }),
                   SizedBox(height: 10.spMin),
-                  Row(children: [Expanded(child: _AmountCard(label: l10n.plannedSavingsLabel, icon: Icons.savings_outlined, color: const Color(0xFF10B981), controller: _savingsController, onChanged: vm.updatePlannedSavings)), SizedBox(width: 10.spMin), Expanded(child: _AmountCard(label: l10n.flexibleSpendingLabel, icon: Icons.local_cafe_outlined, color: const Color(0xFFF59E0B), controller: _flexibleController, onChanged: vm.updateFlexible))]),
+                  LayoutBuilder(builder: (context, constraints) {
+                    final cards = <Widget>[
+                      _AmountCard(
+                          label: l10n.plannedSavingsLabel,
+                          icon: Icons.savings_outlined,
+                          color: const Color(0xFF10B981),
+                          controller: _savingsController,
+                          onChanged: vm.updatePlannedSavings),
+                      _AmountCard(
+                          label: l10n.flexibleSpendingLabel,
+                          icon: Icons.local_cafe_outlined,
+                          color: const Color(0xFFF59E0B),
+                          controller: _flexibleController,
+                          onChanged: vm.updateFlexible)
+                    ];
+                    if (constraints.maxWidth < 340.spMin) {
+                      return Column(children: [
+                        for (final card in cards)
+                          Padding(
+                              padding: EdgeInsets.only(bottom: 8.spMin),
+                              child: card)
+                      ]);
+                    }
+                    return Row(children: [
+                      Expanded(child: cards.first),
+                      SizedBox(width: 10.spMin),
+                      Expanded(child: cards.last)
+                    ]);
+                  }),
                   SizedBox(height: 12.spMin),
                   _EquationStrip(worksheet: ws),
-                  /* removed legacy single-column amount fields */
-                  /* TextField(
-                    controller: _incomeController,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: l10n.monthlyTakeHomeLabel,
-                      prefixText: '₹ ',
-                    ),
-                    onChanged: vm.updateTakeHome,
-                  ), */
-                  /* TextField(
-                  SizedBox(height: 12.spMin),
-                  TextField(
-                    controller: _essentialsController,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: l10n.essentialsBillsDebtLabel,
-                      prefixText: '₹ ',
-                    ),
-                    onChanged: vm.updateEssentials,
-                  ), */
-                  /* TextField(
-                  SizedBox(height: 12.spMin),
-                  TextField(
-                    controller: _savingsController,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: l10n.plannedSavingsLabel,
-                      prefixText: '₹ ',
-                    ),
-                    onChanged: vm.updatePlannedSavings,
-                  ), */
-                  /* TextField(
-                  SizedBox(height: 12.spMin),
-                  TextField(
-                    controller: _flexibleController,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: l10n.flexibleSpendingLabel,
-                      prefixText: '₹ ',
-                    ),
-                    onChanged: vm.updateFlexible,
-                  ), */
-                  SizedBox(height: 16.spMin),
-                  //_BalanceCheckCard(worksheet: ws),
                   SizedBox(height: 16.spMin),
                   Card(
                     child: Padding(
@@ -144,7 +156,8 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
                             children: [
                               Text(
                                 l10n.upcomingBillsTitle,
-                                style: tsS16W600.copyWith(color: brand.onSurface),
+                                style:
+                                    tsS16W600.copyWith(color: brand.onSurface),
                               ),
                               TextButton.icon(
                                 onPressed: () => _showBillDialog(context, vm),
@@ -376,13 +389,65 @@ class _BalanceHero extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(18.spMin),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [Expanded(child: Text(balanced ? '₹0 left to assign' : CurrencyFormatter.formatPaise(worksheet.balancePaise.abs()) + (worksheet.isOverBudget ? ' over budget' : ' left to assign'), style: tsS22W700.copyWith(color: brand.onSurface))), Container(width: 34.spMin, height: 34.spMin, decoration: BoxDecoration(color: brand.success.withOpacity(0.14), shape: BoxShape.circle), child: Icon(balanced ? Icons.check_rounded : Icons.pending_outlined, color: brand.success, size: 20.spMin))]),
+          Row(children: [
+            Expanded(
+                child: Text(
+                    balanced
+                        ? '₹0 left to assign'
+                        : CurrencyFormatter.formatPaise(
+                                worksheet.balancePaise.abs()) +
+                            (worksheet.isOverBudget
+                                ? ' over budget'
+                                : ' left to assign'),
+                    style: tsS22W700.copyWith(color: brand.onSurface))),
+            Container(
+                width: 34.spMin,
+                height: 34.spMin,
+                decoration: BoxDecoration(
+                    color: brand.success.withOpacity(0.14),
+                    shape: BoxShape.circle),
+                child: Icon(
+                    balanced ? Icons.check_rounded : Icons.pending_outlined,
+                    color: brand.success,
+                    size: 20.spMin))
+          ]),
           SizedBox(height: 4.spMin),
-          Text(balanced ? 'Every rupee has a purpose' : 'Adjust your plan to balance the month', style: tsS12W400.copyWith(color: brand.onSurfaceVariant)),
+          Text(
+              balanced
+                  ? 'Every rupee has a purpose'
+                  : 'Adjust your plan to balance the month',
+              style: tsS12W400.copyWith(color: brand.onSurfaceVariant)),
           SizedBox(height: 16.spMin),
-          ClipRRect(borderRadius: BorderRadius.circular(999.spMin), child: SizedBox(height: 9.spMin, child: Row(children: [Expanded(flex: worksheet.takeHomePaise == 0 ? 1 : worksheet.essentialsPaise.clamp(0, worksheet.takeHomePaise), child: Container(color: AppColors.essentials)), Expanded(flex: worksheet.takeHomePaise == 0 ? 1 : worksheet.plannedSavingsPaise.clamp(0, worksheet.takeHomePaise), child: Container(color: AppColors.savings)), Expanded(flex: worksheet.takeHomePaise == 0 ? 1 : worksheet.flexiblePaise.clamp(0, worksheet.takeHomePaise), child: Container(color: AppColors.flexible))]))),
+          ClipRRect(
+              borderRadius: BorderRadius.circular(999.spMin),
+              child: SizedBox(
+                  height: 9.spMin,
+                  child: Row(children: [
+                    Expanded(
+                        flex: worksheet.takeHomePaise == 0
+                            ? 1
+                            : worksheet.essentialsPaise
+                                .clamp(0, worksheet.takeHomePaise)
+                                .toInt(),
+                        child: Container(color: AppColors.essentials)),
+                    Expanded(
+                        flex: worksheet.takeHomePaise == 0
+                            ? 1
+                            : worksheet.plannedSavingsPaise
+                                .clamp(0, worksheet.takeHomePaise)
+                                .toInt(),
+                        child: Container(color: AppColors.savings)),
+                    Expanded(
+                        flex: worksheet.takeHomePaise == 0
+                            ? 1
+                            : worksheet.flexiblePaise
+                                .clamp(0, worksheet.takeHomePaise)
+                                .toInt(),
+                        child: Container(color: AppColors.flexible))
+                  ]))),
           SizedBox(height: 8.spMin),
-          Text('Essentials     Savings     Flexible', style: tsS12W400.copyWith(color: brand.onSurfaceVariant)),
+          Text('Essentials     Savings     Flexible',
+              style: tsS12W400.copyWith(color: brand.onSurfaceVariant)),
         ]),
       ),
     );
@@ -390,7 +455,12 @@ class _BalanceHero extends StatelessWidget {
 }
 
 class _AmountCard extends StatelessWidget {
-  const _AmountCard({required this.label, required this.icon, required this.color, required this.controller, required this.onChanged});
+  const _AmountCard(
+      {required this.label,
+      required this.icon,
+      required this.color,
+      required this.controller,
+      required this.onChanged});
   final String label;
   final IconData icon;
   final Color color;
@@ -398,11 +468,38 @@ class _AmountCard extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   @override
-  Widget build(BuildContext context) => Card(child: Padding(padding: EdgeInsets.all(12.spMin), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Row(children: [Container(width: 30.spMin, height: 30.spMin, decoration: BoxDecoration(color: color.withOpacity(0.14), borderRadius: BorderRadius.circular(9.spMin)), child: Icon(icon, color: color, size: 17.spMin)), SizedBox(width: 7.spMin), Expanded(child: Text(label, maxLines: 2, style: tsS12W600.copyWith(color: context.brand.onSurfaceVariant)))]),
-    SizedBox(height: 8.spMin),
-    TextField(controller: controller, keyboardType: TextInputType.number, style: tsS18W700.copyWith(color: context.brand.onSurface), decoration: const InputDecoration(prefixText: '₹ ', isDense: true, contentPadding: EdgeInsets.zero, border: InputBorder.none), onChanged: onChanged),
-  ])));
+  Widget build(BuildContext context) => Card(
+      child: Padding(
+          padding: EdgeInsets.all(12.spMin),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Container(
+                  width: 30.spMin,
+                  height: 30.spMin,
+                  decoration: BoxDecoration(
+                      color: color.withOpacity(0.14),
+                      borderRadius: BorderRadius.circular(9.spMin)),
+                  child: Icon(icon, color: color, size: 17.spMin)),
+              SizedBox(width: 7.spMin),
+              Expanded(
+                  child: Text(label,
+                      maxLines: 2,
+                      style: tsS12W600.copyWith(
+                          color: context.brand.onSurfaceVariant)))
+            ]),
+            SizedBox(height: 8.spMin),
+            TextField(
+                controller: controller,
+                keyboardType: TextInputType.number,
+                style: tsS18W700.copyWith(color: context.brand.onSurface),
+                decoration: const InputDecoration(
+                    prefixText: '₹ ',
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                    border: InputBorder.none),
+                onChanged: onChanged),
+          ])));
 }
 
 class _EquationStrip extends StatelessWidget {
@@ -411,8 +508,29 @@ class _EquationStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final muted = context.brand.onSurfaceVariant;
-    Widget pill(String text) => Container(padding: EdgeInsets.symmetric(horizontal: 7.spMin, vertical: 6.spMin), decoration: BoxDecoration(color: context.brand.surfaceContainer, borderRadius: BorderRadius.circular(8.spMin)), child: Text(text, style: tsS12W600.copyWith(color: context.brand.onSurface)));
-    return Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 5.spMin, runSpacing: 5.spMin, children: [pill('Income'), Text('−', style: tsS12W600.copyWith(color: muted)), pill('Essentials'), Text('−', style: tsS12W600.copyWith(color: muted)), pill('Savings'), Text('−', style: tsS12W600.copyWith(color: muted)), pill('Flexible'), Text('=', style: tsS12W600.copyWith(color: muted)), pill(CurrencyFormatter.formatPaise(worksheet.balancePaise))]);
+    Widget pill(String text) => Container(
+        padding: EdgeInsets.symmetric(horizontal: 7.spMin, vertical: 6.spMin),
+        decoration: BoxDecoration(
+            color: context.brand.surfaceContainer,
+            borderRadius: BorderRadius.circular(8.spMin)),
+        child: Text(text,
+            style: tsS12W600.copyWith(color: context.brand.onSurface)));
+    return Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 5.spMin,
+        runSpacing: 5.spMin,
+        children: [
+          pill('Income'),
+          Text('−', style: tsS12W600.copyWith(color: muted)),
+          pill('Essentials'),
+          Text('−', style: tsS12W600.copyWith(color: muted)),
+          pill('Savings'),
+          Text('−', style: tsS12W600.copyWith(color: muted)),
+          pill('Flexible'),
+          Text('=', style: tsS12W600.copyWith(color: muted)),
+          pill(CurrencyFormatter.formatPaise(worksheet.balancePaise))
+        ]);
   }
 }
 
@@ -440,64 +558,11 @@ class _MonthSelector extends StatelessWidget {
     return DropdownButtonFormField<String>(
       initialValue: selectedMonthKey,
       decoration: InputDecoration(labelText: l10n.selectMonthLabel),
-      items: keys
-          .map((k) => DropdownMenuItem(value: k, child: Text(k)))
-          .toList(),
+      items:
+          keys.map((k) => DropdownMenuItem(value: k, child: Text(k))).toList(),
       onChanged: (v) {
         if (v != null) onChanged(v);
       },
-    );
-  }
-}
-
-class _BalanceCheckCard extends StatelessWidget {
-  const _BalanceCheckCard({required this.worksheet});
-
-  final MonthlyWorksheet worksheet;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final brand = context.brand;
-    final balance = worksheet.balancePaise;
-
-    final Color accentColor;
-    final String statusText;
-    if (worksheet.isBalanced) {
-      accentColor = brand.success;
-      statusText = l10n.everyRupeeHasPurpose;
-    } else if (worksheet.isOverBudget) {
-      accentColor = brand.danger;
-      statusText = l10n.overBudgetAmount(
-        CurrencyFormatter.formatPaise(balance.abs()),
-      );
-    } else {
-      accentColor = brand.warning;
-      statusText = l10n.remainingAmount(
-        CurrencyFormatter.formatPaise(balance),
-      );
-    }
-
-    return Container(
-      padding: EdgeInsets.all(14.spMin),
-      decoration: BoxDecoration(
-        color: accentColor.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12.spMin),
-        border: Border.all(color: accentColor),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            l10n.balanceCheckTitle,
-            style: tsS14W600.copyWith(color: brand.onSurface),
-          ),
-          Text(
-            statusText,
-            style: tsS14W600.copyWith(color: accentColor),
-          ),
-        ],
-      ),
     );
   }
 }

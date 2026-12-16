@@ -4,18 +4,20 @@ class AppColors {
   const AppColors._();
 
   // Primary: deep emerald / teal
-  static const Color primaryLight = Color(0xFF0F766E);
-  static const Color primaryDark = Color(0xFF2DD4BF);
+  static const Color primaryLight = Color(0xFF10B981);
+  static const Color primaryDark = Color(0xFF10B981);
+  static const Color teal = Color(0xFF14B8A6);
 
   // Secondary: indigo
   static const Color secondaryLight = Color(0xFF4F46E5);
   static const Color secondaryDark = Color(0xFF818CF8);
 
   // Surfaces
-  static const Color bgLight = Color(0xFFF8FAFC);
+  static const Color bgLight = Color(0xFFF4F7FB);
   static const Color cardLight = Color(0xFFFFFFFF);
-  static const Color bgDark = Color(0xFF0B1220);
-  static const Color cardDark = Color(0xFF111A2E);
+  static const Color bgDark = Color(0xFF0A0F1E);
+  static const Color cardDark = Color(0xFF121A2F);
+  static const Color cardHighDark = Color(0xFF1A2440);
 
   // Text & Borders
   static const Color textPrimaryLight = Color(0xFF0F172A);
@@ -23,18 +25,18 @@ class AppColors {
   static const Color borderLight = Color(0xFFE2E8F0);
 
   static const Color textPrimaryDark = Color(0xFFF1F5F9);
-  static const Color textSecondaryDark = Color(0xFF94A3B8);
-  static const Color borderDark = Color(0xFF1E293B);
+  static const Color textSecondaryDark = Color(0xFF8B97AD);
+  static const Color borderDark = Color(0x14FFFFFF);
 
   // Bucket colors
-  static const Color essentials = Color(0xFF4F46E5);
-  static const Color savings = Color(0xFF16A34A);
+  static const Color essentials = Color(0xFF6366F1);
+  static const Color savings = Color(0xFF10B981);
   static const Color flexible = Color(0xFFF59E0B);
 
   // Semantic
-  static const Color success = Color(0xFF16A34A);
+  static const Color success = Color(0xFF22C55E);
   static const Color warning = Color(0xFFF59E0B);
-  static const Color error = Color(0xFFDC2626);
+  static const Color error = Color(0xFFEF4444);
 }
 
 @immutable
@@ -71,14 +73,14 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   );
 
   static const dark = AppThemeExtension(
-    essentials: AppColors.secondaryDark,
-    savings: Color(0xFF34D399),
+    essentials: AppColors.essentials,
+    savings: AppColors.savings,
     flexible: Color(0xFFFBBF24),
     success: Color(0xFF22C55E),
     warning: Color(0xFFFBBF24),
     error: Color(0xFFF87171),
     cardBorder: AppColors.borderDark,
-    surfaceSubtle: Color(0xFF1E293B),
+    surfaceSubtle: AppColors.cardHighDark,
   );
 
   @override

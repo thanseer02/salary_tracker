@@ -253,7 +253,7 @@ class _TrackerMonthCard extends StatelessWidget {
     final isMissed = entry.isMissed;
 
     return Card(
-      color: isMissed ? tokens.warning.withValues(alpha: 0.06) : null,
+      color: isMissed ? tokens.warning.withOpacity(0.06) : null,
       child: Padding(
         padding: EdgeInsets.all(AppSpacing.md.spMin),
         child: Column(
@@ -275,7 +275,7 @@ class _TrackerMonthCard extends StatelessWidget {
                           vertical: 2.spMin,
                         ),
                         decoration: BoxDecoration(
-                          color: tokens.warning.withValues(alpha: 0.16),
+                          color: tokens.warning.withOpacity(0.16),
                           borderRadius: BorderRadius.circular(999.spMin),
                         ),
                         child: Text(

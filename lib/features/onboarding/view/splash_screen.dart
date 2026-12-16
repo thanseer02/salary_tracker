@@ -56,7 +56,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: brand.primary.withValues(alpha: 0.28),
+                          color: brand.primary.withOpacity(0.28),
                           blurRadius: 32.spMin,
                           offset: Offset(0, 12.spMin),
                         ),

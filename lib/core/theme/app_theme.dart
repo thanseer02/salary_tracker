@@ -28,7 +28,7 @@ class AppTheme {
         color: AppColors.cardLight,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg.spMin),
+          borderRadius: BorderRadius.circular(AppRadius.xl.spMin),
           side: const BorderSide(color: AppColors.borderLight),
         ),
       ),
@@ -81,7 +81,7 @@ class AppTheme {
         color: AppColors.cardDark,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg.spMin),
+          borderRadius: BorderRadius.circular(AppRadius.xl.spMin),
           side: const BorderSide(color: AppColors.borderDark),
         ),
       ),
