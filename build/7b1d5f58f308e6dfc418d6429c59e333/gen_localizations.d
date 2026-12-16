@@ -1,0 +1,1 @@
+ /Users/tanseer/Documents/sl_tracker/lib/l10n/app_localizations_en.dart /Users/tanseer/Documents/sl_tracker/lib/l10n/app_localizations.dart:  /Users/tanseer/Documents/sl_tracker/l10n.yaml /Users/tanseer/Documents/sl_tracker/lib/l10n/app_en.arb

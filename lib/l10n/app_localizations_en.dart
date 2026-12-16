@@ -1,0 +1,232 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Salary Planner';
+
+  @override
+  String get navPlan => 'Plan';
+
+  @override
+  String get navTracker => 'Tracker';
+
+  @override
+  String get navWorksheet => 'Worksheet';
+
+  @override
+  String get salaryPlanTitle => 'Salary Plan';
+
+  @override
+  String get monthlyTakeHomeLabel => 'Monthly Take-Home Income';
+
+  @override
+  String get splitPercentagesTitle => 'Split Percentages';
+
+  @override
+  String get essentialsLabel => 'Essentials / Needs';
+
+  @override
+  String get savingsLabel => 'Savings';
+
+  @override
+  String get flexibleLabel => 'Flexible';
+
+  @override
+  String totalPercentageLabel(int percent) {
+    return 'Total: $percent%';
+  }
+
+  @override
+  String get percentageMustEqual100 => 'Percentages must total 100%';
+
+  @override
+  String get computedAmountsTitle => 'Monthly Breakdown';
+
+  @override
+  String get annualSavingsLabel => 'Annual Savings (12 months)';
+
+  @override
+  String get annualSavingsNote =>
+      'Regular savings total, not investment return';
+
+  @override
+  String get dailyFlexibleBudgetLabel => 'Daily Flexible Budget';
+
+  @override
+  String daysInMonthNote(int days) {
+    return 'Based on $days days in current month';
+  }
+
+  @override
+  String get realisticSavingsToggle =>
+      'Savings target not affordable? Set realistic amount';
+
+  @override
+  String get realisticSavingsLabel => 'Realistic Monthly Savings';
+
+  @override
+  String get savePlan => 'Save Plan';
+
+  @override
+  String get planSaved => 'Salary plan saved';
+
+  @override
+  String get trackerTitle => '12-Month Tracker';
+
+  @override
+  String get goalNameLabel => 'Goal Name';
+
+  @override
+  String get startMonthLabel => 'Start Month';
+
+  @override
+  String get monthlyTargetLabel => 'Monthly Target';
+
+  @override
+  String get annualTargetProgress => 'Annual Progress';
+
+  @override
+  String savedOfTarget(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String get missedMonthGuidance =>
+      'Update the plan instead of borrowing to meet a savings target.';
+
+  @override
+  String get colMonth => 'Month';
+
+  @override
+  String get colTarget => 'Target';
+
+  @override
+  String get colActual => 'Actual';
+
+  @override
+  String get colTotalSaved => 'Total Saved';
+
+  @override
+  String get missedBadge => 'Missed';
+
+  @override
+  String get saveTracker => 'Save Tracker';
+
+  @override
+  String get trackerSaved => 'Tracker saved';
+
+  @override
+  String get worksheetTitle => 'Monthly Worksheet';
+
+  @override
+  String get selectMonthLabel => 'Month';
+
+  @override
+  String get essentialsBillsDebtLabel => 'Essentials + Bills + Debt Payments';
+
+  @override
+  String get plannedSavingsLabel => 'Planned Savings';
+
+  @override
+  String get flexibleSpendingLabel => 'Flexible Spending';
+
+  @override
+  String get balanceCheckTitle => 'Live Balance Check';
+
+  @override
+  String get everyRupeeHasPurpose => 'Every rupee has a purpose';
+
+  @override
+  String remainingAmount(String amount) {
+    return 'Remaining: $amount';
+  }
+
+  @override
+  String overBudgetAmount(String amount) {
+    return 'Over by: $amount';
+  }
+
+  @override
+  String get upcomingBillsTitle => 'Upcoming Bills';
+
+  @override
+  String get addBill => 'Add Bill';
+
+  @override
+  String get editBill => 'Edit Bill';
+
+  @override
+  String get billNameLabel => 'Bill Name';
+
+  @override
+  String get billAmountLabel => 'Amount';
+
+  @override
+  String get billDueDateLabel => 'Due Date';
+
+  @override
+  String get markPaid => 'Paid';
+
+  @override
+  String get noBillsYet => 'No upcoming bills added yet.';
+
+  @override
+  String get spendingHabitLabel => 'One spending habit I will change';
+
+  @override
+  String get weeklyChecklistTitle => 'Weekly Review Checklist';
+
+  @override
+  String get checkTransactionsItem => 'Check transactions';
+
+  @override
+  String get updateSavingsItem => 'Update savings';
+
+  @override
+  String get noteUpcomingBillsItem => 'Note upcoming bills';
+
+  @override
+  String get saveWorksheet => 'Save Worksheet';
+
+  @override
+  String get worksheetSaved => 'Worksheet saved';
+
+  @override
+  String get disclaimerTitle => 'Planning Note';
+
+  @override
+  String get disclaimerBody =>
+      'Examples are illustrations, not guarantees. Your plan must fit your real income and obligations—never skip necessary expenses to match an example.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get emptyStateMessage =>
+      'Nothing here yet. Start by entering your details.';
+
+  @override
+  String get genericError => 'Something went wrong. Please try again.';
+
+  @override
+  String get toggleThemeTooltip => 'Toggle light/dark theme';
+}
