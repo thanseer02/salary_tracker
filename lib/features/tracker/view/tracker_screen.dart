@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/currency_formatter.dart';
+import '../../../core/widgets/animated_progress_ring.dart';
 import '../../../utils/brand_colors.dart';
 import '../../../utils/styles.dart';
 import '../../../widgets/disclaimer_card.dart';
@@ -108,30 +109,39 @@ class _TrackerScreenState extends State<TrackerScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                l10n.annualTargetProgress,
-                                style: tsS14W600.copyWith(color: brand.onSurface),
+                              AnimatedProgressRing(
+                                progress: tracker.progressRatio,
                               ),
-                              Text(
-                                l10n.savedOfTarget(
-                                  CurrencyFormatter.formatPaise(
-                                    tracker.totalSavedPaise,
-                                  ),
-                                  CurrencyFormatter.formatPaise(
-                                    tracker.annualTargetPaise,
-                                  ),
+                              SizedBox(width: 16.spMin),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.annualTargetProgress,
+                                      style: tsS14W600.copyWith(
+                                        color: brand.onSurface,
+                                      ),
+                                    ),
+                                    SizedBox(height: 4.spMin),
+                                    Text(
+                                      l10n.savedOfTarget(
+                                        CurrencyFormatter.formatPaise(
+                                          tracker.totalSavedPaise,
+                                        ),
+                                        CurrencyFormatter.formatPaise(
+                                          tracker.annualTargetPaise,
+                                        ),
+                                      ),
+                                      style: tsS12W600.copyWith(
+                                        color: brand.primary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                style: tsS12W600.copyWith(color: brand.primary),
                               ),
                             ],
-                          ),
-                          SizedBox(height: 8.spMin),
-                          LinearProgressIndicator(
-                            value: tracker.progressRatio,
-                            minHeight: 8.spMin,
-                            borderRadius: BorderRadius.circular(4.spMin),
                           ),
                           SizedBox(height: 10.spMin),
                           Text(

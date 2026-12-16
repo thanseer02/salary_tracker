@@ -5,7 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/constants/design_tokens.dart';
 import 'core/database/app_database.dart';
+import 'core/theme/app_theme.dart';
 import 'features/plan/data/salary_plan_data_source.dart';
 import 'features/plan/repository/salary_plan_repository.dart';
 import 'features/plan/view/salary_plan_screen.dart';
@@ -18,7 +20,6 @@ import 'features/worksheet/data/worksheet_data_source.dart';
 import 'features/worksheet/repository/worksheet_repository.dart';
 import 'features/worksheet/view/worksheet_screen.dart';
 import 'features/worksheet/viewmodel/worksheet_viewmodel.dart';
-import 'utils/app_theme.dart';
 import 'utils/routes.dart';
 import 'widgets/theme_provider.dart';
 
@@ -156,9 +157,14 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
+      body: AnimatedSwitcher(
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : AppDurations.fast,
+        child: KeyedSubtree(
+          key: ValueKey<int>(_currentIndex),
+          child: _screens[_currentIndex],
+        ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,

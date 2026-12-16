@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <!-- Wallet body -->
+  <rect x="232" y="340" width="560" height="380" rx="64" fill="none" stroke="#FFFFFF" stroke-width="44"/>
+  <!-- Upward growth arrow -->
+  <path d="M512 220 L512 460 M420 310 L512 216 L604 310" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coin clasp -->
+  <circle cx="676" cy="530" r="36" fill="#FFFFFF"/>
+</svg>

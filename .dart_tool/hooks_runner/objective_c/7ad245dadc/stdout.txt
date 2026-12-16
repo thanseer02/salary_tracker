@@ -1,56 +1,59 @@
 Running `(cd /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/; ANDROID_HOME=/Users/tanseer/Library/Android/sdk TMPDIR=/var/folders/kh/vqtj1mk91rn23fms0ymqn9700000gn/T/ PATH=/Users/tanseer/fvm/versions/3.50.0/bin:/Users/tanseer/.gemini/antigravity/bin:/Users/tanseer/.local/bin:/Users/tanseer/fvm/default/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/tanseer/Library/Android/sdk/platform-tools:/Users/tanseer/Library/Android/sdk/cmdline-tools/latest/bin USERPROFILE=/Users/tanseer HOME=/Users/tanseer /Users/tanseer/fvm/versions/3.50.0/bin/cache/dart-sdk/bin/dart --packages=/Users/tanseer/Documents/sl_tracker/.dart_tool/package_config.json /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/objective_c/7ad245dadc/hook.dill --config=/Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/objective_c/7ad245dadc/input.json )`.
-INFO: 2026-12-16 12:19:45.764793: Using compiler /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang from BuildInput.cCompiler.cc.
+INFO: 2026-12-16 12:23:54.022467: Using compiler /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang from BuildInput.cCompiler.cc.
 
-INFO: 2026-12-16 12:19:45.768012: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/include/dart_api_dl.c -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/include/dart_api_dl.c.o
+INFO: 2026-12-16 12:23:54.025768: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/include/dart_api_dl.c -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/include/dart_api_dl.c.o
 
-INFO: 2026-12-16 12:19:45.769031: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/objective_c.c -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.c.o
+INFO: 2026-12-16 12:23:54.026797: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/objective_c.c -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.c.o
 
-INFO: 2026-12-16 12:19:45.769187: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/input_stream_adapter.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/input_stream_adapter.m.o
+INFO: 2026-12-16 12:23:54.026964: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/input_stream_adapter.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/input_stream_adapter.m.o
 
-INFO: 2026-12-16 12:19:45.769295: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/objective_c.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.m.o
+INFO: 2026-12-16 12:23:54.027079: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/objective_c.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.m.o
 
-INFO: 2026-12-16 12:19:45.769404: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/observer.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/observer.m.o
+INFO: 2026-12-16 12:23:54.027184: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/observer.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/observer.m.o
 
+INFO: 2026-12-16 12:23:54.027347: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/ns_number.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/ns_number.m.o
 
+INFO: 2026-12-16 12:23:54.027512: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/protocol.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/protocol.m.o
 
-INFO: 2026-12-16 12:19:45.769697: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/objective_c_bindings_generated.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c_bindings_generated.m.o
+INFO: 2026-12-16 12:23:54.027633: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -x objective-c -fobjc-arc -c /Users/tanseer/.pub-cache/hosted/pub.dev/objective_c-9.6.4/src/objective_c_bindings_generated.m -fpic -gline-tables-only -I src -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c_bindings_generated.m.o
 
-INFO: 2026-12-16 12:19:46.028117: 
-INFO: 2026-12-16 12:19:46.028236: 
-INFO: 2026-12-16 12:19:46.028278: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/include/dart_api_dl.c.o
+INFO: 2026-12-16 12:23:54.399231: 
+INFO: 2026-12-16 12:23:54.399300: 
+INFO: 2026-12-16 12:23:54.399336: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/include/dart_api_dl.c.o
 
-INFO: 2026-12-16 12:19:46.028603: 
-INFO: 2026-12-16 12:19:46.028663: 
+INFO: 2026-12-16 12:23:54.399969: 
+INFO: 2026-12-16 12:23:54.399987: 
 
-INFO: 2026-12-16 12:19:46.028712: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/observer.m.o
+_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/observer.m.o
 
-INFO: 2026-12-16 12:19:46.029627: 
-INFO: 2026-12-16 12:19:46.029655: 
-INFO: 2026-12-16 12:19:46.029667: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/protocol.m.o
+INFO: 2026-12-16 12:23:54.400071: 
+INFO: 2026-12-16 12:23:54.400084: 
 
-INFO: 2026-12-16 12:19:46.029924: 
-INFO: 2026-12-16 12:19:46.029949: 
-INFO: 2026-12-16 12:19:46.029963: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.c.o
+_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/protocol.m.o
 
-INFO: 2026-12-16 12:19:46.296990: 
-INFO: 2026-12-16 12:19:46.297068: 
-INFO: 2026-12-16 12:19:46.297108: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/ns_number.m.o
+INFO: 2026-12-16 12:23:54.400252: 
+INFO: 2026-12-16 12:23:54.400266: 
+INFO: 2026-12-16 12:23:54.400276: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.c.o
 
-INFO: 2026-12-16 12:19:46.304575: 
-INFO: 2026-12-16 12:19:46.304605: 
-INFO: 2026-12-16 12:19:46.304615: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.m.o
+INFO: 2026-12-16 12:23:54.775005: 
+INFO: 2026-12-16 12:23:54.775043: 
+INFO: 2026-12-16 12:23:54.775057: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/ns_number.m.o
 
-INFO: 2026-12-16 12:19:46.313395: 
-INFO: 2026-12-16 12:19:46.313419: 
-INFO: 2026-12-16 12:19:46.313429: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/input_stream_adapter.m.o
+INFO: 2026-12-16 12:23:54.788778: 
+INFO: 2026-12-16 12:23:54.788813: 
+INFO: 2026-12-16 12:23:54.788823: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.m.o
 
-INFO: 2026-12-16 12:19:46.341447: 
-INFO: 2026-12-16 12:19:46.341473: 
-INFO: 2026-12-16 12:19:46.341483: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c_bindings_generated.m.o
+INFO: 2026-12-16 12:23:54.795297: 
+INFO: 2026-12-16 12:23:54.795330: 
+INFO: 2026-12-16 12:23:54.795340: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/input_stream_adapter.m.o
 
-INFO: 2026-12-16 12:19:46.341877: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -shared -Wl,-encryptable -undefined dynamic_lookup -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -framework Foundation /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/include/dart_api_dl.c.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.c.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/input_stream_adapter.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/observer.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/ns_number.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/protocol.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c_bindings_generated.m.o -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/objective_c.dylib
+INFO: 2026-12-16 12:23:54.825684: 
+INFO: 2026-12-16 12:23:54.825715: 
+INFO: 2026-12-16 12:23:54.825725: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c_bindings_generated.m.o
 
-INFO: 2026-12-16 12:19:46.521491: 
-INFO: 2026-12-16 12:19:46.521526: 
-INFO: 2026-12-16 12:19:46.521537: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/objective_c.dylib
+INFO: 2026-12-16 12:23:54.826058: Running: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -shared -Wl,-encryptable -undefined dynamic_lookup -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-darwin -mmacos-version-min=13 -framework Foundation /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/include/dart_api_dl.c.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.c.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/input_stream_adapter.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/observer.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/ns_number.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/protocol.m.o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/obj/src/objective_c_bindings_generated.m.o -o /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/objective_c.dylib
+
+INFO: 2026-12-16 12:23:55.004895: 
+INFO: 2026-12-16 12:23:55.004930: 
+INFO: 2026-12-16 12:23:55.004942: Generated /Users/tanseer/Documents/sl_tracker/.dart_tool/hooks_runner/shared/objective_c/build/7ad245dadc/objective_c.dylib
 

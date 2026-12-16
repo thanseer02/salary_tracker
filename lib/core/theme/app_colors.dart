@@ -1,0 +1,126 @@
+import 'package:flutter/material.dart';
+
+class AppColors {
+  const AppColors._();
+
+  // Primary: deep emerald / teal
+  static const Color primaryLight = Color(0xFF0F766E);
+  static const Color primaryDark = Color(0xFF2DD4BF);
+
+  // Secondary: indigo
+  static const Color secondaryLight = Color(0xFF4F46E5);
+  static const Color secondaryDark = Color(0xFF818CF8);
+
+  // Surfaces
+  static const Color bgLight = Color(0xFFF8FAFC);
+  static const Color cardLight = Color(0xFFFFFFFF);
+  static const Color bgDark = Color(0xFF0B1220);
+  static const Color cardDark = Color(0xFF111A2E);
+
+  // Text & Borders
+  static const Color textPrimaryLight = Color(0xFF0F172A);
+  static const Color textSecondaryLight = Color(0xFF475569);
+  static const Color borderLight = Color(0xFFE2E8F0);
+
+  static const Color textPrimaryDark = Color(0xFFF1F5F9);
+  static const Color textSecondaryDark = Color(0xFF94A3B8);
+  static const Color borderDark = Color(0xFF1E293B);
+
+  // Bucket colors
+  static const Color essentials = Color(0xFF4F46E5);
+  static const Color savings = Color(0xFF16A34A);
+  static const Color flexible = Color(0xFFF59E0B);
+
+  // Semantic
+  static const Color success = Color(0xFF16A34A);
+  static const Color warning = Color(0xFFF59E0B);
+  static const Color error = Color(0xFFDC2626);
+}
+
+@immutable
+class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
+  const AppThemeExtension({
+    required this.essentials,
+    required this.savings,
+    required this.flexible,
+    required this.success,
+    required this.warning,
+    required this.error,
+    required this.cardBorder,
+    required this.surfaceSubtle,
+  });
+
+  final Color essentials;
+  final Color savings;
+  final Color flexible;
+  final Color success;
+  final Color warning;
+  final Color error;
+  final Color cardBorder;
+  final Color surfaceSubtle;
+
+  static const light = AppThemeExtension(
+    essentials: AppColors.essentials,
+    savings: AppColors.savings,
+    flexible: AppColors.flexible,
+    success: AppColors.success,
+    warning: AppColors.warning,
+    error: AppColors.error,
+    cardBorder: AppColors.borderLight,
+    surfaceSubtle: Color(0xFFF1F5F9),
+  );
+
+  static const dark = AppThemeExtension(
+    essentials: AppColors.secondaryDark,
+    savings: Color(0xFF34D399),
+    flexible: Color(0xFFFBBF24),
+    success: Color(0xFF22C55E),
+    warning: Color(0xFFFBBF24),
+    error: Color(0xFFF87171),
+    cardBorder: AppColors.borderDark,
+    surfaceSubtle: Color(0xFF1E293B),
+  );
+
+  @override
+  AppThemeExtension copyWith({
+    Color? essentials,
+    Color? savings,
+    Color? flexible,
+    Color? success,
+    Color? warning,
+    Color? error,
+    Color? cardBorder,
+    Color? surfaceSubtle,
+  }) {
+    return AppThemeExtension(
+      essentials: essentials ?? this.essentials,
+      savings: savings ?? this.savings,
+      flexible: flexible ?? this.flexible,
+      success: success ?? this.success,
+      warning: warning ?? this.warning,
+      error: error ?? this.error,
+      cardBorder: cardBorder ?? this.cardBorder,
+      surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
+    );
+  }
+
+  @override
+  AppThemeExtension lerp(ThemeExtension<AppThemeExtension>? other, double t) {
+    if (other is! AppThemeExtension) return this;
+    return AppThemeExtension(
+      essentials: Color.lerp(essentials, other.essentials, t)!,
+      savings: Color.lerp(savings, other.savings, t)!,
+      flexible: Color.lerp(flexible, other.flexible, t)!,
+      success: Color.lerp(success, other.success, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      error: Color.lerp(error, other.error, t)!,
+      cardBorder: Color.lerp(cardBorder, other.cardBorder, t)!,
+      surfaceSubtle: Color.lerp(surfaceSubtle, other.surfaceSubtle, t)!,
+    );
+  }
+}
+
+extension AppThemeContext on BuildContext {
+  AppThemeExtension get tokens =>
+      Theme.of(this).extension<AppThemeExtension>() ?? AppThemeExtension.light;
+}
