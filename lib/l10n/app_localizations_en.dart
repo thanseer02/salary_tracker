@@ -258,4 +258,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toggleThemeTooltip => 'Toggle light/dark theme';
+
+  @override
+  String get splashTagline => 'Every rupee has a purpose';
+
+  @override
+  String get splashFooter => 'Calm monthly planning in ₹';
+
+  @override
+  String get onboardingStep => 'Step 1 of 1';
+
+  @override
+  String get onboardingTime => 'Takes 30 seconds';
+
+  @override
+  String get onboardingTitle => 'Set your monthly take-home';
+
+  @override
+  String get onboardingSubtitle =>
+      'We\'ll split it into Essentials (52%), Savings (24%), and Flexible (24%). You can adjust anytime.';
+
+  @override
+  String get onboardingContinue => 'Continue to Planner';
 }

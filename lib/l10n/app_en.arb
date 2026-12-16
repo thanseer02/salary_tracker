@@ -112,5 +112,12 @@
   "edit": "Edit",
   "emptyStateMessage": "Nothing here yet. Start by entering your details.",
   "genericError": "Something went wrong. Please try again.",
-  "toggleThemeTooltip": "Toggle light/dark theme"
+  "toggleThemeTooltip": "Toggle light/dark theme",
+  "splashTagline": "Every rupee has a purpose",
+  "splashFooter": "Calm monthly planning in ₹",
+  "onboardingStep": "Step 1 of 1",
+  "onboardingTime": "Takes 30 seconds",
+  "onboardingTitle": "Set your monthly take-home",
+  "onboardingSubtitle": "We'll split it into Essentials (52%), Savings (24%), and Flexible (24%). You can adjust anytime.",
+  "onboardingContinue": "Continue to Planner"
 }

@@ -561,6 +561,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Toggle light/dark theme'**
   String get toggleThemeTooltip;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Every rupee has a purpose'**
+  String get splashTagline;
+
+  /// No description provided for @splashFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm monthly planning in ₹'**
+  String get splashFooter;
+
+  /// No description provided for @onboardingStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 1'**
+  String get onboardingStep;
+
+  /// No description provided for @onboardingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes 30 seconds'**
+  String get onboardingTime;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your monthly take-home'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll split it into Essentials (52%), Savings (24%), and Flexible (24%). You can adjust anytime.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Planner'**
+  String get onboardingContinue;
 }
 
 class _AppLocalizationsDelegate

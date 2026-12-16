@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/constants/design_tokens.dart';
 import 'core/database/app_database.dart';
 import 'core/theme/app_theme.dart';
+import 'features/onboarding/view/onboarding_screen.dart';
+import 'features/onboarding/view/splash_screen.dart';
 import 'features/plan/data/salary_plan_data_source.dart';
 import 'features/plan/repository/salary_plan_repository.dart';
 import 'features/plan/view/salary_plan_screen.dart';
@@ -113,11 +115,60 @@ class SalaryPlannerApp extends StatelessWidget {
             supportedLocales: const [Locale('en')],
             initialRoute: AppRoutes.home,
             routes: {
-              AppRoutes.home: (_) => const HomeShell(),
+              AppRoutes.home: (_) => _AppEntryGate(prefs: prefs),
             },
           );
         },
       ),
+    );
+  }
+}
+
+class _AppEntryGate extends StatefulWidget {
+  const _AppEntryGate({required this.prefs});
+
+  final SharedPreferences prefs;
+
+  @override
+  State<_AppEntryGate> createState() => _AppEntryGateState();
+}
+
+class _AppEntryGateState extends State<_AppEntryGate> {
+  static const _onboardingKey = 'onboarding_completed';
+  bool _showSplash = true;
+  late bool _needsOnboarding;
+
+  @override
+  void initState() {
+    super.initState();
+    _needsOnboarding = !(widget.prefs.getBool(_onboardingKey) ?? false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget current;
+    if (_showSplash) {
+      current = SplashScreen(
+        key: const ValueKey('splash'),
+        onFinished: () => setState(() => _showSplash = false),
+      );
+    } else if (_needsOnboarding) {
+      current = OnboardingScreen(
+        key: const ValueKey('onboarding'),
+        onComplete: () async {
+          await widget.prefs.setBool(_onboardingKey, true);
+          if (mounted) setState(() => _needsOnboarding = false);
+        },
+      );
+    } else {
+      current = const HomeShell(key: ValueKey('home'));
+    }
+
+    return AnimatedSwitcher(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : AppDurations.normal,
+      child: current,
     );
   }
 }
