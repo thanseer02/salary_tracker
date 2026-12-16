@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 class AppRoutes {
   const AppRoutes._();
 
