@@ -417,7 +417,7 @@ class _BalanceCheckCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(14.spMin),
       decoration: BoxDecoration(
-        color: accentColor.withValues(alpha: 0.1),
+        color: accentColor.withOpacity(0.1),
         borderRadius: BorderRadius.circular(12.spMin),
         border: Border.all(color: accentColor),
       ),

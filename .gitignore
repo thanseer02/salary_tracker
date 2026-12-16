@@ -1,3 +1,9 @@
-
-# FVM Version Cache
 .fvm/
+.dart_tool/
+build/
+.packages
+.pub-cache/
+.pub/
+*.iml
+.idea/
+.DS_Store

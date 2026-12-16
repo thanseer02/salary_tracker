@@ -375,7 +375,7 @@
     },
     {
       "name": "vector_math",
-      "rootUri": "file:///Users/tanseer/.pub-cache/hosted/pub.dev/vector_math-2.4.4",
+      "rootUri": "file:///Users/tanseer/.pub-cache/hosted/pub.dev/vector_math-2.4.3",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
@@ -407,7 +407,7 @@
       "name": "salary_planner",
       "rootUri": "../",
       "packageUri": "lib/",
-      "languageVersion": "3.3"
+      "languageVersion": "3.5"
     }
   ],
   "generator": "pub",

@@ -225,7 +225,7 @@ class _TrackerTable extends StatelessWidget {
               return Container(
                 padding: EdgeInsets.symmetric(vertical: 6.spMin),
                 color: isMissed
-                    ? brand.danger.withValues(alpha: 0.06)
+                    ? brand.danger.withOpacity(0.06)
                     : Colors.transparent,
                 child: Row(
                   children: [
