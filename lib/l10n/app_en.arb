@@ -1,0 +1,102 @@
+{
+  "@@locale": "en",
+  "appTitle": "Salary Planner",
+  "navPlan": "Plan",
+  "navTracker": "Tracker",
+  "navWorksheet": "Worksheet",
+  "salaryPlanTitle": "Salary Plan",
+  "monthlyTakeHomeLabel": "Monthly Take-Home Income",
+  "splitPercentagesTitle": "Split Percentages",
+  "essentialsLabel": "Essentials / Needs",
+  "savingsLabel": "Savings",
+  "flexibleLabel": "Flexible",
+  "totalPercentageLabel": "Total: {percent}%",
+  "@totalPercentageLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageMustEqual100": "Percentages must total 100%",
+  "computedAmountsTitle": "Monthly Breakdown",
+  "annualSavingsLabel": "Annual Savings (12 months)",
+  "annualSavingsNote": "Regular savings total, not investment return",
+  "dailyFlexibleBudgetLabel": "Daily Flexible Budget",
+  "daysInMonthNote": "Based on {days} days in current month",
+  "@daysInMonthNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "realisticSavingsToggle": "Savings target not affordable? Set realistic amount",
+  "realisticSavingsLabel": "Realistic Monthly Savings",
+  "savePlan": "Save Plan",
+  "planSaved": "Salary plan saved",
+  "trackerTitle": "12-Month Tracker",
+  "goalNameLabel": "Goal Name",
+  "startMonthLabel": "Start Month",
+  "monthlyTargetLabel": "Monthly Target",
+  "annualTargetProgress": "Annual Progress",
+  "savedOfTarget": "{saved} of {target}",
+  "@savedOfTarget": {
+    "placeholders": {
+      "saved": { "type": "String" },
+      "target": { "type": "String" }
+    }
+  },
+  "missedMonthGuidance": "Update the plan instead of borrowing to meet a savings target.",
+  "colMonth": "Month",
+  "colTarget": "Target",
+  "colActual": "Actual",
+  "colTotalSaved": "Total Saved",
+  "missedBadge": "Missed",
+  "saveTracker": "Save Tracker",
+  "trackerSaved": "Tracker saved",
+  "worksheetTitle": "Monthly Worksheet",
+  "selectMonthLabel": "Month",
+  "essentialsBillsDebtLabel": "Essentials + Bills + Debt Payments",
+  "plannedSavingsLabel": "Planned Savings",
+  "flexibleSpendingLabel": "Flexible Spending",
+  "balanceCheckTitle": "Live Balance Check",
+  "everyRupeeHasPurpose": "Every rupee has a purpose",
+  "remainingAmount": "Remaining: {amount}",
+  "@remainingAmount": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "overBudgetAmount": "Over by: {amount}",
+  "@overBudgetAmount": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "upcomingBillsTitle": "Upcoming Bills",
+  "addBill": "Add Bill",
+  "editBill": "Edit Bill",
+  "billNameLabel": "Bill Name",
+  "billAmountLabel": "Amount",
+  "billDueDateLabel": "Due Date",
+  "markPaid": "Paid",
+  "noBillsYet": "No upcoming bills added yet.",
+  "spendingHabitLabel": "One spending habit I will change",
+  "weeklyChecklistTitle": "Weekly Review Checklist",
+  "checkTransactionsItem": "Check transactions",
+  "updateSavingsItem": "Update savings",
+  "noteUpcomingBillsItem": "Note upcoming bills",
+  "saveWorksheet": "Save Worksheet",
+  "worksheetSaved": "Worksheet saved",
+  "disclaimerTitle": "Planning Note",
+  "disclaimerBody": "Examples are illustrations, not guarantees. Your plan must fit your real income and obligations—never skip necessary expenses to match an example.",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "edit": "Edit",
+  "emptyStateMessage": "Nothing here yet. Start by entering your details.",
+  "genericError": "Something went wrong. Please try again.",
+  "toggleThemeTooltip": "Toggle light/dark theme"
+}

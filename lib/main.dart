@@ -1,0 +1,188 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'core/database/app_database.dart';
+import 'features/plan/data/salary_plan_data_source.dart';
+import 'features/plan/repository/salary_plan_repository.dart';
+import 'features/plan/view/salary_plan_screen.dart';
+import 'features/plan/viewmodel/salary_plan_viewmodel.dart';
+import 'features/tracker/data/tracker_data_source.dart';
+import 'features/tracker/repository/tracker_repository.dart';
+import 'features/tracker/view/tracker_screen.dart';
+import 'features/tracker/viewmodel/tracker_viewmodel.dart';
+import 'features/worksheet/data/worksheet_data_source.dart';
+import 'features/worksheet/repository/worksheet_repository.dart';
+import 'features/worksheet/view/worksheet_screen.dart';
+import 'features/worksheet/viewmodel/worksheet_viewmodel.dart';
+import 'utils/app_theme.dart';
+import 'utils/routes.dart';
+import 'widgets/theme_provider.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  final db = AppDatabase();
+
+  runApp(
+    SalaryPlannerApp(
+      prefs: prefs,
+      database: db,
+    ),
+  );
+}
+
+class SalaryPlannerApp extends StatelessWidget {
+  const SalaryPlannerApp({
+    super.key,
+    required this.prefs,
+    required this.database,
+  });
+
+  final SharedPreferences prefs;
+  final AppDatabase database;
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<ThemeProvider>(
+          create: (_) => ThemeProvider(prefs),
+        ),
+        Provider<SalaryPlanRepository>(
+          create: (_) => SalaryPlanRepositoryImpl(
+            LocalSalaryPlanDataSource(database),
+          ),
+        ),
+        Provider<TrackerRepository>(
+          create: (_) => TrackerRepositoryImpl(
+            LocalTrackerDataSource(database),
+          ),
+        ),
+        Provider<WorksheetRepository>(
+          create: (_) => WorksheetRepositoryImpl(
+            LocalWorksheetDataSource(database),
+          ),
+        ),
+        ChangeNotifierProvider<SalaryPlanViewModel>(
+          create: (ctx) => SalaryPlanViewModel(
+            ctx.read<SalaryPlanRepository>(),
+          )..load(),
+        ),
+        ChangeNotifierProvider<TrackerViewModel>(
+          create: (ctx) => TrackerViewModel(
+            ctx.read<TrackerRepository>(),
+          )..load(),
+        ),
+        ChangeNotifierProvider<WorksheetViewModel>(
+          create: (ctx) => WorksheetViewModel(
+            ctx.read<WorksheetRepository>(),
+          )..load(),
+        ),
+      ],
+      child: ScreenUtilInit(
+        designSize: const Size(428, 926),
+        minTextAdapt: true,
+        builder: (context, _) {
+          final themeProvider = context.watch<ThemeProvider>();
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            onGenerateTitle: (ctx) => AppLocalizations.of(ctx)!.appTitle,
+            theme: AppTheme.light(),
+            darkTheme: AppTheme.dark(),
+            themeMode: themeProvider.themeMode,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [Locale('en')],
+            initialRoute: AppRoutes.home,
+            routes: {
+              AppRoutes.home: (_) => const HomeShell(),
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  int _currentIndex = 0;
+
+  static const _screens = <Widget>[
+    SalaryPlanScreen(),
+    TrackerScreen(),
+    WorksheetScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final titles = [
+      l10n.salaryPlanTitle,
+      l10n.trackerTitle,
+      l10n.worksheetTitle,
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(titles[_currentIndex]),
+        actions: [
+          IconButton(
+            tooltip: l10n.toggleThemeTooltip,
+            icon: Icon(
+              Theme.of(context).brightness == Brightness.dark
+                  ? Icons.light_mode_outlined
+                  : Icons.dark_mode_outlined,
+            ),
+            onPressed: () {
+              context
+                  .read<ThemeProvider>()
+                  .toggleTheme(Theme.of(context).brightness);
+            },
+          ),
+        ],
+      ),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _screens,
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (index) {
+          setState(() => _currentIndex = index);
+        },
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.pie_chart_outline),
+            selectedIcon: const Icon(Icons.pie_chart),
+            label: l10n.navPlan,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.calendar_month_outlined),
+            selectedIcon: const Icon(Icons.calendar_month),
+            label: l10n.navTracker,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.receipt_long_outlined),
+            selectedIcon: const Icon(Icons.receipt_long),
+            label: l10n.navWorksheet,
+          ),
+        ],
+      ),
+    );
+  }
+}
