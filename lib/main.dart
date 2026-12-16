@@ -12,6 +12,9 @@ import 'features/plan/data/salary_plan_data_source.dart';
 import 'features/plan/repository/salary_plan_repository.dart';
 import 'features/plan/view/salary_plan_screen.dart';
 import 'features/plan/viewmodel/salary_plan_viewmodel.dart';
+import 'features/report/repository/report_repository.dart';
+import 'features/report/view/report_screen.dart';
+import 'features/report/viewmodel/report_viewmodel.dart';
 import 'features/tracker/data/tracker_data_source.dart';
 import 'features/tracker/repository/tracker_repository.dart';
 import 'features/tracker/view/tracker_screen.dart';
@@ -68,6 +71,13 @@ class SalaryPlannerApp extends StatelessWidget {
             LocalWorksheetDataSource(database),
           ),
         ),
+        Provider<ReportRepository>(
+          create: (ctx) => ReportRepositoryImpl(
+            planRepository: ctx.read<SalaryPlanRepository>(),
+            trackerRepository: ctx.read<TrackerRepository>(),
+            worksheetRepository: ctx.read<WorksheetRepository>(),
+          ),
+        ),
         ChangeNotifierProvider<SalaryPlanViewModel>(
           create: (ctx) => SalaryPlanViewModel(
             ctx.read<SalaryPlanRepository>(),
@@ -82,6 +92,11 @@ class SalaryPlannerApp extends StatelessWidget {
           create: (ctx) => WorksheetViewModel(
             ctx.read<WorksheetRepository>(),
           )..load(),
+        ),
+        ChangeNotifierProvider<ReportViewModel>(
+          create: (ctx) => ReportViewModel(
+            ctx.read<ReportRepository>(),
+          )..loadPreview(),
         ),
       ],
       child: ScreenUtilInit(
@@ -127,6 +142,7 @@ class _HomeShellState extends State<HomeShell> {
     SalaryPlanScreen(),
     TrackerScreen(),
     WorksheetScreen(),
+    ReportScreen(),
   ];
 
   @override
@@ -136,6 +152,7 @@ class _HomeShellState extends State<HomeShell> {
       l10n.salaryPlanTitle,
       l10n.trackerTitle,
       l10n.worksheetTitle,
+      l10n.reportsTitle,
     ];
 
     return Scaffold(
@@ -186,6 +203,11 @@ class _HomeShellState extends State<HomeShell> {
             icon: const Icon(Icons.receipt_long_outlined),
             selectedIcon: const Icon(Icons.receipt_long),
             label: l10n.navWorksheet,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            selectedIcon: const Icon(Icons.picture_as_pdf),
+            label: l10n.navReports,
           ),
         ],
       ),

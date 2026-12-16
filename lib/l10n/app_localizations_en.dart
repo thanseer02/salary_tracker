@@ -21,6 +21,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navWorksheet => 'Worksheet';
 
   @override
+  String get navReports => 'Reports';
+
+  @override
+  String get reportsTitle => 'Monthly Reports';
+
+  @override
+  String get generateReport => 'Generate PDF Report';
+
+  @override
+  String get generatingReport => 'Generating report...';
+
+  @override
+  String get savePdf => 'Save PDF';
+
+  @override
+  String get sharePdf => 'Share';
+
+  @override
+  String get printPdf => 'Print';
+
+  @override
+  String reportSavedTo(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get reportPreviewTitle => 'Report Preview';
+
+  @override
   String get salaryPlanTitle => 'Salary Plan';
 
   @override

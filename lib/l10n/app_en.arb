@@ -4,6 +4,20 @@
   "navPlan": "Plan",
   "navTracker": "Tracker",
   "navWorksheet": "Worksheet",
+  "navReports": "Reports",
+  "reportsTitle": "Monthly Reports",
+  "generateReport": "Generate PDF Report",
+  "generatingReport": "Generating report...",
+  "savePdf": "Save PDF",
+  "sharePdf": "Share",
+  "printPdf": "Print",
+  "reportSavedTo": "Saved to {path}",
+  "@reportSavedTo": {
+    "placeholders": {
+      "path": { "type": "String" }
+    }
+  },
+  "reportPreviewTitle": "Report Preview",
   "salaryPlanTitle": "Salary Plan",
   "monthlyTakeHomeLabel": "Monthly Take-Home Income",
   "splitPercentagesTitle": "Split Percentages",
