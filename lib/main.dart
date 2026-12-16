@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/constants/design_tokens.dart';
 import 'core/database/app_database.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/glass_surface.dart';
 import 'features/onboarding/view/onboarding_screen.dart';
 import 'features/onboarding/view/splash_screen.dart';
 import 'features/plan/data/salary_plan_data_source.dart';
@@ -201,6 +202,7 @@ class _HomeShellState extends State<HomeShell> {
     ];
 
     return Scaffold(
+      extendBody: true,
       appBar: AppBar(
         title: Text(titles[_currentIndex]),
         actions: [
@@ -228,34 +230,46 @@ class _HomeShellState extends State<HomeShell> {
           child: _screens[_currentIndex],
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
-        onDestinationSelected: (index) {
-          setState(() => _currentIndex = index);
-        },
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.pie_chart_outline),
-            selectedIcon: const Icon(Icons.pie_chart),
-            label: l10n.navPlan,
+      bottomNavigationBar: SafeArea(
+        minimum: EdgeInsets.fromLTRB(
+          AppSpacing.lg.spMin,
+          0,
+          AppSpacing.lg.spMin,
+          AppSpacing.md.spMin,
+        ),
+        child: GlassSurface(
+          child: NavigationBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            selectedIndex: _currentIndex,
+            labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
+            onDestinationSelected: (index) {
+              setState(() => _currentIndex = index);
+            },
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.pie_chart_outline),
+                selectedIcon: const Icon(Icons.pie_chart),
+                label: l10n.navPlan,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.calendar_month_outlined),
+                selectedIcon: const Icon(Icons.calendar_month),
+                label: l10n.navTracker,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.receipt_long_outlined),
+                selectedIcon: const Icon(Icons.receipt_long),
+                label: l10n.navWorksheet,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                selectedIcon: const Icon(Icons.picture_as_pdf),
+                label: l10n.navReports,
+              ),
+            ],
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.calendar_month_outlined),
-            selectedIcon: const Icon(Icons.calendar_month),
-            label: l10n.navTracker,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.receipt_long_outlined),
-            selectedIcon: const Icon(Icons.receipt_long),
-            label: l10n.navWorksheet,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.picture_as_pdf_outlined),
-            selectedIcon: const Icon(Icons.picture_as_pdf),
-            label: l10n.navReports,
-          ),
-        ],
+        ),
       ),
     );
   }

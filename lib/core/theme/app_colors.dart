@@ -13,10 +13,10 @@ class AppColors {
   static const Color secondaryDark = Color(0xFF818CF8);
 
   // Surfaces
-  static const Color bgLight = Color(0xFFF4F7FB);
+  static const Color bgLight = Color(0xFFECFDF5);
   static const Color cardLight = Color(0xFFFFFFFF);
-  static const Color bgDark = Color(0xFF0A0F1E);
-  static const Color cardDark = Color(0xFF121A2F);
+  static const Color bgDark = Color(0xFF063B2C);
+  static const Color cardDark = Color(0xFF0B4F3C);
   static const Color cardHighDark = Color(0xFF1A2440);
 
   // Text & Borders
