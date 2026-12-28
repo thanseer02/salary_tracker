@@ -10,11 +10,11 @@ import '../../../core/constants/design_tokens.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
-import '../../../core/widgets/money_text.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../widgets/disclaimer_card.dart';
 import '../viewmodel/report_viewmodel.dart';
+import '../widgets/report_preview_card.dart';
 
 class ReportScreen extends StatelessWidget {
   const ReportScreen({super.key});
@@ -28,9 +28,7 @@ class ReportScreen extends StatelessWidget {
   }
 
   Future<bool> _ensureGenerated(ReportViewModel vm) async {
-    if (vm.pdfBytes != null && vm.status == ReportStatus.success) {
-      return true;
-    }
+    if (vm.pdfBytes != null && vm.status == ReportStatus.success) return true;
     return vm.generateReport();
   }
 
@@ -53,11 +51,12 @@ class ReportScreen extends StatelessWidget {
     }
 
     final isGenerating = vm.status == ReportStatus.generating;
+    final topPadding = MediaQuery.paddingOf(context).top + kToolbarHeight;
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.md.spMin,
-        AppSpacing.xs.spMin,
+        topPadding + AppSpacing.xs.spMin,
         AppSpacing.md.spMin,
         AppSpacing.navBarClearance.spMin,
       ),
@@ -102,108 +101,9 @@ class ReportScreen extends StatelessWidget {
               ),
             )
           else
-            AppCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 32.spMin,
-                        height: 32.spMin,
-                        decoration: BoxDecoration(
-                          color: colors.primary,
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.sm.spMin),
-                        ),
-                        child: Icon(
-                          Icons.account_balance_wallet_outlined,
-                          size: 18.spMin,
-                          color: colors.onPrimary,
-                        ),
-                      ),
-                      SizedBox(width: AppSpacing.xs.spMin),
-                      Text(
-                        l10n.appTitle.toUpperCase(),
-                        style: text.labelMedium,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: AppSpacing.sm.spMin),
-                  Text(
-                    l10n.reportSummaryTitle(
-                      _formatMonth(data.monthKey, 'MMMM yyyy'),
-                    ),
-                    style: text.titleLarge,
-                  ),
-                  SizedBox(height: AppSpacing.md.spMin),
-                  Container(
-                    padding: EdgeInsets.all(AppSpacing.md.spMin),
-                    decoration: BoxDecoration(
-                      color: tokens.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(AppRadius.md.spMin),
-                    ),
-                    child: Column(
-                      children: [
-                        _PreviewRow(
-                          label: l10n.monthlyTakeHomeLabel,
-                          paise: data.worksheet.takeHomePaise,
-                        ),
-                        SizedBox(height: AppSpacing.xs.spMin),
-                        _PreviewRow(
-                          label: l10n.essentialsLabel,
-                          paise: data.worksheet.essentialsPaise,
-                        ),
-                        SizedBox(height: AppSpacing.xs.spMin),
-                        _PreviewRow(
-                          label: l10n.savingsLabel,
-                          paise: data.worksheet.plannedSavingsPaise,
-                        ),
-                        SizedBox(height: AppSpacing.xs.spMin),
-                        _PreviewRow(
-                          label: l10n.flexibleLabel,
-                          paise: data.worksheet.flexiblePaise,
-                        ),
-                        SizedBox(height: AppSpacing.sm.spMin),
-                        ClipRRect(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.pill.spMin),
-                          child: SizedBox(
-                            height: 8.spMin,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  flex: data.plan.essentialsPercent
-                                      .clamp(1, 100),
-                                  child: Container(color: tokens.essentials),
-                                ),
-                                Expanded(
-                                  flex:
-                                      data.plan.savingsPercent.clamp(1, 100),
-                                  child: Container(color: tokens.savings),
-                                ),
-                                Expanded(
-                                  flex:
-                                      data.plan.flexiblePercent.clamp(1, 100),
-                                  child: Container(color: tokens.flexible),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.sm.spMin),
-                  Text(
-                    l10n.reportBillsSummary(
-                      data.worksheet.bills.where((b) => b.isPaid).length,
-                      data.worksheet.bills.where((b) => !b.isPaid).length,
-                    ),
-                    style: text.bodySmall,
-                  ),
-                ],
-              ),
+            ReportPreviewCard(
+              data: data,
+              monthTitle: _formatMonth(data.monthKey, 'MMMM yyyy'),
             ),
           if (vm.errorMessage != null) ...[
             SizedBox(height: AppSpacing.sm.spMin),
@@ -269,9 +169,7 @@ class ReportScreen extends StatelessWidget {
                           final path = await vm.savePdfToDevice();
                           if (path != null && context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(l10n.reportSavedTo(path)),
-                              ),
+                              SnackBar(content: Text(l10n.reportSavedTo(path))),
                             );
                           }
                         },
@@ -303,27 +201,6 @@ class ReportScreen extends StatelessWidget {
           const DisclaimerCard(),
         ],
       ),
-    );
-  }
-}
-
-class _PreviewRow extends StatelessWidget {
-  const _PreviewRow({required this.label, required this.paise});
-
-  final String label;
-  final int paise;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = context.text;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(
-          child: Text(label, style: text.bodyMedium),
-        ),
-        MoneyText(paise: paise, style: text.titleSmall),
-      ],
     );
   }
 }

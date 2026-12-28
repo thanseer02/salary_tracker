@@ -240,3 +240,54 @@ class _SliderTile extends StatelessWidget {
     );
   }
 }
+
+Future<void> showPlanIncomeSheet(
+  BuildContext context,
+  SalaryPlanViewModel vm,
+  SalaryPlan plan,
+) async {
+  final l10n = AppLocalizations.of(context)!;
+  final controller = TextEditingController(
+    text: CurrencyFormatter.formatPaise(plan.takeHomePaise, showSymbol: false),
+  );
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.md.spMin,
+        0,
+        AppSpacing.md.spMin,
+        MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg.spMin,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.editIncome, style: ctx.text.titleLarge),
+          SizedBox(height: AppSpacing.md.spMin),
+          MoneyInput(
+            controller: controller,
+            label: l10n.monthlyTakeHomeLabel,
+            autofocus: true,
+          ),
+          SizedBox(height: AppSpacing.md.spMin),
+          PrimaryButton(
+            label: l10n.save,
+            onPressed: () async {
+              vm.updateTakeHomeFromInput(controller.text);
+              final ok = await vm.save();
+              if (ctx.mounted) Navigator.of(ctx).pop();
+              if (ok && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.planSaved)),
+                );
+              }
+            },
+          ),
+        ],
+      ),
+    ),
+  );
+  controller.dispose();
+}

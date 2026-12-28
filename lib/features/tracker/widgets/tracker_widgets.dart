@@ -227,3 +227,65 @@ class _GoalEditorSheetState extends State<GoalEditorSheet> {
     );
   }
 }
+
+Future<void> showTrackerLogSheet(
+  BuildContext context,
+  TrackerViewModel vm,
+  TrackerMonthEntry entry,
+  int index,
+) async {
+  final l10n = AppLocalizations.of(context)!;
+  final controller = TextEditingController(
+    text: entry.actualPaise > 0
+        ? CurrencyFormatter.formatPaise(entry.actualPaise, showSymbol: false)
+        : '',
+  );
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.md.spMin,
+        0,
+        AppSpacing.md.spMin,
+        MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg.spMin,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            '${l10n.logSavingsTitle} — ${entry.monthLabel}',
+            style: ctx.text.titleLarge,
+          ),
+          SizedBox(height: AppSpacing.xxs.spMin),
+          Text(
+            '${l10n.colTarget}: ${CurrencyFormatter.formatPaise(entry.targetPaise)}',
+            style: ctx.text.bodySmall,
+          ),
+          SizedBox(height: AppSpacing.md.spMin),
+          MoneyInput(
+            controller: controller,
+            label: l10n.colActual,
+            autofocus: true,
+          ),
+          SizedBox(height: AppSpacing.md.spMin),
+          PrimaryButton(
+            label: l10n.save,
+            onPressed: () async {
+              vm.updateActualForMonth(index, controller.text);
+              final ok = await vm.save();
+              if (ctx.mounted) Navigator.of(ctx).pop();
+              if (ok && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.trackerSaved)),
+                );
+              }
+            },
+          ),
+        ],
+      ),
+    ),
+  );
+  controller.dispose();
+}
