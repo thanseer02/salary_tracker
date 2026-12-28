@@ -5,13 +5,14 @@
   "navPlan": "Plan",
   "navTracker": "Tracker",
   "navWorksheet": "Work",
-  "navReports": "Reports",
   "homeTitle": "Overview",
   "homeBalanceLabel": "Left to assign",
   "homeIncomeSummary": "Income {amount} • 3 buckets set",
   "@homeIncomeSummary": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "homeSavingsGoal": "Savings Goal",
@@ -19,7 +20,9 @@
   "homePerDay": "{days} days this month",
   "@homePerDay": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "homeSeeAll": "See all",
@@ -28,12 +31,13 @@
   "homeActionSplit": "Edit Split",
   "homeActionWorksheet": "Worksheet",
   "homeActionReport": "Report",
-  "homeBalancedHint": "Every rupee has a purpose",
   "homeUnbalancedHint": "Adjust allocations in Worksheet",
   "homeDuePrefix": "Due {date}",
   "@homeDuePrefix": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "reportsTitle": "Monthly Reports",
@@ -45,45 +49,43 @@
   "reportSummaryTitle": "{month} Summary",
   "@reportSummaryTitle": {
     "placeholders": {
-      "month": { "type": "String" }
+      "month": {
+        "type": "String"
+      }
     }
   },
   "reportBillsSummary": "Bills: {paid} paid • {pending} pending",
   "@reportBillsSummary": {
     "placeholders": {
-      "paid": { "type": "int" },
-      "pending": { "type": "int" }
+      "paid": {
+        "type": "int"
+      },
+      "pending": {
+        "type": "int"
+      }
     }
   },
   "reportSavedFile": "Saved as salary-report-{month}.pdf",
   "@reportSavedFile": {
     "placeholders": {
-      "month": { "type": "String" }
+      "month": {
+        "type": "String"
+      }
     }
   },
   "reportSavedTo": "Saved to {path}",
   "@reportSavedTo": {
     "placeholders": {
-      "path": { "type": "String" }
-    }
-  },
-  "reportPreviewTitle": "Report Preview",
-  "salaryPlanTitle": "Salary Plan",
-  "monthlyTakeHomeLabel": "Monthly Take-Home Income",
-  "splitPercentagesTitle": "Split Percentages",
-  "essentialsLabel": "Essentials / Needs",
-  "savingsLabel": "Savings",
-  "flexibleLabel": "Flexible",
-  "totalPercentageLabel": "Total: {percent}%",
-  "@totalPercentageLabel": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
+      "path": {
+        "type": "String"
       }
     }
   },
-  "percentageMustEqual100": "Percentages must total 100%",
-  "computedAmountsTitle": "Monthly Breakdown",
+  "salaryPlanTitle": "Salary Plan",
+  "monthlyTakeHomeLabel": "Monthly Take-Home Income",
+  "essentialsLabel": "Essentials / Needs",
+  "savingsLabel": "Savings",
+  "flexibleLabel": "Flexible",
   "annualSavingsLabel": "Annual Savings (12 months)",
   "annualSavingsNote": "Regular savings total, not investment return",
   "dailyFlexibleBudgetLabel": "Daily Flexible Budget",
@@ -110,17 +112,18 @@
   "savedOfTarget": "{saved} of {target}",
   "@savedOfTarget": {
     "placeholders": {
-      "saved": { "type": "String" },
-      "target": { "type": "String" }
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
     }
   },
   "missedMonthGuidance": "Update the plan instead of borrowing to meet a savings target.",
-  "colMonth": "Month",
   "colTarget": "Target",
   "colActual": "Actual",
-  "colTotalSaved": "Total Saved",
   "missedBadge": "Missed",
-  "onTrackBadge": "On track",
   "editGoal": "Edit Goal",
   "tapToLog": "Tap to log",
   "currentMonthLabel": "Now",
@@ -132,32 +135,37 @@
   "worksheetTabBills": "Bills",
   "worksheetTabReview": "Review",
   "worksheetLeftToAssign": "Left to assign",
-  "worksheetAdjustHint": "Adjust allocations to balance the month",
   "worksheetBillsSummary": "{paid} paid • {pending} pending",
   "@worksheetBillsSummary": {
     "placeholders": {
-      "paid": { "type": "String" },
-      "pending": { "type": "String" }
+      "paid": {
+        "type": "String"
+      },
+      "pending": {
+        "type": "String"
+      }
     }
   },
   "billDeleted": "Bill removed",
   "undo": "Undo",
-  "selectMonthLabel": "Month",
   "essentialsBillsDebtLabel": "Essentials + Bills + Debt Payments",
   "plannedSavingsLabel": "Planned Savings",
   "flexibleSpendingLabel": "Flexible Spending",
-  "balanceCheckTitle": "Live Balance Check",
   "everyRupeeHasPurpose": "Every rupee has a purpose",
   "remainingAmount": "Remaining: {amount}",
   "@remainingAmount": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "overBudgetAmount": "Over by: {amount}",
   "@overBudgetAmount": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "upcomingBillsTitle": "Upcoming Bills",
@@ -166,7 +174,6 @@
   "billNameLabel": "Bill Name",
   "billAmountLabel": "Amount",
   "billDueDateLabel": "Due Date",
-  "markPaid": "Paid",
   "noBillsYet": "No upcoming bills added yet.",
   "spendingHabitLabel": "One spending habit I will change",
   "weeklyChecklistTitle": "Weekly Review Checklist",
@@ -178,13 +185,9 @@
   "disclaimerTitle": "Planning Note",
   "disclaimerBody": "Examples are illustrations, not guarantees. Your plan must fit your real income and obligations—never skip necessary expenses to match an example.",
   "retry": "Retry",
-  "cancel": "Cancel",
   "save": "Save",
   "delete": "Delete",
-  "edit": "Edit",
   "emptyStateMessage": "Nothing here yet. Start by entering your details.",
-  "genericError": "Something went wrong. Please try again.",
-  "toggleThemeTooltip": "Toggle light/dark theme",
   "settingsTitle": "Settings",
   "settingsAppearance": "Appearance",
   "themeSystem": "System",
@@ -197,10 +200,6 @@
   "accentRose": "Rose",
   "splashTagline": "Every rupee has a purpose",
   "splashFooter": "Calm monthly planning in ₹",
-  "onboardingStep": "Step 1 of 1",
-  "onboardingTime": "Takes 30 seconds",
-  "onboardingTitle": "Set your monthly take-home",
-  "onboardingSubtitle": "We'll split it into Essentials (52%), Savings (24%), and Flexible (24%). You can adjust anytime.",
   "onboardingContinue": "Continue",
   "onboardingSkip": "Skip",
   "onboardingBack": "Back",

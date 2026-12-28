@@ -75,7 +75,7 @@ class _SplashScreenState extends State<SplashScreen> {
                           borderRadius:
                               BorderRadius.circular(AppRadius.lg.spMin),
                           child: Image.asset(
-                            'assets/icon/app_icon.png',
+                            'assets/splash/app_icon.jpg',
                             fit: BoxFit.cover,
                             semanticLabel: l10n.appTitle,
                           ),

@@ -16,8 +16,25 @@ import '../../../widgets/disclaimer_card.dart';
 import '../viewmodel/report_viewmodel.dart';
 import '../widgets/report_preview_card.dart';
 
-class ReportScreen extends StatelessWidget {
+class ReportScreen extends StatefulWidget {
   const ReportScreen({super.key});
+
+  @override
+  State<ReportScreen> createState() => _ReportScreenState();
+}
+
+class _ReportScreenState extends State<ReportScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final vm = context.read<ReportViewModel>();
+      if (vm.reportData == null) {
+        vm.loadPreview();
+      }
+    });
+  }
 
   String _formatMonth(String key, String pattern) {
     final parts = key.split('-');
@@ -155,7 +172,9 @@ class ReportScreen extends StatelessWidget {
                     final path =
                         vm.savedFilePath ?? await vm.savePdfToDevice();
                     if (path != null) {
-                      await Share.shareXFiles([XFile(path)]);
+                      await SharePlus.instance.share(
+                        ShareParams(files: [XFile(path)]),
+                      );
                     }
                   },
           ),

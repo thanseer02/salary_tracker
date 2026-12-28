@@ -24,9 +24,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navWorksheet => 'Work';
 
   @override
-  String get navReports => 'Reports';
-
-  @override
   String get homeTitle => 'Overview';
 
   @override
@@ -65,9 +62,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeActionReport => 'Report';
-
-  @override
-  String get homeBalancedHint => 'Every rupee has a purpose';
 
   @override
   String get homeUnbalancedHint => 'Adjust allocations in Worksheet';
@@ -116,16 +110,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get reportPreviewTitle => 'Report Preview';
-
-  @override
   String get salaryPlanTitle => 'Salary Plan';
 
   @override
   String get monthlyTakeHomeLabel => 'Monthly Take-Home Income';
-
-  @override
-  String get splitPercentagesTitle => 'Split Percentages';
 
   @override
   String get essentialsLabel => 'Essentials / Needs';
@@ -135,17 +123,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flexibleLabel => 'Flexible';
-
-  @override
-  String totalPercentageLabel(int percent) {
-    return 'Total: $percent%';
-  }
-
-  @override
-  String get percentageMustEqual100 => 'Percentages must total 100%';
-
-  @override
-  String get computedAmountsTitle => 'Monthly Breakdown';
 
   @override
   String get annualSavingsLabel => 'Annual Savings (12 months)';
@@ -209,22 +186,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Update the plan instead of borrowing to meet a savings target.';
 
   @override
-  String get colMonth => 'Month';
-
-  @override
   String get colTarget => 'Target';
 
   @override
   String get colActual => 'Actual';
 
   @override
-  String get colTotalSaved => 'Total Saved';
-
-  @override
   String get missedBadge => 'Missed';
-
-  @override
-  String get onTrackBadge => 'On track';
 
   @override
   String get editGoal => 'Edit Goal';
@@ -260,9 +228,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worksheetLeftToAssign => 'Left to assign';
 
   @override
-  String get worksheetAdjustHint => 'Adjust allocations to balance the month';
-
-  @override
   String worksheetBillsSummary(String paid, String pending) {
     return '$paid paid • $pending pending';
   }
@@ -274,9 +239,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get undo => 'Undo';
 
   @override
-  String get selectMonthLabel => 'Month';
-
-  @override
   String get essentialsBillsDebtLabel => 'Essentials + Bills + Debt Payments';
 
   @override
@@ -284,9 +246,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flexibleSpendingLabel => 'Flexible Spending';
-
-  @override
-  String get balanceCheckTitle => 'Live Balance Check';
 
   @override
   String get everyRupeeHasPurpose => 'Every rupee has a purpose';
@@ -318,9 +277,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billDueDateLabel => 'Due Date';
-
-  @override
-  String get markPaid => 'Paid';
 
   @override
   String get noBillsYet => 'No upcoming bills added yet.';
@@ -357,26 +313,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
-  String get cancel => 'Cancel';
-
-  @override
   String get save => 'Save';
 
   @override
   String get delete => 'Delete';
 
   @override
-  String get edit => 'Edit';
-
-  @override
   String get emptyStateMessage =>
       'Nothing here yet. Start by entering your details.';
-
-  @override
-  String get genericError => 'Something went wrong. Please try again.';
-
-  @override
-  String get toggleThemeTooltip => 'Toggle light/dark theme';
 
   @override
   String get settingsTitle => 'Settings';
@@ -413,19 +357,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashFooter => 'Calm monthly planning in ₹';
-
-  @override
-  String get onboardingStep => 'Step 1 of 1';
-
-  @override
-  String get onboardingTime => 'Takes 30 seconds';
-
-  @override
-  String get onboardingTitle => 'Set your monthly take-home';
-
-  @override
-  String get onboardingSubtitle =>
-      'We\'ll split it into Essentials (52%), Savings (24%), and Flexible (24%). You can adjust anytime.';
 
   @override
   String get onboardingContinue => 'Continue';

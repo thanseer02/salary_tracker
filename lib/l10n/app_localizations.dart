@@ -124,12 +124,6 @@ abstract class AppLocalizations {
   /// **'Work'**
   String get navWorksheet;
 
-  /// No description provided for @navReports.
-  ///
-  /// In en, this message translates to:
-  /// **'Reports'**
-  String get navReports;
-
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
@@ -201,12 +195,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report'**
   String get homeActionReport;
-
-  /// No description provided for @homeBalancedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Every rupee has a purpose'**
-  String get homeBalancedHint;
 
   /// No description provided for @homeUnbalancedHint.
   ///
@@ -280,12 +268,6 @@ abstract class AppLocalizations {
   /// **'Saved to {path}'**
   String reportSavedTo(String path);
 
-  /// No description provided for @reportPreviewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Report Preview'**
-  String get reportPreviewTitle;
-
   /// No description provided for @salaryPlanTitle.
   ///
   /// In en, this message translates to:
@@ -297,12 +279,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly Take-Home Income'**
   String get monthlyTakeHomeLabel;
-
-  /// No description provided for @splitPercentagesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Split Percentages'**
-  String get splitPercentagesTitle;
 
   /// No description provided for @essentialsLabel.
   ///
@@ -321,24 +297,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flexible'**
   String get flexibleLabel;
-
-  /// No description provided for @totalPercentageLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Total: {percent}%'**
-  String totalPercentageLabel(int percent);
-
-  /// No description provided for @percentageMustEqual100.
-  ///
-  /// In en, this message translates to:
-  /// **'Percentages must total 100%'**
-  String get percentageMustEqual100;
-
-  /// No description provided for @computedAmountsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly Breakdown'**
-  String get computedAmountsTitle;
 
   /// No description provided for @annualSavingsLabel.
   ///
@@ -448,12 +406,6 @@ abstract class AppLocalizations {
   /// **'Update the plan instead of borrowing to meet a savings target.'**
   String get missedMonthGuidance;
 
-  /// No description provided for @colMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Month'**
-  String get colMonth;
-
   /// No description provided for @colTarget.
   ///
   /// In en, this message translates to:
@@ -466,23 +418,11 @@ abstract class AppLocalizations {
   /// **'Actual'**
   String get colActual;
 
-  /// No description provided for @colTotalSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Saved'**
-  String get colTotalSaved;
-
   /// No description provided for @missedBadge.
   ///
   /// In en, this message translates to:
   /// **'Missed'**
   String get missedBadge;
-
-  /// No description provided for @onTrackBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'On track'**
-  String get onTrackBadge;
 
   /// No description provided for @editGoal.
   ///
@@ -550,12 +490,6 @@ abstract class AppLocalizations {
   /// **'Left to assign'**
   String get worksheetLeftToAssign;
 
-  /// No description provided for @worksheetAdjustHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Adjust allocations to balance the month'**
-  String get worksheetAdjustHint;
-
   /// No description provided for @worksheetBillsSummary.
   ///
   /// In en, this message translates to:
@@ -574,12 +508,6 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get undo;
 
-  /// No description provided for @selectMonthLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Month'**
-  String get selectMonthLabel;
-
   /// No description provided for @essentialsBillsDebtLabel.
   ///
   /// In en, this message translates to:
@@ -597,12 +525,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flexible Spending'**
   String get flexibleSpendingLabel;
-
-  /// No description provided for @balanceCheckTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Live Balance Check'**
-  String get balanceCheckTitle;
 
   /// No description provided for @everyRupeeHasPurpose.
   ///
@@ -657,12 +579,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Due Date'**
   String get billDueDateLabel;
-
-  /// No description provided for @markPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid'**
-  String get markPaid;
 
   /// No description provided for @noBillsYet.
   ///
@@ -730,12 +646,6 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retry;
 
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
-
   /// No description provided for @save.
   ///
   /// In en, this message translates to:
@@ -748,29 +658,11 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
-  /// No description provided for @edit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get edit;
-
   /// No description provided for @emptyStateMessage.
   ///
   /// In en, this message translates to:
   /// **'Nothing here yet. Start by entering your details.'**
   String get emptyStateMessage;
-
-  /// No description provided for @genericError.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong. Please try again.'**
-  String get genericError;
-
-  /// No description provided for @toggleThemeTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle light/dark theme'**
-  String get toggleThemeTooltip;
 
   /// No description provided for @settingsTitle.
   ///
@@ -843,30 +735,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calm monthly planning in ₹'**
   String get splashFooter;
-
-  /// No description provided for @onboardingStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Step 1 of 1'**
-  String get onboardingStep;
-
-  /// No description provided for @onboardingTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Takes 30 seconds'**
-  String get onboardingTime;
-
-  /// No description provided for @onboardingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Set your monthly take-home'**
-  String get onboardingTitle;
-
-  /// No description provided for @onboardingSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'We\'ll split it into Essentials (52%), Savings (24%), and Flexible (24%). You can adjust anytime.'**
-  String get onboardingSubtitle;
 
   /// No description provided for @onboardingContinue.
   ///

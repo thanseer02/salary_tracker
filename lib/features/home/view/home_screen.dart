@@ -189,16 +189,19 @@ class HomeScreen extends StatelessWidget {
               GlassChip(
                 icon: Icons.pie_chart_outline_rounded,
                 label: l10n.homeActionSplit,
+                useBlur: false,
                 onTap: () => _go(1),
               ),
               GlassChip(
                 icon: Icons.receipt_long_outlined,
                 label: l10n.homeActionWorksheet,
+                useBlur: false,
                 onTap: () => _go(3),
               ),
               GlassChip(
                 icon: Icons.picture_as_pdf_outlined,
                 label: l10n.homeActionReport,
+                useBlur: false,
                 onTap: () {
                   HapticFeedback.selectionClick();
                   Navigator.of(context).pushNamed(AppRoutes.reports);

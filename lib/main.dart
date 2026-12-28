@@ -110,7 +110,7 @@ class SalaryPlannerApp extends StatelessWidget {
         ChangeNotifierProvider<ReportViewModel>(
           create: (ctx) => ReportViewModel(
             ctx.read<ReportRepository>(),
-          )..loadPreview(),
+          ),
         ),
       ],
       child: ScreenUtilInit(
