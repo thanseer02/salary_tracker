@@ -17,12 +17,12 @@ class PdfReportGenerator {
 
 Future<Uint8List> _buildPdfBytes(ReportData data) async {
   final doc = pw.Document();
-  final primary = PdfColor.fromInt(0xFF0F766E);
-  final essentialsColor = PdfColor.fromInt(0xFF4F46E5);
-  final savingsColor = PdfColor.fromInt(0xFF16A34A);
-  final flexibleColor = PdfColor.fromInt(0xFFF59E0B);
-  final borderColor = PdfColor.fromInt(0xFFE2E8F0);
-  final mutedColor = PdfColor.fromInt(0xFF475569);
+  const primary = PdfColor.fromInt(0xFF0F766E);
+  const essentialsColor = PdfColor.fromInt(0xFF475569);
+  const savingsColor = PdfColor.fromInt(0xFF0F766E);
+  const flexibleColor = PdfColor.fromInt(0xFFD97706);
+  const borderColor = PdfColor.fromInt(0xFFE2E8F0);
+  const mutedColor = PdfColor.fromInt(0xFF64748B);
 
   String fmt(int paise) =>
       CurrencyFormatter.formatPaise(paise, showSymbol: false);

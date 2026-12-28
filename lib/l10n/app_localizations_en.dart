@@ -90,10 +90,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savePdf => 'Save PDF';
 
   @override
-  String get sharePdf => 'Share';
+  String get sharePdf => 'Share Report';
 
   @override
   String get printPdf => 'Print';
+
+  @override
+  String reportSummaryTitle(String month) {
+    return '$month Summary';
+  }
+
+  @override
+  String reportBillsSummary(int paid, int pending) {
+    return 'Bills: $paid paid • $pending pending';
+  }
+
+  @override
+  String reportSavedFile(String month) {
+    return 'Saved as salary-report-$month.pdf';
+  }
 
   @override
   String reportSavedTo(String path) {
@@ -209,6 +224,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get missedBadge => 'Missed';
 
   @override
+  String get onTrackBadge => 'On track';
+
+  @override
+  String get editGoal => 'Edit Goal';
+
+  @override
+  String get tapToLog => 'Tap to log';
+
+  @override
+  String get currentMonthLabel => 'Now';
+
+  @override
+  String get logSavingsTitle => 'Log Actual Savings';
+
+  @override
   String get saveTracker => 'Save Tracker';
 
   @override
@@ -216,6 +246,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get worksheetTitle => 'Monthly Worksheet';
+
+  @override
+  String get worksheetTabSummary => 'Summary';
+
+  @override
+  String get worksheetTabBills => 'Bills';
+
+  @override
+  String get worksheetTabReview => 'Review';
+
+  @override
+  String get worksheetLeftToAssign => 'Left to assign';
+
+  @override
+  String get worksheetAdjustHint => 'Adjust allocations to balance the month';
+
+  @override
+  String worksheetBillsSummary(String paid, String pending) {
+    return '$paid paid • $pending pending';
+  }
+
+  @override
+  String get billDeleted => 'Bill removed';
+
+  @override
+  String get undo => 'Undo';
 
   @override
   String get selectMonthLabel => 'Month';

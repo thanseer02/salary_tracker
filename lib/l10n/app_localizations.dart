@@ -247,7 +247,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharePdf.
   ///
   /// In en, this message translates to:
-  /// **'Share'**
+  /// **'Share Report'**
   String get sharePdf;
 
   /// No description provided for @printPdf.
@@ -255,6 +255,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print'**
   String get printPdf;
+
+  /// No description provided for @reportSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} Summary'**
+  String reportSummaryTitle(String month);
+
+  /// No description provided for @reportBillsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills: {paid} paid • {pending} pending'**
+  String reportBillsSummary(int paid, int pending);
+
+  /// No description provided for @reportSavedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as salary-report-{month}.pdf'**
+  String reportSavedFile(String month);
 
   /// No description provided for @reportSavedTo.
   ///
@@ -460,6 +478,36 @@ abstract class AppLocalizations {
   /// **'Missed'**
   String get missedBadge;
 
+  /// No description provided for @onTrackBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get onTrackBadge;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Goal'**
+  String get editGoal;
+
+  /// No description provided for @tapToLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to log'**
+  String get tapToLog;
+
+  /// No description provided for @currentMonthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get currentMonthLabel;
+
+  /// No description provided for @logSavingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Actual Savings'**
+  String get logSavingsTitle;
+
   /// No description provided for @saveTracker.
   ///
   /// In en, this message translates to:
@@ -477,6 +525,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly Worksheet'**
   String get worksheetTitle;
+
+  /// No description provided for @worksheetTabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get worksheetTabSummary;
+
+  /// No description provided for @worksheetTabBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get worksheetTabBills;
+
+  /// No description provided for @worksheetTabReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get worksheetTabReview;
+
+  /// No description provided for @worksheetLeftToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to assign'**
+  String get worksheetLeftToAssign;
+
+  /// No description provided for @worksheetAdjustHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust allocations to balance the month'**
+  String get worksheetAdjustHint;
+
+  /// No description provided for @worksheetBillsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid • {pending} pending'**
+  String worksheetBillsSummary(String paid, String pending);
+
+  /// No description provided for @billDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill removed'**
+  String get billDeleted;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
 
   /// No description provided for @selectMonthLabel.
   ///

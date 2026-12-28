@@ -1,17 +1,25 @@
-import 'package:material_ui/material_ui.dart';
-import '../../../l10n/app_localizations.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/constants/design_tokens.dart';
 import '../../../core/currency_formatter.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../utils/brand_colors.dart';
-import '../../../utils/styles.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/money_input.dart';
+import '../../../core/widgets/money_text.dart';
+import '../../../core/widgets/primary_button.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../widgets/disclaimer_card.dart';
 import '../../../widgets/state_view.dart';
 import '../model/monthly_worksheet.dart';
 import '../viewmodel/worksheet_viewmodel.dart';
+
+enum _WorksheetTab { summary, bills, review }
 
 class WorksheetScreen extends StatefulWidget {
   const WorksheetScreen({super.key});
@@ -21,47 +29,33 @@ class WorksheetScreen extends StatefulWidget {
 }
 
 class _WorksheetScreenState extends State<WorksheetScreen> {
-  final _incomeController = TextEditingController();
-  final _essentialsController = TextEditingController();
-  final _savingsController = TextEditingController();
-  final _flexibleController = TextEditingController();
-  final _habitController = TextEditingController();
-  String? _syncedMonthKey;
+  _WorksheetTab _tab = _WorksheetTab.summary;
 
-  @override
-  void dispose() {
-    _incomeController.dispose();
-    _essentialsController.dispose();
-    _savingsController.dispose();
-    _flexibleController.dispose();
-    _habitController.dispose();
-    super.dispose();
+  void _shiftMonth(WorksheetViewModel vm, int delta) {
+    final parts = vm.selectedMonthKey.split('-');
+    if (parts.length != 2) return;
+    final year = int.tryParse(parts[0]) ?? DateTime.now().year;
+    final month = int.tryParse(parts[1]) ?? DateTime.now().month;
+    final next = DateTime(year, month + delta, 1);
+    HapticFeedback.selectionClick();
+    vm.load(DateFormat('yyyy-MM').format(next));
   }
 
-  void _syncControllers(MonthlyWorksheet ws) {
-    if (_syncedMonthKey == ws.monthKey) return;
-    _incomeController.text =
-        CurrencyFormatter.formatPaiseForInput(ws.takeHomePaise);
-    _essentialsController.text =
-        CurrencyFormatter.formatPaiseForInput(ws.essentialsPaise);
-    _savingsController.text =
-        CurrencyFormatter.formatPaiseForInput(ws.plannedSavingsPaise);
-    _flexibleController.text =
-        CurrencyFormatter.formatPaiseForInput(ws.flexiblePaise);
-    _habitController.text = ws.spendingHabitNote;
-    _syncedMonthKey = ws.monthKey;
+  String _formatMonthTitle(String monthKey) {
+    final parts = monthKey.split('-');
+    if (parts.length != 2) return monthKey;
+    final year = int.tryParse(parts[0]) ?? DateTime.now().year;
+    final month = int.tryParse(parts[1]) ?? DateTime.now().month;
+    return DateFormat('MMMM yyyy').format(DateTime(year, month, 1));
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final brand = context.brand;
+    final colors = context.colors;
+    final text = context.text;
     final vm = context.watch<WorksheetViewModel>();
     final ws = vm.worksheet;
-
-    if (ws != null) {
-      _syncControllers(ws);
-    }
 
     return StateView(
       isLoading: vm.isLoading,
@@ -71,237 +65,530 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
       child: ws == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
-              padding:
-                  EdgeInsets.fromLTRB(16.spMin, 8.spMin, 16.spMin, 24.spMin),
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.md.spMin,
+                AppSpacing.xs.spMin,
+                AppSpacing.md.spMin,
+                AppSpacing.navBarClearance.spMin,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Worksheet',
-                      style: tsS22W700.copyWith(color: brand.onSurface)),
-                  SizedBox(height: 4.spMin),
-                  Text('Give every rupee a job',
-                      style: tsS12W400.copyWith(color: brand.onSurfaceVariant)),
-                  SizedBox(height: 12.spMin),
-                  _MonthSelector(
-                    selectedMonthKey: vm.selectedMonthKey,
-                    onChanged: (key) => vm.load(key),
-                  ),
-                  SizedBox(height: 12.spMin),
-                  _BalanceHero(worksheet: ws),
-                  SizedBox(height: 24.spMin),
-                  LayoutBuilder(builder: (context, constraints) {
-                    final cards = <Widget>[
-                      _AmountCard(
-                          label: l10n.monthlyTakeHomeLabel,
-                          icon: Icons.account_balance_wallet_outlined,
-                          color: const Color(0xFF10B981),
-                          controller: _incomeController,
-                          onChanged: vm.updateTakeHome),
-                      _AmountCard(
-                          label: l10n.essentialsBillsDebtLabel,
-                          icon: Icons.home_work_outlined,
-                          color: const Color(0xFF6366F1),
-                          controller: _essentialsController,
-                          onChanged: vm.updateEssentials)
-                    ];
-                    if (constraints.maxWidth < 390.spMin) {
-                      return Column(children: [
-                        for (final card in cards)
-                          Padding(
-                              padding: EdgeInsets.only(bottom: 8.spMin),
-                              child: card)
-                      ]);
-                    }
-                    return Row(children: [
-                      Expanded(child: cards.first),
-                      SizedBox(width: 10.spMin),
-                      Expanded(child: cards.last)
-                    ]);
-                  }),
-                  SizedBox(height: 10.spMin),
-                  LayoutBuilder(builder: (context, constraints) {
-                    final cards = <Widget>[
-                      _AmountCard(
-                          label: l10n.plannedSavingsLabel,
-                          icon: Icons.savings_outlined,
-                          color: const Color(0xFF10B981),
-                          controller: _savingsController,
-                          onChanged: vm.updatePlannedSavings),
-                      _AmountCard(
-                          label: l10n.flexibleSpendingLabel,
-                          icon: Icons.local_cafe_outlined,
-                          color: const Color(0xFFF59E0B),
-                          controller: _flexibleController,
-                          onChanged: vm.updateFlexible)
-                    ];
-                    if (constraints.maxWidth < 390.spMin) {
-                      return Column(children: [
-                        for (final card in cards)
-                          Padding(
-                              padding: EdgeInsets.only(bottom: 8.spMin),
-                              child: card)
-                      ]);
-                    }
-                    return Row(children: [
-                      Expanded(child: cards.first),
-                      SizedBox(width: 10.spMin),
-                      Expanded(child: cards.last)
-                    ]);
-                  }),
-                  SizedBox(height: 12.spMin),
-                  _EquationStrip(worksheet: ws),
-                  SizedBox(height: 16.spMin),
-                  Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(16.spMin),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                l10n.upcomingBillsTitle,
-                                style:
-                                    tsS16W600.copyWith(color: brand.onSurface),
-                              ),
-                              TextButton.icon(
-                                onPressed: () => _showBillDialog(context, vm),
-                                icon: Icon(Icons.add, size: 18.spMin),
-                                label: Text(l10n.addBill),
-                              ),
-                            ],
-                          ),
-                          if (ws.bills.isEmpty)
-                            Padding(
-                              padding: EdgeInsets.symmetric(vertical: 8.spMin),
-                              child: Text(
-                                l10n.noBillsYet,
-                                style: tsS14W400.copyWith(
-                                  color: brand.onSurfaceVariant,
-                                ),
-                              ),
-                            )
-                          else
-                            ...List.generate(ws.bills.length, (index) {
-                              final bill = ws.bills[index];
-                              return ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                leading: Checkbox(
-                                  value: bill.isPaid,
-                                  onChanged: (_) => vm.toggleBillPaid(index),
-                                ),
-                                title: Text(
-                                  bill.name,
-                                  style: tsS14W600.copyWith(
-                                    color: brand.onSurface,
-                                    decoration: bill.isPaid
-                                        ? TextDecoration.lineThrough
-                                        : null,
-                                  ),
-                                ),
-                                subtitle: Text(
-                                  '${CurrencyFormatter.formatPaise(bill.amountPaise)} • ${bill.dueDate}',
-                                  style: tsS12W400.copyWith(
-                                    color: brand.onSurfaceVariant,
-                                  ),
-                                ),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    IconButton(
-                                      icon: Icon(Icons.edit, size: 18.spMin),
-                                      onPressed: () => _showBillDialog(
-                                        context,
-                                        vm,
-                                        existing: bill,
-                                        index: index,
-                                      ),
-                                    ),
-                                    IconButton(
-                                      icon: Icon(
-                                        Icons.delete_outline,
-                                        size: 18.spMin,
-                                        color: brand.danger,
-                                      ),
-                                      onPressed: () => vm.deleteBill(index),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            }),
-                        ],
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      IconButton(
+                        onPressed: () => _shiftMonth(vm, -1),
+                        icon: const Icon(Icons.chevron_left_rounded),
                       ),
-                    ),
-                  ),
-                  SizedBox(height: 16.spMin),
-                  TextField(
-                    controller: _habitController,
-                    maxLines: 2,
-                    decoration: InputDecoration(
-                      labelText: l10n.spendingHabitLabel,
-                    ),
-                    onChanged: vm.updateSpendingHabit,
-                  ),
-                  SizedBox(height: 16.spMin),
-                  Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(16.spMin),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.weeklyChecklistTitle,
-                            style: tsS16W600.copyWith(color: brand.onSurface),
-                          ),
-                          CheckboxListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(l10n.checkTransactionsItem),
-                            value: ws.checkTransactions,
-                            onChanged: (v) =>
-                                vm.toggleChecklist(checkTransactions: v),
-                          ),
-                          CheckboxListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(l10n.updateSavingsItem),
-                            value: ws.updateSavings,
-                            onChanged: (v) =>
-                                vm.toggleChecklist(updateSavings: v),
-                          ),
-                          CheckboxListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(l10n.noteUpcomingBillsItem),
-                            value: ws.noteUpcomingBills,
-                            onChanged: (v) =>
-                                vm.toggleChecklist(noteUpcomingBills: v),
-                          ),
-                        ],
+                      Text(
+                        _formatMonthTitle(vm.selectedMonthKey),
+                        style: text.titleMedium,
                       ),
+                      IconButton(
+                        onPressed: () => _shiftMonth(vm, 1),
+                        icon: const Icon(Icons.chevron_right_rounded),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: AppSpacing.xs.spMin),
+                  SegmentedButton<_WorksheetTab>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: _WorksheetTab.summary,
+                        label: Text(l10n.worksheetTabSummary),
+                      ),
+                      ButtonSegment(
+                        value: _WorksheetTab.bills,
+                        label: Text(l10n.worksheetTabBills),
+                      ),
+                      ButtonSegment(
+                        value: _WorksheetTab.review,
+                        label: Text(l10n.worksheetTabReview),
+                      ),
+                    ],
+                    selected: {_tab},
+                    onSelectionChanged: (selection) {
+                      HapticFeedback.selectionClick();
+                      setState(() => _tab = selection.first);
+                    },
+                    style: SegmentedButton.styleFrom(
+                      selectedBackgroundColor: colors.primaryContainer,
+                      selectedForegroundColor: colors.onPrimaryContainer,
                     ),
                   ),
-                  SizedBox(height: 16.spMin),
-                  FilledButton(
-                    onPressed: !vm.isSaving
-                        ? () async {
-                            final ok = await vm.save();
-                            if (ok && context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(l10n.worksheetSaved)),
-                              );
-                            }
-                          }
-                        : null,
-                    child: Text(l10n.saveWorksheet),
+                  SizedBox(height: AppSpacing.md.spMin),
+                  AnimatedSwitcher(
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : AppDurations.fast,
+                    child: KeyedSubtree(
+                      key: ValueKey<_WorksheetTab>(_tab),
+                      child: switch (_tab) {
+                        _WorksheetTab.summary => _SummarySection(
+                            worksheet: ws,
+                            vm: vm,
+                          ),
+                        _WorksheetTab.bills => _BillsSection(
+                            worksheet: ws,
+                            vm: vm,
+                          ),
+                        _WorksheetTab.review => _ReviewSection(
+                            worksheet: ws,
+                            vm: vm,
+                          ),
+                      },
+                    ),
                   ),
-                  SizedBox(height: 16.spMin),
-                  const DisclaimerCard(),
                 ],
               ),
             ),
     );
   }
+}
 
-  Future<void> _showBillDialog(
+class _SummarySection extends StatelessWidget {
+  const _SummarySection({
+    required this.worksheet,
+    required this.vm,
+  });
+
+  final MonthlyWorksheet worksheet;
+  final WorksheetViewModel vm;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final tokens = context.tokens;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _BalanceHeroCard(worksheet: worksheet),
+        SizedBox(height: AppSpacing.md.spMin),
+        AppCard(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.xxs.spMin),
+          child: Column(
+            children: [
+              _AllocationRow(
+                label: l10n.monthlyTakeHomeLabel,
+                paise: worksheet.takeHomePaise,
+                dotColor: context.colors.primary,
+                onTap: () => _editAmount(
+                  context,
+                  label: l10n.monthlyTakeHomeLabel,
+                  currentPaise: worksheet.takeHomePaise,
+                  onSave: (v) async {
+                    vm.updateTakeHome(v);
+                    await vm.save();
+                  },
+                ),
+              ),
+              const Divider(),
+              _AllocationRow(
+                label: l10n.essentialsBillsDebtLabel,
+                paise: worksheet.essentialsPaise,
+                dotColor: tokens.essentials,
+                onTap: () => _editAmount(
+                  context,
+                  label: l10n.essentialsBillsDebtLabel,
+                  currentPaise: worksheet.essentialsPaise,
+                  onSave: (v) async {
+                    vm.updateEssentials(v);
+                    await vm.save();
+                  },
+                ),
+              ),
+              const Divider(),
+              _AllocationRow(
+                label: l10n.plannedSavingsLabel,
+                paise: worksheet.plannedSavingsPaise,
+                dotColor: tokens.savings,
+                onTap: () => _editAmount(
+                  context,
+                  label: l10n.plannedSavingsLabel,
+                  currentPaise: worksheet.plannedSavingsPaise,
+                  onSave: (v) async {
+                    vm.updatePlannedSavings(v);
+                    await vm.save();
+                  },
+                ),
+              ),
+              const Divider(),
+              _AllocationRow(
+                label: l10n.flexibleSpendingLabel,
+                paise: worksheet.flexiblePaise,
+                dotColor: tokens.flexible,
+                onTap: () => _editAmount(
+                  context,
+                  label: l10n.flexibleSpendingLabel,
+                  currentPaise: worksheet.flexiblePaise,
+                  onSave: (v) async {
+                    vm.updateFlexible(v);
+                    await vm.save();
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _editAmount(
+    BuildContext context, {
+    required String label,
+    required int currentPaise,
+    required Future<void> Function(String) onSave,
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = TextEditingController(
+      text: currentPaise > 0
+          ? CurrencyFormatter.formatPaise(currentPaise, showSymbol: false)
+          : '',
+    );
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) {
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.md.spMin,
+            0,
+            AppSpacing.md.spMin,
+            MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg.spMin,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(label, style: ctx.text.titleLarge),
+              SizedBox(height: AppSpacing.md.spMin),
+              MoneyInput(
+                controller: controller,
+                label: label,
+                autofocus: true,
+              ),
+              SizedBox(height: AppSpacing.md.spMin),
+              PrimaryButton(
+                label: l10n.save,
+                onPressed: () async {
+                  await onSave(controller.text);
+                  if (ctx.mounted) Navigator.of(ctx).pop();
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.worksheetSaved)),
+                    );
+                  }
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    controller.dispose();
+  }
+}
+
+class _BalanceHeroCard extends StatelessWidget {
+  const _BalanceHeroCard({required this.worksheet});
+
+  final MonthlyWorksheet worksheet;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final tokens = context.tokens;
+    final text = context.text;
+
+    final balanced = worksheet.isBalanced;
+    final over = worksheet.isOverBudget;
+    final accent =
+        balanced ? tokens.success : (over ? tokens.error : tokens.warning);
+    final accentBg =
+        balanced ? tokens.successBg : (over ? tokens.errorBg : tokens.warningBg);
+
+    final total = worksheet.takeHomePaise.clamp(1, 1 << 62);
+    final essFlex = (worksheet.essentialsPaise * 100 ~/ total).clamp(1, 100);
+    final savFlex =
+        (worksheet.plannedSavingsPaise * 100 ~/ total).clamp(1, 100);
+    final flxFlex = (worksheet.flexiblePaise * 100 ~/ total).clamp(1, 100);
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.worksheetLeftToAssign.toUpperCase(), style: text.labelMedium),
+          SizedBox(height: AppSpacing.xxs.spMin),
+          Row(
+            children: [
+              Expanded(
+                child: MoneyText(
+                  paise: worksheet.balancePaise.abs(),
+                  style: text.displaySmall,
+                ),
+              ),
+              AnimatedContainer(
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : AppDurations.fast,
+                width: 36.spMin,
+                height: 36.spMin,
+                decoration: BoxDecoration(
+                  color: accentBg,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  balanced ? Icons.check_rounded : Icons.priority_high_rounded,
+                  color: accent,
+                  size: 20.spMin,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: AppSpacing.xxs.spMin),
+          Text(
+            balanced
+                ? l10n.everyRupeeHasPurpose
+                : (over
+                    ? l10n.overBudgetAmount(
+                        CurrencyFormatter.formatPaise(
+                          worksheet.balancePaise.abs(),
+                        ),
+                      )
+                    : l10n.remainingAmount(
+                        CurrencyFormatter.formatPaise(worksheet.balancePaise),
+                      )),
+            style: text.bodySmall?.copyWith(color: accent),
+          ),
+          SizedBox(height: AppSpacing.md.spMin),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.pill.spMin),
+            child: SizedBox(
+              height: 8.spMin,
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: essFlex,
+                    child: Container(color: tokens.essentials),
+                  ),
+                  Expanded(
+                    flex: savFlex,
+                    child: Container(color: tokens.savings),
+                  ),
+                  Expanded(
+                    flex: flxFlex,
+                    child: Container(color: tokens.flexible),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AllocationRow extends StatelessWidget {
+  const _AllocationRow({
+    required this.label,
+    required this.paise,
+    required this.dotColor,
+    required this.onTap,
+  });
+
+  final String label;
+  final int paise;
+  final Color dotColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = context.text;
+    final tokens = context.tokens;
+
+    return InkWell(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      child: Container(
+        constraints: BoxConstraints(
+          minHeight: AppSpacing.minTouchTarget.spMin,
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSpacing.md.spMin,
+          vertical: AppSpacing.sm.spMin,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 10.spMin,
+              height: 10.spMin,
+              decoration: BoxDecoration(
+                color: dotColor,
+                shape: BoxShape.circle,
+              ),
+            ),
+            SizedBox(width: AppSpacing.sm.spMin),
+            Expanded(
+              child: Text(label, style: text.bodyMedium),
+            ),
+            MoneyText(paise: paise, style: text.titleSmall),
+            SizedBox(width: AppSpacing.xxs.spMin),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 18.spMin,
+              color: tokens.textMuted,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BillsSection extends StatelessWidget {
+  const _BillsSection({
+    required this.worksheet,
+    required this.vm,
+  });
+
+  final MonthlyWorksheet worksheet;
+  final WorksheetViewModel vm;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final tokens = context.tokens;
+    final text = context.text;
+
+    final paidTotal = worksheet.bills
+        .where((b) => b.isPaid)
+        .fold<int>(0, (sum, b) => sum + b.amountPaise);
+    final pendingTotal = worksheet.bills
+        .where((b) => !b.isPaid)
+        .fold<int>(0, (sum, b) => sum + b.amountPaise);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (worksheet.bills.isNotEmpty) ...[
+          Text(
+            l10n.worksheetBillsSummary(
+              CurrencyFormatter.formatPaise(paidTotal),
+              CurrencyFormatter.formatPaise(pendingTotal),
+            ),
+            style: text.bodySmall,
+          ),
+          SizedBox(height: AppSpacing.xs.spMin),
+        ],
+        PrimaryButton(
+          label: l10n.addBill,
+          icon: Icons.add_rounded,
+          onPressed: () => _showBillSheet(context, vm),
+        ),
+        SizedBox(height: AppSpacing.md.spMin),
+        if (worksheet.bills.isEmpty)
+          AppCard(
+            child: EmptyState(
+              icon: Icons.receipt_long_outlined,
+              title: l10n.noBillsYet,
+            ),
+          )
+        else
+          AppCard(
+            padding: EdgeInsets.symmetric(vertical: AppSpacing.xxs.spMin),
+            child: Column(
+              children: [
+                for (var i = 0; i < worksheet.bills.length; i++) ...[
+                  Dismissible(
+                    key: ValueKey('bill_${worksheet.bills[i].name}_$i'),
+                    direction: DismissDirection.endToStart,
+                    background: Container(
+                      alignment: Alignment.centerRight,
+                      padding: EdgeInsets.only(right: AppSpacing.md.spMin),
+                      color: tokens.errorBg,
+                      child: Icon(
+                        Icons.delete_outline_rounded,
+                        color: tokens.error,
+                      ),
+                    ),
+                    onDismissed: (_) async {
+                      final removed = worksheet.bills[i];
+                      HapticFeedback.lightImpact();
+                      vm.deleteBill(i);
+                      await vm.save();
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(l10n.billDeleted),
+                            action: SnackBarAction(
+                              label: l10n.undo,
+                              onPressed: () async {
+                                vm.addBill(
+                                  name: removed.name,
+                                  amountPaise: removed.amountPaise,
+                                  dueDate: removed.dueDate,
+                                );
+                                await vm.save();
+                              },
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    child: ListTile(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xs.spMin,
+                      ),
+                      leading: Checkbox(
+                        value: worksheet.bills[i].isPaid,
+                        onChanged: (_) async {
+                          HapticFeedback.selectionClick();
+                          vm.toggleBillPaid(i);
+                          await vm.save();
+                        },
+                      ),
+                      title: Text(
+                        worksheet.bills[i].name,
+                        style: text.titleSmall?.copyWith(
+                          decoration: worksheet.bills[i].isPaid
+                              ? TextDecoration.lineThrough
+                              : null,
+                        ),
+                      ),
+                      subtitle: Text(
+                        worksheet.bills[i].dueDate,
+                        style: text.bodySmall,
+                      ),
+                      trailing: MoneyText(
+                        paise: worksheet.bills[i].amountPaise,
+                        style: text.titleSmall,
+                      ),
+                      onTap: () => _showBillSheet(
+                        context,
+                        vm,
+                        existing: worksheet.bills[i],
+                        index: i,
+                      ),
+                    ),
+                  ),
+                  if (i < worksheet.bills.length - 1) const Divider(),
+                ],
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _showBillSheet(
     BuildContext context,
     WorksheetViewModel vm, {
     UpcomingBill? existing,
@@ -311,277 +598,203 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
     final nameController = TextEditingController(text: existing?.name ?? '');
     final amountController = TextEditingController(
       text: existing != null
-          ? CurrencyFormatter.formatPaiseForInput(existing.amountPaise)
+          ? CurrencyFormatter.formatPaise(
+              existing.amountPaise,
+              showSymbol: false,
+            )
           : '',
     );
     final dueController = TextEditingController(text: existing?.dueDate ?? '');
 
-    await showDialog<void>(
+    await showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       builder: (ctx) {
-        return AlertDialog(
-          title: Text(existing == null ? l10n.addBill : l10n.editBill),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameController,
-                decoration: InputDecoration(labelText: l10n.billNameLabel),
-              ),
-              SizedBox(height: 10.spMin),
-              TextField(
-                controller: amountController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: l10n.billAmountLabel,
-                  prefixText: '₹ ',
-                ),
-              ),
-              SizedBox(height: 10.spMin),
-              TextField(
-                controller: dueController,
-                decoration: InputDecoration(labelText: l10n.billDueDateLabel),
-              ),
-            ],
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.md.spMin,
+            0,
+            AppSpacing.md.spMin,
+            MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg.spMin,
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(l10n.cancel),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  existing == null ? l10n.addBill : l10n.editBill,
+                  style: ctx.text.titleLarge,
+                ),
+                SizedBox(height: AppSpacing.md.spMin),
+                TextField(
+                  controller: nameController,
+                  decoration: InputDecoration(labelText: l10n.billNameLabel),
+                ),
+                SizedBox(height: AppSpacing.sm.spMin),
+                MoneyInput(
+                  controller: amountController,
+                  label: l10n.billAmountLabel,
+                ),
+                SizedBox(height: AppSpacing.sm.spMin),
+                TextField(
+                  controller: dueController,
+                  decoration: InputDecoration(labelText: l10n.billDueDateLabel),
+                ),
+                SizedBox(height: AppSpacing.md.spMin),
+                PrimaryButton(
+                  label: l10n.save,
+                  onPressed: () async {
+                    final name = nameController.text.trim();
+                    final amount = CurrencyFormatter.tryParseRupeesToPaise(
+                      amountController.text,
+                    );
+                    if (name.isEmpty || amount == null) return;
+                    if (existing != null && index != null) {
+                      vm.updateBill(
+                        index,
+                        existing.copyWith(
+                          name: name,
+                          amountPaise: amount,
+                          dueDate: dueController.text.trim(),
+                        ),
+                      );
+                    } else {
+                      vm.addBill(
+                        name: name,
+                        amountPaise: amount,
+                        dueDate: dueController.text.trim(),
+                      );
+                    }
+                    await vm.save();
+                    if (ctx.mounted) Navigator.of(ctx).pop();
+                  },
+                ),
+              ],
             ),
-            FilledButton(
-              onPressed: () {
-                final name = nameController.text.trim();
-                final amount = CurrencyFormatter.tryParseRupeesToPaise(
-                  amountController.text,
-                );
-                if (name.isEmpty || amount == null) return;
-                if (existing != null && index != null) {
-                  vm.updateBill(
-                    index,
-                    existing.copyWith(
-                      name: name,
-                      amountPaise: amount,
-                      dueDate: dueController.text.trim(),
-                    ),
-                  );
-                } else {
-                  vm.addBill(
-                    name: name,
-                    amountPaise: amount,
-                    dueDate: dueController.text.trim(),
-                  );
-                }
-                Navigator.of(ctx).pop();
-              },
-              child: Text(l10n.save),
-            ),
-          ],
+          ),
         );
       },
     );
+    nameController.dispose();
+    amountController.dispose();
+    dueController.dispose();
   }
 }
 
-class _BalanceHero extends StatelessWidget {
-  const _BalanceHero({required this.worksheet});
-  final MonthlyWorksheet worksheet;
-
-  @override
-  Widget build(BuildContext context) {
-    final brand = context.brand;
-    final balanced = worksheet.isBalanced;
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(18.spMin),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('LEFT TO ASSIGN',
-              style: tsS12W600.copyWith(
-                  color: brand.onSurfaceVariant, letterSpacing: 1.2)),
-          SizedBox(height: 4.spMin),
-          Row(children: [
-            Expanded(
-                child: TweenAnimationBuilder<double>(
-                    tween: Tween(
-                        begin: 0, end: worksheet.balancePaise.abs() / 100.0),
-                    duration: MediaQuery.disableAnimationsOf(context)
-                        ? Duration.zero
-                        : const Duration(milliseconds: 300),
-                    curve: Curves.easeOutCubic,
-                    builder: (context, value, _) => Text(
-                        balanced
-                            ? '₹0'
-                            : '${CurrencyFormatter.symbol}${NumberFormat('#,##,##0').format(value.round())}${worksheet.isOverBudget ? ' over' : ''}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium
-                            ?.copyWith(
-                                fontSize: 36.spMin,
-                                fontWeight: FontWeight.w800,
-                                color: brand.onSurface)))),
-            Container(
-                width: 34.spMin,
-                height: 34.spMin,
-                decoration: BoxDecoration(
-                    color: brand.success.withOpacity(0.14),
-                    shape: BoxShape.circle),
-                child: Icon(
-                    balanced ? Icons.check_rounded : Icons.pending_outlined,
-                    color: brand.success,
-                    size: 20.spMin))
-          ]),
-          SizedBox(height: 4.spMin),
-          Text(
-              balanced
-                  ? 'Every rupee has a purpose'
-                  : 'Adjust your plan to balance the month',
-              style: tsS12W400.copyWith(color: brand.onSurfaceVariant)),
-          SizedBox(height: 16.spMin),
-          ClipRRect(
-              borderRadius: BorderRadius.circular(999.spMin),
-              child: SizedBox(
-                  height: 9.spMin,
-                  child: Row(children: [
-                    Expanded(
-                        flex: worksheet.takeHomePaise == 0
-                            ? 1
-                            : worksheet.essentialsPaise
-                                .clamp(0, worksheet.takeHomePaise)
-                                .toInt(),
-                        child: Container(color: context.tokens.essentials)),
-                    Expanded(
-                        flex: worksheet.takeHomePaise == 0
-                            ? 1
-                            : worksheet.plannedSavingsPaise
-                                .clamp(0, worksheet.takeHomePaise)
-                                .toInt(),
-                        child: Container(color: context.tokens.savings)),
-                    Expanded(
-                        flex: worksheet.takeHomePaise == 0
-                            ? 1
-                            : worksheet.flexiblePaise
-                                .clamp(0, worksheet.takeHomePaise)
-                                .toInt(),
-                        child: Container(color: context.tokens.flexible))
-                  ]))),
-          SizedBox(height: 8.spMin),
-          Text('Essentials     Savings     Flexible',
-              style: tsS12W400.copyWith(color: brand.onSurfaceVariant)),
-        ]),
-      ),
-    );
-  }
-}
-
-class _AmountCard extends StatelessWidget {
-  const _AmountCard(
-      {required this.label,
-      required this.icon,
-      required this.color,
-      required this.controller,
-      required this.onChanged});
-  final String label;
-  final IconData icon;
-  final Color color;
-  final TextEditingController controller;
-  final ValueChanged<String> onChanged;
-
-  @override
-  Widget build(BuildContext context) => Card(
-      child: Padding(
-          padding: EdgeInsets.all(12.spMin),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Container(
-                  width: 30.spMin,
-                  height: 30.spMin,
-                  decoration: BoxDecoration(
-                      color: color.withOpacity(0.14),
-                      borderRadius: BorderRadius.circular(9.spMin)),
-                  child: Icon(icon, color: color, size: 17.spMin)),
-              SizedBox(width: 7.spMin),
-              Expanded(
-                  child: Text(label,
-                      maxLines: 2,
-                      style: tsS12W600.copyWith(
-                          color: context.brand.onSurfaceVariant)))
-            ]),
-            SizedBox(height: 8.spMin),
-            TextField(
-                controller: controller,
-                keyboardType: TextInputType.number,
-                style: tsS18W700.copyWith(color: context.brand.onSurface),
-                decoration: const InputDecoration(
-                    prefixText: '₹ ',
-                    isDense: true,
-                    contentPadding: EdgeInsets.zero,
-                    border: InputBorder.none),
-                onChanged: onChanged),
-          ])));
-}
-
-class _EquationStrip extends StatelessWidget {
-  const _EquationStrip({required this.worksheet});
-  final MonthlyWorksheet worksheet;
-  @override
-  Widget build(BuildContext context) {
-    final muted = context.brand.onSurfaceVariant;
-    Widget pill(String text) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 7.spMin, vertical: 6.spMin),
-        decoration: BoxDecoration(
-            color: context.brand.surfaceContainer,
-            borderRadius: BorderRadius.circular(8.spMin)),
-        child: Text(text,
-            style: tsS12W600.copyWith(color: context.brand.onSurface)));
-    return Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 5.spMin,
-        runSpacing: 5.spMin,
-        children: [
-          pill('Income'),
-          Text('−', style: tsS12W600.copyWith(color: muted)),
-          pill('Essentials'),
-          Text('−', style: tsS12W600.copyWith(color: muted)),
-          pill('Savings'),
-          Text('−', style: tsS12W600.copyWith(color: muted)),
-          pill('Flexible'),
-          Text('=', style: tsS12W600.copyWith(color: muted)),
-          pill(CurrencyFormatter.formatPaise(worksheet.balancePaise))
-        ]);
-  }
-}
-
-class _MonthSelector extends StatelessWidget {
-  const _MonthSelector({
-    required this.selectedMonthKey,
-    required this.onChanged,
+class _ReviewSection extends StatefulWidget {
+  const _ReviewSection({
+    required this.worksheet,
+    required this.vm,
   });
 
-  final String selectedMonthKey;
-  final ValueChanged<String> onChanged;
+  final MonthlyWorksheet worksheet;
+  final WorksheetViewModel vm;
+
+  @override
+  State<_ReviewSection> createState() => _ReviewSectionState();
+}
+
+class _ReviewSectionState extends State<_ReviewSection> {
+  late final TextEditingController _habitController;
+
+  @override
+  void initState() {
+    super.initState();
+    _habitController =
+        TextEditingController(text: widget.worksheet.spendingHabitNote);
+  }
+
+  @override
+  void didUpdateWidget(covariant _ReviewSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.worksheet.monthKey != widget.worksheet.monthKey) {
+      _habitController.text = widget.worksheet.spendingHabitNote;
+    }
+  }
+
+  @override
+  void dispose() {
+    _habitController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final now = DateTime.now();
-    final keys = List.generate(12, (i) {
-      final d = DateTime(now.year, now.month - 2 + i, 1);
-      return DateFormat('yyyy-MM').format(d);
-    });
-    if (!keys.contains(selectedMonthKey)) {
-      keys.insert(0, selectedMonthKey);
-    }
+    final ws = widget.worksheet;
 
-    return DropdownButtonFormField<String>(
-      initialValue: selectedMonthKey,
-      decoration: InputDecoration(labelText: l10n.selectMonthLabel),
-      items:
-          keys.map((k) => DropdownMenuItem(value: k, child: Text(k))).toList(),
-      onChanged: (v) {
-        if (v != null) onChanged(v);
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: l10n.weeklyChecklistTitle),
+        AppCard(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.xxs.spMin),
+          child: Column(
+            children: [
+              CheckboxListTile(
+                title: Text(l10n.checkTransactionsItem),
+                value: ws.checkTransactions,
+                onChanged: (v) async {
+                  HapticFeedback.selectionClick();
+                  widget.vm.toggleChecklist(checkTransactions: v);
+                  await widget.vm.save();
+                },
+              ),
+              const Divider(),
+              CheckboxListTile(
+                title: Text(l10n.updateSavingsItem),
+                value: ws.updateSavings,
+                onChanged: (v) async {
+                  HapticFeedback.selectionClick();
+                  widget.vm.toggleChecklist(updateSavings: v);
+                  await widget.vm.save();
+                },
+              ),
+              const Divider(),
+              CheckboxListTile(
+                title: Text(l10n.noteUpcomingBillsItem),
+                value: ws.noteUpcomingBills,
+                onChanged: (v) async {
+                  HapticFeedback.selectionClick();
+                  widget.vm.toggleChecklist(noteUpcomingBills: v);
+                  await widget.vm.save();
+                },
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: AppSpacing.md.spMin),
+        AppCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextField(
+                controller: _habitController,
+                maxLines: 3,
+                decoration: InputDecoration(
+                  labelText: l10n.spendingHabitLabel,
+                ),
+                onChanged: widget.vm.updateSpendingHabit,
+              ),
+              SizedBox(height: AppSpacing.sm.spMin),
+              PrimaryButton(
+                label: l10n.saveWorksheet,
+                onPressed: () async {
+                  final ok = await widget.vm.save();
+                  if (ok && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.worksheetSaved)),
+                    );
+                  }
+                },
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: AppSpacing.md.spMin),
+        const DisclaimerCard(),
+      ],
     );
   }
 }
