@@ -24,8 +24,7 @@ class TrackerScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final vm = context.read<TrackerViewModel>();
 
-    return Selector<
-        TrackerViewModel,
+    return Selector<TrackerViewModel,
         ({bool isLoading, String? errorMessage, SavingsTracker? tracker})>(
       selector: (_, m) => (
         isLoading: m.isLoading,
@@ -46,8 +45,7 @@ class TrackerScreen extends StatelessWidget {
 
         final entries = tracker.entries;
         final runningTotals = tracker.runningTotalsPaise;
-        final totalSavedPaise =
-            runningTotals.isEmpty ? 0 : runningTotals.last;
+        final totalSavedPaise = runningTotals.isEmpty ? 0 : runningTotals.last;
         final annualTargetPaise = tracker.annualTargetPaise;
         final progressRatio = annualTargetPaise <= 0
             ? 0.0
@@ -57,12 +55,11 @@ class TrackerScreen extends StatelessWidget {
             entries.indexWhere((e) => e.monthLabel == currentMonthLabel);
         final hasMissedMonth =
             entries.any((e) => e.isMissed && e.actualPaise > 0);
-        final onTrackCount = entries
-            .where((e) => e.actualPaise > 0 && !e.isMissed)
-            .length;
+        final onTrackCount =
+            entries.where((e) => e.actualPaise > 0 && !e.isMissed).length;
 
         final mediaPadding = MediaQuery.paddingOf(context);
-        final topPadding = mediaPadding.top + kToolbarHeight;
+        final topPadding = mediaPadding.top;
         final bottomPadding =
             82.spMin + mediaPadding.bottom + AppSpacing.md.spMin;
 
@@ -74,7 +71,7 @@ class TrackerScreen extends StatelessWidget {
           child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
               AppSpacing.md.spMin,
-              topPadding + AppSpacing.xs.spMin,
+              topPadding,
               AppSpacing.md.spMin,
               bottomPadding,
             ),

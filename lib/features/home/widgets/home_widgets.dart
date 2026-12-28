@@ -41,116 +41,169 @@ class HomeBalanceHeroCard extends StatelessWidget {
     final savFlex = ((ws?.plannedSavingsPaise ?? 0) * 100 ~/ total).clamp(1, 100);
     final flxFlex = ((ws?.flexiblePaise ?? 0) * 100 ~/ total).clamp(1, 100);
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.lg.spMin),
-      child: Container(
-        padding: EdgeInsets.all(AppSpacing.md.spMin),
+    final cs = context.colors;
+    final highContrast = MediaQuery.highContrastOf(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final radius = BorderRadius.circular(AppRadius.lg.spMin);
+
+    return RepaintBoundary(
+      child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: tokens.heroGradient,
-          borderRadius: BorderRadius.circular(AppRadius.lg.spMin),
+          borderRadius: radius,
+          boxShadow: highContrast
+              ? null
+              : [
+                  BoxShadow(
+                    color: cs.primary.withValues(alpha: isDark ? 0.28 : 0.22),
+                    blurRadius: 24.spMin,
+                    offset: Offset(0, 10.spMin),
+                  ),
+                  BoxShadow(
+                    color: cs.shadow.withValues(alpha: isDark ? 0.28 : 0.10),
+                    blurRadius: 12.spMin,
+                    offset: Offset(0, 4.spMin),
+                  ),
+                ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  l10n.homeBalanceLabel.toUpperCase(),
-                  style: text.labelMedium?.copyWith(
-                    color: AppColors.onHeroGradient.withValues(alpha: 0.85),
-                  ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: CustomPaint(
+            foregroundPainter: WaterDropOverlayPainter(
+              topLeftColor: highContrast
+                  ? tokens.cardBorder
+                  : AppColors.onHeroGradient.withValues(alpha: 0.48),
+              bottomRightColor: highContrast
+                  ? tokens.cardBorder
+                  : AppColors.onHeroGradient.withValues(alpha: 0.10),
+              highlightColor: highContrast
+                  ? Colors.transparent
+                  : AppColors.onHeroGradient.withValues(
+                      alpha: isDark ? 0.20 : 0.30,
+                    ),
+              refractColor: highContrast
+                  ? Colors.transparent
+                  : cs.primaryContainer.withValues(alpha: 0.14),
+              radius: radius,
+              strokeWidth: 1.25.spMin,
+            ),
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: radius,
+              child: Container(
+                padding: EdgeInsets.all(AppSpacing.md.spMin),
+                decoration: BoxDecoration(
+                  gradient: tokens.heroGradient,
+                  borderRadius: radius,
                 ),
-                AnimatedContainer(
-                  duration: MediaQuery.disableAnimationsOf(context)
-                      ? Duration.zero
-                      : AppDurations.fast,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xs.spMin,
-                    vertical: AppSpacing.xxs.spMin,
-                  ),
-                  decoration: BoxDecoration(
-                    color: accentBg,
-                    borderRadius: BorderRadius.circular(AppRadius.pill.spMin),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        isBalanced
-                            ? Icons.check_circle_rounded
-                            : Icons.info_rounded,
-                        size: 14.spMin,
-                        color: accent,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          l10n.homeBalanceLabel.toUpperCase(),
+                          style: text.labelMedium?.copyWith(
+                            color: AppColors.onHeroGradient
+                                .withValues(alpha: 0.85),
+                          ),
+                        ),
+                        AnimatedContainer(
+                          duration: MediaQuery.disableAnimationsOf(context)
+                              ? Duration.zero
+                              : AppDurations.fast,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppSpacing.xs.spMin,
+                            vertical: AppSpacing.xxs.spMin,
+                          ),
+                          decoration: BoxDecoration(
+                            color: accentBg,
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.pill.spMin),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                isBalanced
+                                    ? Icons.check_circle_rounded
+                                    : Icons.info_rounded,
+                                size: 14.spMin,
+                                color: accent,
+                              ),
+                              SizedBox(width: AppSpacing.xxs.spMin),
+                              Text(
+                                isBalanced
+                                    ? l10n.everyRupeeHasPurpose
+                                    : (isOver
+                                        ? l10n.overBudgetAmount(
+                                            CurrencyFormatter.formatPaise(
+                                              ws!.balancePaise.abs(),
+                                            ),
+                                          )
+                                        : l10n.remainingAmount(
+                                            CurrencyFormatter.formatPaise(
+                                              ws!.balancePaise,
+                                            ),
+                                          )),
+                                style: text.labelSmall?.copyWith(
+                                  color: accent,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: AppSpacing.xs.spMin),
+                    MoneyText(
+                      paise: ws?.balancePaise.abs() ?? 0,
+                      style: text.displaySmall?.copyWith(
+                        color: AppColors.onHeroGradient,
                       ),
-                      SizedBox(width: AppSpacing.xxs.spMin),
-                      Text(
-                        isBalanced
-                            ? l10n.everyRupeeHasPurpose
-                            : (isOver
-                                ? l10n.overBudgetAmount(
-                                    CurrencyFormatter.formatPaise(
-                                      ws!.balancePaise.abs(),
-                                    ),
-                                  )
-                                : l10n.remainingAmount(
-                                    CurrencyFormatter.formatPaise(
-                                      ws!.balancePaise,
-                                    ),
-                                  )),
-                        style: text.labelSmall?.copyWith(
-                          color: accent,
-                          fontWeight: FontWeight.w600,
+                    ),
+                    SizedBox(height: AppSpacing.xxs.spMin),
+                    Text(
+                      ws != null
+                          ? l10n.homeIncomeSummary(
+                              CurrencyFormatter.formatPaise(ws.takeHomePaise),
+                            )
+                          : l10n.homeUnbalancedHint,
+                      style: text.bodySmall?.copyWith(
+                        color:
+                            AppColors.onHeroGradient.withValues(alpha: 0.85),
+                      ),
+                    ),
+                    SizedBox(height: AppSpacing.md.spMin),
+                    ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(AppRadius.pill.spMin),
+                      child: SizedBox(
+                        height: 8.spMin,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: essFlex,
+                              child: Container(color: tokens.essentials),
+                            ),
+                            Expanded(
+                              flex: savFlex,
+                              child: Container(color: tokens.savings),
+                            ),
+                            Expanded(
+                              flex: flxFlex,
+                              child: Container(color: tokens.flexible),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: AppSpacing.xs.spMin),
-            MoneyText(
-              paise: ws?.balancePaise.abs() ?? 0,
-              style: text.displaySmall?.copyWith(
-                color: AppColors.onHeroGradient,
-              ),
-            ),
-            SizedBox(height: AppSpacing.xxs.spMin),
-            Text(
-              ws != null
-                  ? l10n.homeIncomeSummary(
-                      CurrencyFormatter.formatPaise(ws.takeHomePaise),
-                    )
-                  : l10n.homeUnbalancedHint,
-              style: text.bodySmall?.copyWith(
-                color: AppColors.onHeroGradient.withValues(alpha: 0.85),
-              ),
-            ),
-            SizedBox(height: AppSpacing.md.spMin),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadius.pill.spMin),
-              child: SizedBox(
-                height: 8.spMin,
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: essFlex,
-                      child: Container(color: tokens.essentials),
-                    ),
-                    Expanded(
-                      flex: savFlex,
-                      child: Container(color: tokens.savings),
-                    ),
-                    Expanded(
-                      flex: flxFlex,
-                      child: Container(color: tokens.flexible),
                     ),
                   ],
                 ),
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

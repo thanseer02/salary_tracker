@@ -45,27 +45,38 @@ class GlassSurface extends StatelessWidget {
     final highContrast = MediaQuery.highContrastOf(context);
     final blurEnabled = useBlur && !highContrast;
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tintTop = blurEnabled
+        ? tokens.glassTintTop
+        : tokens.glassSolidFallback.withValues(alpha: isDark ? 0.78 : 0.86);
+    final tintBottom = blurEnabled
+        ? tokens.glassTintBottom
+        : tokens.glassSolidFallback.withValues(alpha: isDark ? 0.64 : 0.72);
+    final specularAlpha = isDark ? 0.14 : 0.48;
+
     final inner = CustomPaint(
-      painter: _GlassRimPainter(
+      foregroundPainter: WaterDropOverlayPainter(
         topLeftColor:
-            blurEnabled ? tokens.glassRimTopLeft : tokens.cardBorder,
+            highContrast ? tokens.cardBorder : tokens.glassRimTopLeft,
         bottomRightColor:
-            blurEnabled ? tokens.glassRimBottomRight : tokens.cardBorder,
+            highContrast ? tokens.cardBorder : tokens.glassRimBottomRight,
+        highlightColor: cs.onPrimary.withValues(alpha: highContrast ? 0 : specularAlpha),
+        refractColor: cs.primary.withValues(alpha: highContrast ? 0 : (isDark ? 0.10 : 0.06)),
         radius: radius,
-        strokeWidth: 1.spMin,
+        strokeWidth: 1.15.spMin,
       ),
       child: Container(
         padding: padding,
         decoration: BoxDecoration(
           borderRadius: radius,
-          color: blurEnabled ? null : tokens.glassSolidFallback,
-          gradient: blurEnabled
-              ? LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [tokens.glassTintTop, tokens.glassTintBottom],
-                )
-              : null,
+          color: highContrast ? tokens.glassSolidFallback : null,
+          gradient: highContrast
+              ? null
+              : LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [tintTop, tintBottom],
+                ),
         ),
         child: child,
       ),
@@ -77,9 +88,14 @@ class GlassSurface extends StatelessWidget {
         boxShadow: showShadow && !highContrast
             ? [
                 BoxShadow(
-                  color: cs.shadow.withValues(alpha: 0.08),
-                  blurRadius: 24.spMin,
+                  color: cs.shadow.withValues(alpha: isDark ? 0.24 : 0.08),
+                  blurRadius: 22.spMin,
                   offset: Offset(0, 8.spMin),
+                ),
+                BoxShadow(
+                  color: cs.primary.withValues(alpha: isDark ? 0.08 : 0.05),
+                  blurRadius: 12.spMin,
+                  offset: Offset(0, 2.spMin),
                 ),
               ]
             : null,
@@ -346,16 +362,20 @@ class GlassAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-class _GlassRimPainter extends CustomPainter {
-  const _GlassRimPainter({
+class WaterDropOverlayPainter extends CustomPainter {
+  const WaterDropOverlayPainter({
     required this.topLeftColor,
     required this.bottomRightColor,
+    required this.highlightColor,
+    required this.refractColor,
     required this.radius,
     required this.strokeWidth,
   });
 
   final Color topLeftColor;
   final Color bottomRightColor;
+  final Color highlightColor;
+  final Color refractColor;
   final BorderRadius radius;
   final double strokeWidth;
 
@@ -363,20 +383,45 @@ class _GlassRimPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     final rrect = radius.toRRect(rect).deflate(strokeWidth / 2);
-    final paint = Paint()
+
+    // Subtle curved top-left water-drop specular sheen.
+    if (highlightColor.a > 0) {
+      final sheenPaint = Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(-0.75, -1.05),
+          radius: 1.15,
+          colors: [
+            highlightColor,
+            refractColor,
+            Colors.transparent,
+          ],
+          stops: const [0.0, 0.45, 1.0],
+        ).createShader(rect);
+      canvas.drawRRect(rrect, sheenPaint);
+    }
+
+    // Crisp luminous liquid rim border (bright top-left → soft bottom-right).
+    final rimPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..shader = LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [topLeftColor, bottomRightColor],
+        colors: [
+          topLeftColor,
+          bottomRightColor,
+          topLeftColor.withValues(alpha: topLeftColor.a * 0.45),
+        ],
+        stops: const [0.0, 0.55, 1.0],
       ).createShader(rect);
-    canvas.drawRRect(rrect, paint);
+    canvas.drawRRect(rrect, rimPaint);
   }
 
   @override
-  bool shouldRepaint(_GlassRimPainter old) =>
+  bool shouldRepaint(WaterDropOverlayPainter old) =>
       old.topLeftColor != topLeftColor ||
       old.bottomRightColor != bottomRightColor ||
+      old.highlightColor != highlightColor ||
+      old.refractColor != refractColor ||
       old.strokeWidth != strokeWidth;
 }
