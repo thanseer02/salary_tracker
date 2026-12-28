@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/constants/design_tokens.dart';
 import 'core/database/app_database.dart';
 import 'core/theme/app_theme.dart';
-import 'core/widgets/glass_surface.dart';
+import 'core/widgets/glass_nav_bar.dart';
 import 'features/home/view/home_screen.dart';
 import 'features/onboarding/view/onboarding_screen.dart';
 import 'features/onboarding/view/splash_screen.dart';
@@ -240,46 +240,36 @@ class _HomeShellState extends State<HomeShell> {
           child: screens[_currentIndex],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        minimum: EdgeInsets.fromLTRB(
-          AppSpacing.md.spMin,
-          0,
-          AppSpacing.md.spMin,
-          AppSpacing.sm.spMin,
-        ),
-        child: GlassSurface(
-          child: NavigationBar(
-            selectedIndex: _currentIndex,
-            onDestinationSelected: _setTab,
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home_rounded),
-                label: l10n.navHome,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.pie_chart_outline_rounded),
-                selectedIcon: const Icon(Icons.pie_chart_rounded),
-                label: l10n.navPlan,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.calendar_month_outlined),
-                selectedIcon: const Icon(Icons.calendar_month_rounded),
-                label: l10n.navTracker,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.receipt_long_outlined),
-                selectedIcon: const Icon(Icons.receipt_long_rounded),
-                label: l10n.navWorksheet,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.picture_as_pdf_outlined),
-                selectedIcon: const Icon(Icons.picture_as_pdf_rounded),
-                label: l10n.navReports,
-              ),
-            ],
+      bottomNavigationBar: GlassNavBar(
+        currentIndex: _currentIndex,
+        onTap: _setTab,
+        items: [
+          NavItem(
+            icon: Icons.home_outlined,
+            activeIcon: Icons.home_rounded,
+            label: l10n.navHome,
           ),
-        ),
+          NavItem(
+            icon: Icons.pie_chart_outline_rounded,
+            activeIcon: Icons.pie_chart_rounded,
+            label: l10n.navPlan,
+          ),
+          NavItem(
+            icon: Icons.calendar_month_outlined,
+            activeIcon: Icons.calendar_month_rounded,
+            label: l10n.navTracker,
+          ),
+          NavItem(
+            icon: Icons.receipt_long_outlined,
+            activeIcon: Icons.receipt_long_rounded,
+            label: l10n.navWorksheet,
+          ),
+          NavItem(
+            icon: Icons.picture_as_pdf_outlined,
+            activeIcon: Icons.picture_as_pdf_rounded,
+            label: l10n.navReports,
+          ),
+        ],
       ),
     );
   }

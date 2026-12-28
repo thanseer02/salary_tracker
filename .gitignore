@@ -1,9 +1,72 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# IDE
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# FVM (keep .fvmrc committed, ignore local SDK cache)
 .fvm/
+.fvm/flutter_sdk
+
+# Flutter / Dart / Pub
 .dart_tool/
-build/
+.flutter-plugins
+.flutter-plugins-dependencies
 .packages
 .pub-cache/
 .pub/
-*.iml
-.idea/
-.DS_Store
+build/
+coverage/
+doc/api/
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/**/GeneratedPluginRegistrant.java
+*.jks
+*.keystore
+
+# iOS / macOS
+ios/Flutter/.last_build_id
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Flutter/flutter_export_environment.sh
+ios/Pods/
+ios/.symlinks/
+macos/Flutter/GeneratedPluginRegistrant.swift
+macos/Flutter/ephemeral/
+macos/Pods/
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+DerivedData/
+
+# Web / Desktop generated
+linux/flutter/ephemeral/
+windows/flutter/ephemeral/
