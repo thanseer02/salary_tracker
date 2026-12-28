@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/design_tokens.dart';
 import '../../../core/currency_formatter.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/animated_progress_ring.dart';
+import '../../../core/widgets/glass_surface.dart';
 import '../../../core/widgets/money_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../worksheet/model/monthly_worksheet.dart';
@@ -197,6 +199,123 @@ class HomeBillRow extends StatelessWidget {
             ),
           ),
           MoneyText(paise: bill.amountPaise, style: text.titleSmall),
+        ],
+      ),
+    );
+  }
+}
+
+class HomeSavingsGoalCard extends StatelessWidget {
+  const HomeSavingsGoalCard({
+    super.key,
+    required this.hasTracker,
+    required this.progressRatio,
+    required this.totalSavedPaise,
+    required this.annualTargetPaise,
+    required this.onTap,
+  });
+
+  final bool hasTracker;
+  final double progressRatio;
+  final int totalSavedPaise;
+  final int annualTargetPaise;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final text = context.text;
+
+    return GlassCard(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              AnimatedProgressRing(
+                progress: progressRatio,
+                size: 40.spMin,
+                strokeWidth: 4.5.spMin,
+              ),
+              SizedBox(width: AppSpacing.xs.spMin),
+              Expanded(
+                child: Text(
+                  l10n.homeSavingsGoal,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.labelMedium,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: AppSpacing.xs.spMin),
+          MoneyText(paise: totalSavedPaise, style: text.titleMedium),
+          if (hasTracker)
+            Text(
+              l10n.savedOfTarget(
+                CurrencyFormatter.formatPaise(totalSavedPaise),
+                CurrencyFormatter.formatPaise(annualTargetPaise),
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodySmall,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class HomeDailyFlexCard extends StatelessWidget {
+  const HomeDailyFlexCard({
+    super.key,
+    required this.dailyFlexiblePaise,
+    required this.daysInCurrentMonth,
+    required this.onTap,
+  });
+
+  final int dailyFlexiblePaise;
+  final int daysInCurrentMonth;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final tokens = context.tokens;
+    final text = context.text;
+
+    return GlassCard(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.wb_sunny_outlined,
+                size: 18.spMin,
+                color: tokens.flexible,
+              ),
+              SizedBox(width: AppSpacing.xs.spMin),
+              Expanded(
+                child: Text(
+                  l10n.homeDailyFlex,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.labelMedium,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: AppSpacing.sm.spMin),
+          MoneyText(paise: dailyFlexiblePaise, style: text.titleMedium),
+          Text(
+            l10n.homePerDay(daysInCurrentMonth),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: text.bodySmall,
+          ),
         ],
       ),
     );

@@ -4,176 +4,146 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/design_tokens.dart';
-import '../../../core/currency_formatter.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/animated_progress_ring.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/money_text.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../widgets/disclaimer_card.dart';
 import '../../../widgets/state_view.dart';
 import '../model/savings_tracker.dart';
 import '../viewmodel/tracker_viewmodel.dart';
+import '../widgets/tracker_summary_widgets.dart';
 import '../widgets/tracker_widgets.dart';
 
 class TrackerScreen extends StatelessWidget {
   const TrackerScreen({super.key});
 
+  static final DateFormat _monthFormat = DateFormat('MMM yyyy');
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = context.colors;
-    final tokens = context.tokens;
     final text = context.text;
-    final vm = context.watch<TrackerViewModel>();
-    final tracker = vm.tracker;
+    final vm = context.read<TrackerViewModel>();
 
-    final currentMonthLabel = DateFormat('MMM yyyy').format(DateTime.now());
-    final hasMissedMonth =
-        tracker?.entries.any((e) => e.isMissed && e.actualPaise > 0) ?? false;
-    final topPadding = MediaQuery.paddingOf(context).top + kToolbarHeight;
-    final bottomPadding =
-        82.spMin + MediaQuery.paddingOf(context).bottom + AppSpacing.md.spMin;
+    return Selector<
+        TrackerViewModel,
+        ({bool isLoading, String? errorMessage, SavingsTracker? tracker})>(
+      selector: (_, m) => (
+        isLoading: m.isLoading,
+        errorMessage: m.errorMessage,
+        tracker: m.tracker,
+      ),
+      builder: (context, state, _) {
+        final tracker = state.tracker;
+        if (tracker == null) {
+          return StateView(
+            isLoading: state.isLoading,
+            errorMessage: state.errorMessage,
+            isEmpty: !state.isLoading && state.errorMessage == null,
+            onRetry: vm.load,
+            child: const SizedBox.shrink(),
+          );
+        }
 
-    return StateView(
-      isLoading: vm.isLoading,
-      errorMessage: tracker == null ? vm.errorMessage : null,
-      isEmpty: tracker == null && !vm.isLoading && vm.errorMessage == null,
-      onRetry: vm.load,
-      child: tracker == null
-          ? const SizedBox.shrink()
-          : SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(
-                AppSpacing.md.spMin,
-                topPadding + AppSpacing.xs.spMin,
-                AppSpacing.md.spMin,
-                bottomPadding,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          tracker.goalName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.titleLarge,
-                        ),
+        final entries = tracker.entries;
+        final runningTotals = tracker.runningTotalsPaise;
+        final totalSavedPaise =
+            runningTotals.isEmpty ? 0 : runningTotals.last;
+        final annualTargetPaise = tracker.annualTargetPaise;
+        final progressRatio = annualTargetPaise <= 0
+            ? 0.0
+            : (totalSavedPaise / annualTargetPaise).clamp(0.0, 1.0);
+        final currentMonthLabel = _monthFormat.format(DateTime.now());
+        final hasMissedMonth =
+            entries.any((e) => e.isMissed && e.actualPaise > 0);
+
+        final mediaPadding = MediaQuery.paddingOf(context);
+        final topPadding = mediaPadding.top + kToolbarHeight;
+        final bottomPadding =
+            82.spMin + mediaPadding.bottom + AppSpacing.md.spMin;
+
+        return StateView(
+          isLoading: state.isLoading,
+          errorMessage: null,
+          isEmpty: false,
+          onRetry: vm.load,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.md.spMin,
+              topPadding + AppSpacing.xs.spMin,
+              AppSpacing.md.spMin,
+              bottomPadding,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        tracker.goalName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.titleLarge,
                       ),
-                      IconButton(
-                        tooltip: l10n.editGoal,
-                        visualDensity: VisualDensity.compact,
-                        onPressed: () => _showGoalSheet(context, vm, tracker),
-                        icon: Icon(
-                          Icons.edit_outlined,
-                          size: 20.spMin,
-                          color: colors.primary,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: AppSpacing.xxs.spMin),
-                  AppCard(
-                    child: Row(
-                      children: [
-                        AnimatedProgressRing(
-                          progress: tracker.progressRatio,
-                          size: 84.spMin,
-                          strokeWidth: 8.spMin,
-                        ),
-                        SizedBox(width: AppSpacing.md.spMin),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.annualTargetProgress.toUpperCase(),
-                                style: text.labelMedium,
-                              ),
-                              SizedBox(height: AppSpacing.xxs.spMin),
-                              MoneyText(
-                                paise: tracker.totalSavedPaise,
-                                style: text.headlineMedium,
-                              ),
-                              Text(
-                                l10n.savedOfTarget(
-                                  CurrencyFormatter.formatPaise(
-                                    tracker.totalSavedPaise,
-                                  ),
-                                  CurrencyFormatter.formatPaise(
-                                    tracker.annualTargetPaise,
-                                  ),
-                                ),
-                                style: text.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ),
-                  ),
-                  if (hasMissedMonth) ...[
-                    SizedBox(height: AppSpacing.sm.spMin),
-                    Container(
-                      padding: EdgeInsets.all(AppSpacing.sm.spMin),
-                      decoration: BoxDecoration(
-                        color: tokens.warningBg,
-                        borderRadius: BorderRadius.circular(AppRadius.md.spMin),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.lightbulb_outline_rounded,
-                            size: 18.spMin,
-                            color: tokens.warning,
-                          ),
-                          SizedBox(width: AppSpacing.xs.spMin),
-                          Expanded(
-                            child: Text(
-                              l10n.missedMonthGuidance,
-                              style: text.bodySmall?.copyWith(
-                                color: tokens.warning,
-                              ),
-                            ),
-                          ),
-                        ],
+                    IconButton(
+                      tooltip: l10n.editGoal,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => _showGoalSheet(context, vm, tracker),
+                      icon: Icon(
+                        Icons.edit_outlined,
+                        size: 20.spMin,
+                        color: colors.primary,
                       ),
                     ),
                   ],
-                  SizedBox(height: AppSpacing.lg.spMin),
-                  SectionHeader(title: l10n.trackerTitle),
-                  AppCard(
-                    padding: EdgeInsets.symmetric(
-                      vertical: AppSpacing.xxs.spMin,
-                    ),
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < tracker.entries.length; i++) ...[
-                          TrackerMonthRow(
-                            entry: tracker.entries[i],
-                            runningTotalPaise: tracker.runningTotalsPaise[i],
-                            isCurrent: tracker.entries[i].monthLabel ==
-                                currentMonthLabel,
-                            onTap: () => showTrackerLogSheet(
-                              context,
-                              vm,
-                              tracker.entries[i],
-                              i,
-                            ),
-                          ),
-                          if (i < tracker.entries.length - 1) const Divider(),
-                        ],
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.md.spMin),
-                  const DisclaimerCard(),
+                ),
+                SizedBox(height: AppSpacing.xxs.spMin),
+                TrackerProgressCard(
+                  progressRatio: progressRatio,
+                  totalSavedPaise: totalSavedPaise,
+                  annualTargetPaise: annualTargetPaise,
+                ),
+                if (hasMissedMonth) ...[
+                  SizedBox(height: AppSpacing.sm.spMin),
+                  const MissedMonthBanner(),
                 ],
-              ),
+                SizedBox(height: AppSpacing.lg.spMin),
+                SectionHeader(title: l10n.trackerTitle),
+                AppCard(
+                  padding: EdgeInsets.symmetric(
+                    vertical: AppSpacing.xxs.spMin,
+                  ),
+                  child: Column(
+                    children: [
+                      for (var i = 0; i < entries.length; i++) ...[
+                        TrackerMonthRow(
+                          entry: entries[i],
+                          runningTotalPaise: runningTotals[i],
+                          isCurrent:
+                              entries[i].monthLabel == currentMonthLabel,
+                          onTap: () => showTrackerLogSheet(
+                            context,
+                            vm,
+                            entries[i],
+                            i,
+                          ),
+                        ),
+                        if (i < entries.length - 1) const Divider(),
+                      ],
+                    ],
+                  ),
+                ),
+                SizedBox(height: AppSpacing.md.spMin),
+                const DisclaimerCard(),
+              ],
             ),
+          ),
+        );
+      },
     );
   }
 

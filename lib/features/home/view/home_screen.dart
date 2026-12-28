@@ -5,12 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/design_tokens.dart';
-import '../../../core/currency_formatter.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/animated_progress_ring.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/glass_surface.dart';
-import '../../../core/widgets/money_text.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../utils/routes.dart';
@@ -25,6 +22,8 @@ class HomeScreen extends StatelessWidget {
 
   final ValueChanged<int> onNavigateTab;
 
+  static final DateFormat _monthFormat = DateFormat('MMMM yyyy');
+
   void _go(int index) {
     HapticFeedback.selectionClick();
     onNavigateTab(index);
@@ -33,26 +32,12 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tokens = context.tokens;
     final text = context.text;
-
-    final planVm = context.watch<SalaryPlanViewModel>();
-    final trackerVm = context.watch<TrackerViewModel>();
-    final wsVm = context.watch<WorksheetViewModel>();
-
-    final plan = planVm.plan;
-    final tracker = trackerVm.tracker;
-    final ws = wsVm.worksheet;
-
-    final unpaidBills = (ws?.bills ?? const <UpcomingBill>[])
-        .where((b) => !b.isPaid)
-        .take(3)
-        .toList();
-
-    final monthTitle = DateFormat('MMMM yyyy').format(DateTime.now());
-    final topPadding = MediaQuery.paddingOf(context).top + kToolbarHeight;
+    final monthTitle = _monthFormat.format(DateTime.now());
+    final mediaPadding = MediaQuery.paddingOf(context);
+    final topPadding = mediaPadding.top + kToolbarHeight;
     final bottomPadding =
-        82.spMin + MediaQuery.paddingOf(context).bottom + AppSpacing.md.spMin;
+        82.spMin + mediaPadding.bottom + AppSpacing.md.spMin;
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
@@ -66,90 +51,68 @@ class HomeScreen extends StatelessWidget {
         children: [
           Text(monthTitle, style: text.bodySmall),
           SizedBox(height: AppSpacing.sm.spMin),
-          HomeBalanceHeroCard(worksheet: ws, onTap: () => _go(3)),
+          Selector<WorksheetViewModel, MonthlyWorksheet?>(
+            selector: (_, vm) => vm.worksheet,
+            builder: (_, ws, __) => HomeBalanceHeroCard(
+              worksheet: ws,
+              onTap: () => _go(3),
+            ),
+          ),
           SizedBox(height: AppSpacing.md.spMin),
           Row(
             children: [
               Expanded(
-                child: GlassCard(
-                  onTap: () => _go(2),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          AnimatedProgressRing(
-                            progress: tracker?.progressRatio ?? 0,
-                            size: 40.spMin,
-                            strokeWidth: 4.5.spMin,
-                          ),
-                          SizedBox(width: AppSpacing.xs.spMin),
-                          Expanded(
-                            child: Text(
-                              l10n.homeSavingsGoal,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: text.labelMedium,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: AppSpacing.xs.spMin),
-                      MoneyText(
-                        paise: tracker?.totalSavedPaise ?? 0,
-                        style: text.titleMedium,
-                      ),
-                      if (tracker != null)
-                        Text(
-                          l10n.savedOfTarget(
-                            CurrencyFormatter.formatPaise(tracker.totalSavedPaise),
-                            CurrencyFormatter.formatPaise(tracker.annualTargetPaise),
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.bodySmall,
-                        ),
-                    ],
+                child: Selector<
+                    TrackerViewModel,
+                    ({
+                      bool hasTracker,
+                      double progressRatio,
+                      int totalSavedPaise,
+                      int annualTargetPaise,
+                    })>(
+                  selector: (_, vm) {
+                    final t = vm.tracker;
+                    if (t == null) {
+                      return (
+                        hasTracker: false,
+                        progressRatio: 0.0,
+                        totalSavedPaise: 0,
+                        annualTargetPaise: 0,
+                      );
+                    }
+                    final totalSaved = t.totalSavedPaise;
+                    final annualTarget = t.annualTargetPaise;
+                    final ratio = annualTarget <= 0
+                        ? 0.0
+                        : (totalSaved / annualTarget).clamp(0.0, 1.0);
+                    return (
+                      hasTracker: true,
+                      progressRatio: ratio,
+                      totalSavedPaise: totalSaved,
+                      annualTargetPaise: annualTarget,
+                    );
+                  },
+                  builder: (_, s, __) => HomeSavingsGoalCard(
+                    hasTracker: s.hasTracker,
+                    progressRatio: s.progressRatio,
+                    totalSavedPaise: s.totalSavedPaise,
+                    annualTargetPaise: s.annualTargetPaise,
+                    onTap: () => _go(2),
                   ),
                 ),
               ),
               SizedBox(width: AppSpacing.sm.spMin),
               Expanded(
-                child: GlassCard(
-                  onTap: () => _go(1),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.wb_sunny_outlined,
-                            size: 18.spMin,
-                            color: tokens.flexible,
-                          ),
-                          SizedBox(width: AppSpacing.xs.spMin),
-                          Expanded(
-                            child: Text(
-                              l10n.homeDailyFlex,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: text.labelMedium,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: AppSpacing.sm.spMin),
-                      MoneyText(
-                        paise: planVm.dailyFlexiblePaise,
-                        style: text.titleMedium,
-                      ),
-                      Text(
-                        l10n.homePerDay(planVm.daysInCurrentMonth),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.bodySmall,
-                      ),
-                    ],
+                child: Selector<SalaryPlanViewModel,
+                    ({int dailyFlexiblePaise, int daysInCurrentMonth})>(
+                  selector: (_, vm) => (
+                    dailyFlexiblePaise: vm.dailyFlexiblePaise,
+                    daysInCurrentMonth: vm.daysInCurrentMonth,
+                  ),
+                  builder: (_, s, __) => HomeDailyFlexCard(
+                    dailyFlexiblePaise: s.dailyFlexiblePaise,
+                    daysInCurrentMonth: s.daysInCurrentMonth,
+                    onTap: () => _go(1),
                   ),
                 ),
               ),
@@ -161,24 +124,30 @@ class HomeScreen extends StatelessWidget {
             actionLabel: l10n.homeSeeAll,
             onAction: () => _go(3),
           ),
-          GlassCard(
-            useBlur: false,
-            padding: unpaidBills.isEmpty
-                ? EdgeInsets.zero
-                : EdgeInsets.all(AppSpacing.xs.spMin),
-            child: unpaidBills.isEmpty
-                ? EmptyState(
-                    icon: Icons.check_circle_outline_rounded,
-                    title: l10n.homeNoPendingBills,
-                  )
-                : Column(
-                    children: [
-                      for (var i = 0; i < unpaidBills.length; i++) ...[
-                        HomeBillRow(bill: unpaidBills[i]),
-                        if (i < unpaidBills.length - 1) const Divider(),
+          Selector<WorksheetViewModel, List<UpcomingBill>>(
+            selector: (_, vm) => (vm.worksheet?.bills ?? const <UpcomingBill>[])
+                .where((b) => !b.isPaid)
+                .take(3)
+                .toList(),
+            builder: (_, unpaidBills, __) => GlassCard(
+              useBlur: false,
+              padding: unpaidBills.isEmpty
+                  ? EdgeInsets.zero
+                  : EdgeInsets.all(AppSpacing.xs.spMin),
+              child: unpaidBills.isEmpty
+                  ? EmptyState(
+                      icon: Icons.check_circle_outline_rounded,
+                      title: l10n.homeNoPendingBills,
+                    )
+                  : Column(
+                      children: [
+                        for (var i = 0; i < unpaidBills.length; i++) ...[
+                          HomeBillRow(bill: unpaidBills[i]),
+                          if (i < unpaidBills.length - 1) const Divider(),
+                        ],
                       ],
-                    ],
-                  ),
+                    ),
+            ),
           ),
           SizedBox(height: AppSpacing.lg.spMin),
           SectionHeader(title: l10n.homeQuickActions),
@@ -209,14 +178,19 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
-          if (plan != null) ...[
-            SizedBox(height: AppSpacing.md.spMin),
-            Text(
-              l10n.disclaimerBody,
-              textAlign: TextAlign.center,
-              style: text.bodySmall,
-            ),
-          ],
+          Selector<SalaryPlanViewModel, bool>(
+            selector: (_, vm) => vm.plan != null,
+            builder: (_, hasPlan, __) => hasPlan
+                ? Padding(
+                    padding: EdgeInsets.only(top: AppSpacing.md.spMin),
+                    child: Text(
+                      l10n.disclaimerBody,
+                      textAlign: TextAlign.center,
+                      style: text.bodySmall,
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
         ],
       ),
     );

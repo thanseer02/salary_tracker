@@ -11,6 +11,7 @@ import '../../../core/widgets/primary_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../model/salary_plan.dart';
 import '../viewmodel/salary_plan_viewmodel.dart';
+import 'plan_slider_tile.dart';
 
 class SplitRow extends StatelessWidget {
   const SplitRow({
@@ -135,13 +136,13 @@ class _SplitEditorSheetState extends State<SplitEditorSheet> {
             SizedBox(height: AppSpacing.xxs.spMin),
             Text(l10n.splitLockedHint, style: text.bodySmall),
             SizedBox(height: AppSpacing.md.spMin),
-            _SliderTile(
+            PlanSliderTile(
               label: l10n.essentialsLabel,
               value: _essentials,
               color: tokens.essentials,
               onChanged: _setEssentials,
             ),
-            _SliderTile(
+            PlanSliderTile(
               label: l10n.savingsLabel,
               value: _savings,
               color: tokens.savings,
@@ -198,45 +199,6 @@ class _SplitEditorSheetState extends State<SplitEditorSheet> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _SliderTile extends StatelessWidget {
-  const _SliderTile({
-    required this.label,
-    required this.value,
-    required this.color,
-    required this.onChanged,
-  });
-
-  final String label;
-  final int value;
-  final Color color;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = context.text;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(label, style: text.bodyMedium),
-            Text('$value%', style: text.titleSmall?.copyWith(color: color)),
-          ],
-        ),
-        Slider(
-          value: value.toDouble(),
-          min: 0,
-          max: 100,
-          divisions: 100,
-          activeColor: color,
-          onChanged: (v) => onChanged(v.round()),
-        ),
-      ],
     );
   }
 }
