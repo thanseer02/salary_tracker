@@ -110,47 +110,94 @@ class WorksheetSummarySection extends StatelessWidget {
     required Future<void> Function(String) onSave,
   }) async {
     final l10n = AppLocalizations.of(context)!;
-    final controller = TextEditingController(
-      text: currentPaise > 0
-          ? CurrencyFormatter.formatPaise(currentPaise, showSymbol: false)
-          : '',
-    );
-
-    await showModalBottomSheet<void>(
+    final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.md.spMin,
-          0,
-          AppSpacing.md.spMin,
-          MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg.spMin,
-        ),
+      builder: (_) => _AmountEditorSheet(
+        label: label,
+        currentPaise: currentPaise,
+        onSave: onSave,
+      ),
+    );
+    if (saved == true && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.worksheetSaved)),
+      );
+    }
+  }
+}
+
+class _AmountEditorSheet extends StatefulWidget {
+  const _AmountEditorSheet({
+    required this.label,
+    required this.currentPaise,
+    required this.onSave,
+  });
+
+  final String label;
+  final int currentPaise;
+  final Future<void> Function(String) onSave;
+
+  @override
+  State<_AmountEditorSheet> createState() => _AmountEditorSheetState();
+}
+
+class _AmountEditorSheetState extends State<_AmountEditorSheet> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(
+      text: widget.currentPaise > 0
+          ? CurrencyFormatter.formatPaise(
+              widget.currentPaise,
+              showSymbol: false,
+            )
+          : '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.md.spMin,
+        0,
+        AppSpacing.md.spMin,
+        MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg.spMin,
+      ),
+      child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(label, style: ctx.text.titleLarge),
+            Text(widget.label, style: context.text.titleLarge),
             SizedBox(height: AppSpacing.md.spMin),
-            MoneyInput(controller: controller, label: label, autofocus: true),
+            MoneyInput(
+              controller: _controller,
+              label: widget.label,
+              autofocus: true,
+            ),
             SizedBox(height: AppSpacing.md.spMin),
             PrimaryButton(
               label: l10n.save,
               onPressed: () async {
-                await onSave(controller.text);
-                if (ctx.mounted) Navigator.of(ctx).pop();
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.worksheetSaved)),
-                  );
-                }
+                await widget.onSave(_controller.text);
+                if (context.mounted) Navigator.of(context).pop(true);
               },
             ),
           ],
         ),
       ),
     );
-    controller.dispose();
   }
 }
 

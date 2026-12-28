@@ -213,6 +213,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trackerSaved => 'Tracker saved';
 
   @override
+  String get trackerColMonth => 'Month';
+
+  @override
+  String get trackerColSaved => 'Saved';
+
+  @override
+  String get trackerColTotal => 'Total';
+
+  @override
+  String trackerLogMonth(String month) {
+    return 'Log $month';
+  }
+
+  @override
+  String trackerOnTrackCount(int count) {
+    return '$count of 12 on track';
+  }
+
+  @override
+  String trackerRemaining(String amount) {
+    return '$amount left to goal';
+  }
+
+  @override
+  String trackerMatchTarget(String amount) {
+    return 'Match target ($amount)';
+  }
+
+  @override
+  String get trackerGoalReached => 'Annual goal reached!';
+
+  @override
   String get worksheetTitle => 'Monthly Worksheet';
 
   @override

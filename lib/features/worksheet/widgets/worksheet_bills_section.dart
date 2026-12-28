@@ -157,9 +157,44 @@ class WorksheetBillsSection extends StatelessWidget {
     UpcomingBill? existing,
     int? index,
   }) async {
-    final l10n = AppLocalizations.of(context)!;
-    final nameController = TextEditingController(text: existing?.name ?? '');
-    final amountController = TextEditingController(
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _BillEditorSheet(
+        vm: vm,
+        existing: existing,
+        index: index,
+      ),
+    );
+  }
+}
+
+class _BillEditorSheet extends StatefulWidget {
+  const _BillEditorSheet({
+    required this.vm,
+    this.existing,
+    this.index,
+  });
+
+  final WorksheetViewModel vm;
+  final UpcomingBill? existing;
+  final int? index;
+
+  @override
+  State<_BillEditorSheet> createState() => _BillEditorSheetState();
+}
+
+class _BillEditorSheetState extends State<_BillEditorSheet> {
+  late final TextEditingController _nameController;
+  late final TextEditingController _amountController;
+  late final TextEditingController _dueController;
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = widget.existing;
+    _nameController = TextEditingController(text: existing?.name ?? '');
+    _amountController = TextEditingController(
       text: existing != null
           ? CurrencyFormatter.formatPaise(
               existing.amountPaise,
@@ -167,78 +202,86 @@ class WorksheetBillsSection extends StatelessWidget {
             )
           : '',
     );
-    final dueController = TextEditingController(text: existing?.dueDate ?? '');
+    _dueController = TextEditingController(text: existing?.dueDate ?? '');
+  }
 
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.md.spMin,
-          0,
-          AppSpacing.md.spMin,
-          MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg.spMin,
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                existing == null ? l10n.addBill : l10n.editBill,
-                style: ctx.text.titleLarge,
-              ),
-              SizedBox(height: AppSpacing.md.spMin),
-              TextField(
-                controller: nameController,
-                decoration: InputDecoration(labelText: l10n.billNameLabel),
-              ),
-              SizedBox(height: AppSpacing.sm.spMin),
-              MoneyInput(
-                controller: amountController,
-                label: l10n.billAmountLabel,
-              ),
-              SizedBox(height: AppSpacing.sm.spMin),
-              TextField(
-                controller: dueController,
-                decoration: InputDecoration(labelText: l10n.billDueDateLabel),
-              ),
-              SizedBox(height: AppSpacing.md.spMin),
-              PrimaryButton(
-                label: l10n.save,
-                onPressed: () async {
-                  final name = nameController.text.trim();
-                  final amount = CurrencyFormatter.tryParseRupeesToPaise(
-                    amountController.text,
-                  );
-                  if (name.isEmpty || amount == null) return;
-                  if (existing != null && index != null) {
-                    vm.updateBill(
-                      index,
-                      existing.copyWith(
-                        name: name,
-                        amountPaise: amount,
-                        dueDate: dueController.text.trim(),
-                      ),
-                    );
-                  } else {
-                    vm.addBill(
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _amountController.dispose();
+    _dueController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final existing = widget.existing;
+    final index = widget.index;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.md.spMin,
+        0,
+        AppSpacing.md.spMin,
+        MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg.spMin,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              existing == null ? l10n.addBill : l10n.editBill,
+              style: context.text.titleLarge,
+            ),
+            SizedBox(height: AppSpacing.md.spMin),
+            TextField(
+              controller: _nameController,
+              decoration: InputDecoration(labelText: l10n.billNameLabel),
+            ),
+            SizedBox(height: AppSpacing.sm.spMin),
+            MoneyInput(
+              controller: _amountController,
+              label: l10n.billAmountLabel,
+            ),
+            SizedBox(height: AppSpacing.sm.spMin),
+            TextField(
+              controller: _dueController,
+              decoration: InputDecoration(labelText: l10n.billDueDateLabel),
+            ),
+            SizedBox(height: AppSpacing.md.spMin),
+            PrimaryButton(
+              label: l10n.save,
+              onPressed: () async {
+                final name = _nameController.text.trim();
+                final amount = CurrencyFormatter.tryParseRupeesToPaise(
+                  _amountController.text,
+                );
+                if (name.isEmpty || amount == null) return;
+                if (existing != null && index != null) {
+                  widget.vm.updateBill(
+                    index,
+                    existing.copyWith(
                       name: name,
                       amountPaise: amount,
-                      dueDate: dueController.text.trim(),
-                    );
-                  }
-                  await vm.save();
-                  if (ctx.mounted) Navigator.of(ctx).pop();
-                },
-              ),
-            ],
-          ),
+                      dueDate: _dueController.text.trim(),
+                    ),
+                  );
+                } else {
+                  widget.vm.addBill(
+                    name: name,
+                    amountPaise: amount,
+                    dueDate: _dueController.text.trim(),
+                  );
+                }
+                await widget.vm.save();
+                if (context.mounted) Navigator.of(context).pop();
+              },
+            ),
+          ],
         ),
       ),
     );
-    nameController.dispose();
-    amountController.dispose();
-    dueController.dispose();
   }
 }

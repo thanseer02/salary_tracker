@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/design_tokens.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
@@ -23,8 +22,6 @@ class TrackerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = context.colors;
-    final text = context.text;
     final vm = context.read<TrackerViewModel>();
 
     return Selector<
@@ -56,8 +53,13 @@ class TrackerScreen extends StatelessWidget {
             ? 0.0
             : (totalSavedPaise / annualTargetPaise).clamp(0.0, 1.0);
         final currentMonthLabel = _monthFormat.format(DateTime.now());
+        final currentIndex =
+            entries.indexWhere((e) => e.monthLabel == currentMonthLabel);
         final hasMissedMonth =
             entries.any((e) => e.isMissed && e.actualPaise > 0);
+        final onTrackCount = entries
+            .where((e) => e.actualPaise > 0 && !e.isMissed)
+            .length;
 
         final mediaPadding = MediaQuery.paddingOf(context);
         final topPadding = mediaPadding.top + kToolbarHeight;
@@ -79,33 +81,25 @@ class TrackerScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        tracker.goalName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.titleLarge,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: l10n.editGoal,
-                      visualDensity: VisualDensity.compact,
-                      onPressed: () => _showGoalSheet(context, vm, tracker),
-                      icon: Icon(
-                        Icons.edit_outlined,
-                        size: 20.spMin,
-                        color: colors.primary,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: AppSpacing.xxs.spMin),
                 TrackerProgressCard(
+                  goalName: tracker.goalName,
                   progressRatio: progressRatio,
                   totalSavedPaise: totalSavedPaise,
                   annualTargetPaise: annualTargetPaise,
+                  monthlyTargetPaise: tracker.monthlyTargetPaise,
+                  onTrackCount: onTrackCount,
+                  onEditGoal: () => _showGoalSheet(context, vm, tracker),
+                  primaryActionLabel: currentIndex >= 0
+                      ? l10n.trackerLogMonth(entries[currentIndex].monthLabel)
+                      : null,
+                  onPrimaryAction: currentIndex >= 0
+                      ? () => showTrackerLogSheet(
+                            context,
+                            vm,
+                            entries[currentIndex],
+                            currentIndex,
+                          )
+                      : null,
                 ),
                 if (hasMissedMonth) ...[
                   SizedBox(height: AppSpacing.sm.spMin),
@@ -119,12 +113,13 @@ class TrackerScreen extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
+                      const TrackerTableHeader(),
+                      const Divider(),
                       for (var i = 0; i < entries.length; i++) ...[
                         TrackerMonthRow(
                           entry: entries[i],
                           runningTotalPaise: runningTotals[i],
-                          isCurrent:
-                              entries[i].monthLabel == currentMonthLabel,
+                          isCurrent: i == currentIndex,
                           onTap: () => showTrackerLogSheet(
                             context,
                             vm,

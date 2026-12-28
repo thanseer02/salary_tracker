@@ -460,6 +460,54 @@ abstract class AppLocalizations {
   /// **'Tracker saved'**
   String get trackerSaved;
 
+  /// No description provided for @trackerColMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get trackerColMonth;
+
+  /// No description provided for @trackerColSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get trackerColSaved;
+
+  /// No description provided for @trackerColTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get trackerColTotal;
+
+  /// No description provided for @trackerLogMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {month}'**
+  String trackerLogMonth(String month);
+
+  /// No description provided for @trackerOnTrackCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 12 on track'**
+  String trackerOnTrackCount(int count);
+
+  /// No description provided for @trackerRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left to goal'**
+  String trackerRemaining(String amount);
+
+  /// No description provided for @trackerMatchTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Match target ({amount})'**
+  String trackerMatchTarget(String amount);
+
+  /// No description provided for @trackerGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual goal reached!'**
+  String get trackerGoalReached;
+
   /// No description provided for @worksheetTitle.
   ///
   /// In en, this message translates to:

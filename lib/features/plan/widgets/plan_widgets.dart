@@ -209,47 +209,82 @@ Future<void> showPlanIncomeSheet(
   SalaryPlan plan,
 ) async {
   final l10n = AppLocalizations.of(context)!;
-  final controller = TextEditingController(
-    text: CurrencyFormatter.formatPaise(plan.takeHomePaise, showSymbol: false),
-  );
-  await showModalBottomSheet<void>(
+  final saved = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
-    builder: (ctx) => Padding(
+    builder: (_) => _PlanIncomeSheet(vm: vm, plan: plan),
+  );
+  if (saved == true && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.planSaved)),
+    );
+  }
+}
+
+class _PlanIncomeSheet extends StatefulWidget {
+  const _PlanIncomeSheet({required this.vm, required this.plan});
+
+  final SalaryPlanViewModel vm;
+  final SalaryPlan plan;
+
+  @override
+  State<_PlanIncomeSheet> createState() => _PlanIncomeSheetState();
+}
+
+class _PlanIncomeSheetState extends State<_PlanIncomeSheet> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(
+      text: CurrencyFormatter.formatPaise(
+        widget.plan.takeHomePaise,
+        showSymbol: false,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.md.spMin,
         0,
         AppSpacing.md.spMin,
-        MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg.spMin,
+        MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg.spMin,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.editIncome, style: ctx.text.titleLarge),
-          SizedBox(height: AppSpacing.md.spMin),
-          MoneyInput(
-            controller: controller,
-            label: l10n.monthlyTakeHomeLabel,
-            autofocus: true,
-          ),
-          SizedBox(height: AppSpacing.md.spMin),
-          PrimaryButton(
-            label: l10n.save,
-            onPressed: () async {
-              vm.updateTakeHomeFromInput(controller.text);
-              final ok = await vm.save();
-              if (ctx.mounted) Navigator.of(ctx).pop();
-              if (ok && context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.planSaved)),
-                );
-              }
-            },
-          ),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.editIncome, style: context.text.titleLarge),
+            SizedBox(height: AppSpacing.md.spMin),
+            MoneyInput(
+              controller: _controller,
+              label: l10n.monthlyTakeHomeLabel,
+              autofocus: true,
+            ),
+            SizedBox(height: AppSpacing.md.spMin),
+            PrimaryButton(
+              label: l10n.save,
+              onPressed: () async {
+                widget.vm.updateTakeHomeFromInput(_controller.text);
+                final ok = await widget.vm.save();
+                if (context.mounted) Navigator.of(context).pop(ok);
+              },
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-  controller.dispose();
+    );
+  }
 }

@@ -35,14 +35,12 @@ class HomeScreen extends StatelessWidget {
     final text = context.text;
     final monthTitle = _monthFormat.format(DateTime.now());
     final mediaPadding = MediaQuery.paddingOf(context);
-    final topPadding = mediaPadding.top + kToolbarHeight;
-    final bottomPadding =
-        82.spMin + mediaPadding.bottom + AppSpacing.md.spMin;
+    final bottomPadding = 82.spMin + mediaPadding.bottom + AppSpacing.md.spMin;
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.md.spMin,
-        topPadding + AppSpacing.xs.spMin,
+        mediaPadding.top,
         AppSpacing.md.spMin,
         bottomPadding,
       ),

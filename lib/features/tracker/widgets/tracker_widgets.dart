@@ -36,6 +36,7 @@ class TrackerMonthRow extends StatelessWidget {
 
     final hasLogged = entry.actualPaise > 0;
     final isMissed = hasLogged && entry.isMissed;
+    final isMet = hasLogged && !entry.isMissed;
 
     return InkWell(
       onTap: () {
@@ -51,74 +52,132 @@ class TrackerMonthRow extends StatelessWidget {
           vertical: AppSpacing.sm.spMin,
         ),
         color: isCurrent
-            ? colors.primaryContainer.withValues(alpha: 0.35)
+            ? colors.primaryContainer.withValues(alpha: 0.28)
             : null,
         child: Row(
           children: [
             Expanded(
-              flex: 3,
+              flex: 5,
               child: Row(
                 children: [
-                  if (isCurrent) ...[
+                  if (isMet)
+                    Icon(
+                      Icons.check_circle_rounded,
+                      size: 16.spMin,
+                      color: tokens.success,
+                    )
+                  else if (isMissed)
+                    Icon(
+                      Icons.error_outline_rounded,
+                      size: 16.spMin,
+                      color: tokens.warning,
+                    )
+                  else
                     Container(
-                      width: 6.spMin,
-                      height: 6.spMin,
+                      width: 8.spMin,
+                      height: 8.spMin,
+                      margin: EdgeInsets.symmetric(horizontal: 4.spMin),
                       decoration: BoxDecoration(
-                        color: colors.primary,
+                        color: isCurrent ? colors.primary : tokens.cardBorder,
                         shape: BoxShape.circle,
                       ),
                     ),
-                    SizedBox(width: AppSpacing.xs.spMin),
-                  ],
+                  SizedBox(width: AppSpacing.xs.spMin),
                   Flexible(
                     child: Text(
                       entry.monthLabel,
                       overflow: TextOverflow.ellipsis,
                       style: text.titleSmall?.copyWith(
                         color: isCurrent ? colors.primary : colors.onSurface,
+                        fontWeight:
+                            isCurrent ? FontWeight.w700 : FontWeight.w600,
                       ),
                     ),
                   ),
-                  if (isMissed) ...[
+                  if (isCurrent) ...[
                     SizedBox(width: AppSpacing.xs.spMin),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: AppSpacing.xs.spMin,
-                        vertical: 2.spMin,
-                      ),
-                      decoration: BoxDecoration(
-                        color: tokens.warningBg,
-                        borderRadius:
-                            BorderRadius.circular(AppRadius.pill.spMin),
-                      ),
-                      child: Text(
-                        l10n.missedBadge,
-                        style: text.labelSmall?.copyWith(
-                          color: tokens.warning,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                    _StatusBadge(
+                      label: l10n.currentMonthLabel,
+                      color: colors.primary,
+                      background: colors.primaryContainer,
+                    ),
+                  ] else if (isMissed) ...[
+                    SizedBox(width: AppSpacing.xs.spMin),
+                    _StatusBadge(
+                      label: l10n.missedBadge,
+                      color: tokens.warning,
+                      background: tokens.warningBg,
                     ),
                   ],
                 ],
               ),
             ),
             Expanded(
-              flex: 2,
-              child: hasLogged
-                  ? MoneyText(paise: entry.actualPaise, style: text.bodyMedium)
-                  : Text(
-                      l10n.tapToLog,
-                      style: text.bodySmall?.copyWith(
-                        color: isCurrent ? colors.primary : tokens.textMuted,
+              flex: 3,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: hasLogged
+                    ? MoneyText(
+                        paise: entry.actualPaise,
+                        style: text.bodyMedium?.copyWith(
+                          color: isMissed ? tokens.warning : colors.onSurface,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      )
+                    : Text(
+                        l10n.tapToLog,
+                        textAlign: TextAlign.right,
+                        style: text.bodySmall?.copyWith(
+                          color: isCurrent ? colors.primary : tokens.textMuted,
+                        ),
                       ),
-                    ),
+              ),
             ),
-            MoneyText(
-              paise: runningTotalPaise,
-              style: text.titleSmall?.copyWith(color: colors.primary),
+            SizedBox(width: AppSpacing.sm.spMin),
+            Expanded(
+              flex: 3,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: MoneyText(
+                  paise: runningTotalPaise,
+                  style: text.titleSmall?.copyWith(color: colors.primary),
+                ),
+              ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StatusBadge extends StatelessWidget {
+  const _StatusBadge({
+    required this.label,
+    required this.color,
+    required this.background,
+  });
+
+  final String label;
+  final Color color;
+  final Color background;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs.spMin,
+        vertical: 2.spMin,
+      ),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(AppRadius.pill.spMin),
+      ),
+      child: Text(
+        label,
+        style: context.text.labelSmall?.copyWith(
+          color: color,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );
@@ -235,57 +294,122 @@ Future<void> showTrackerLogSheet(
   int index,
 ) async {
   final l10n = AppLocalizations.of(context)!;
-  final controller = TextEditingController(
-    text: entry.actualPaise > 0
-        ? CurrencyFormatter.formatPaise(entry.actualPaise, showSymbol: false)
-        : '',
-  );
-  await showModalBottomSheet<void>(
+  final saved = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
-    builder: (ctx) => Padding(
+    builder: (_) => _TrackerLogSheet(vm: vm, entry: entry, index: index),
+  );
+  if (saved == true && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.trackerSaved)),
+    );
+  }
+}
+
+class _TrackerLogSheet extends StatefulWidget {
+  const _TrackerLogSheet({
+    required this.vm,
+    required this.entry,
+    required this.index,
+  });
+
+  final TrackerViewModel vm;
+  final TrackerMonthEntry entry;
+  final int index;
+
+  @override
+  State<_TrackerLogSheet> createState() => _TrackerLogSheetState();
+}
+
+class _TrackerLogSheetState extends State<_TrackerLogSheet> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(
+      text: widget.entry.actualPaise > 0
+          ? CurrencyFormatter.formatPaise(
+              widget.entry.actualPaise,
+              showSymbol: false,
+            )
+          : '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.md.spMin,
         0,
         AppSpacing.md.spMin,
-        MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg.spMin,
+        MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg.spMin,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            '${l10n.logSavingsTitle} — ${entry.monthLabel}',
-            style: ctx.text.titleLarge,
-          ),
-          SizedBox(height: AppSpacing.xxs.spMin),
-          Text(
-            '${l10n.colTarget}: ${CurrencyFormatter.formatPaise(entry.targetPaise)}',
-            style: ctx.text.bodySmall,
-          ),
-          SizedBox(height: AppSpacing.md.spMin),
-          MoneyInput(
-            controller: controller,
-            label: l10n.colActual,
-            autofocus: true,
-          ),
-          SizedBox(height: AppSpacing.md.spMin),
-          PrimaryButton(
-            label: l10n.save,
-            onPressed: () async {
-              vm.updateActualForMonth(index, controller.text);
-              final ok = await vm.save();
-              if (ctx.mounted) Navigator.of(ctx).pop();
-              if (ok && context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.trackerSaved)),
-                );
-              }
-            },
-          ),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '${l10n.logSavingsTitle} — ${widget.entry.monthLabel}',
+              style: context.text.titleLarge,
+            ),
+            SizedBox(height: AppSpacing.xxs.spMin),
+            Text(
+              '${l10n.colTarget}: ${CurrencyFormatter.formatPaise(widget.entry.targetPaise)}',
+              style: context.text.bodySmall,
+            ),
+            SizedBox(height: AppSpacing.md.spMin),
+            MoneyInput(
+              controller: _controller,
+              label: l10n.colActual,
+              autofocus: true,
+            ),
+            if (widget.entry.targetPaise > 0) ...[
+              SizedBox(height: AppSpacing.xs.spMin),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: ActionChip(
+                  avatar: Icon(
+                    Icons.bolt_rounded,
+                    size: 16.spMin,
+                    color: context.colors.primary,
+                  ),
+                  label: Text(
+                    l10n.trackerMatchTarget(
+                      CurrencyFormatter.formatPaise(widget.entry.targetPaise),
+                    ),
+                  ),
+                  onPressed: () {
+                    HapticFeedback.selectionClick();
+                    _controller.text = CurrencyFormatter.formatPaise(
+                      widget.entry.targetPaise,
+                      showSymbol: false,
+                    );
+                  },
+                ),
+              ),
+            ],
+            SizedBox(height: AppSpacing.md.spMin),
+            PrimaryButton(
+              label: l10n.save,
+              onPressed: () async {
+                widget.vm.updateActualForMonth(widget.index, _controller.text);
+                final ok = await widget.vm.save();
+                if (context.mounted) Navigator.of(context).pop(ok);
+              },
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-  controller.dispose();
+    );
+  }
 }

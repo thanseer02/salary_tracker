@@ -130,6 +130,42 @@
   "logSavingsTitle": "Log Actual Savings",
   "saveTracker": "Save Tracker",
   "trackerSaved": "Tracker saved",
+  "trackerColMonth": "Month",
+  "trackerColSaved": "Saved",
+  "trackerColTotal": "Total",
+  "trackerLogMonth": "Log {month}",
+  "@trackerLogMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerOnTrackCount": "{count} of 12 on track",
+  "@trackerOnTrackCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerRemaining": "{amount} left to goal",
+  "@trackerRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerMatchTarget": "Match target ({amount})",
+  "@trackerMatchTarget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerGoalReached": "Annual goal reached!",
   "worksheetTitle": "Monthly Worksheet",
   "worksheetTabSummary": "Summary",
   "worksheetTabBills": "Bills",

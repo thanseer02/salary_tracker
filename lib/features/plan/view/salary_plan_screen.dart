@@ -56,7 +56,6 @@ class SalaryPlanScreen extends StatelessWidget {
         }
 
         final mediaPadding = MediaQuery.paddingOf(context);
-        final topPadding = mediaPadding.top + kToolbarHeight;
         final bottomPadding =
             82.spMin + mediaPadding.bottom + AppSpacing.md.spMin;
 
@@ -68,7 +67,7 @@ class SalaryPlanScreen extends StatelessWidget {
           child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
               AppSpacing.md.spMin,
-              topPadding + AppSpacing.xs.spMin,
+              mediaPadding.top,
               AppSpacing.md.spMin,
               bottomPadding,
             ),
