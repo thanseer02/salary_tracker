@@ -28,7 +28,7 @@ class EmptyState extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(AppSpacing.lg.spMin),
+        padding: EdgeInsets.all(AppSpacing.md.spMin),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

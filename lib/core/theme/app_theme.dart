@@ -1,14 +1,16 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../utils/styles.dart';
 import '../constants/design_tokens.dart';
 import 'app_colors.dart';
 
-/// Material 3 ThemeData (light & dark) parameterized by [AppAccent].
+/// Material 3 ThemeData (light & dark) parameterized by [AppAccent],
+/// using Lumora's GoogleFonts.openSans typography scale.
 class AppTheme {
   const AppTheme._();
 
-  static const String _fontFamily = 'Plus Jakarta Sans';
   static const List<String> _fontFallback = ['Noto Sans', 'Roboto', 'sans-serif'];
 
   static ThemeData light([AppAccent accent = AppAccent.emerald]) {
@@ -93,8 +95,6 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: colorScheme.brightness,
-      fontFamily: _fontFamily,
-      fontFamilyFallback: _fontFallback,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: scaffoldBg,
       textTheme: textTheme,
@@ -187,42 +187,47 @@ class AppTheme {
   }
 
   static TextTheme _buildTextTheme(Color primary, Color secondary) {
-    TextStyle base(double size, FontWeight weight, Color color,
-            {double letterSpacing = 0, List<FontFeature>? features}) =>
-        TextStyle(
-          fontFamily: _fontFamily,
-          fontFamilyFallback: _fontFallback,
-          fontSize: size.spMin,
+    TextStyle adapt(
+      TextStyle style,
+      Color color, {
+      FontWeight? weight,
+      double? letterSpacing,
+      List<FontFeature>? features,
+    }) =>
+        style.copyWith(
+          color: color,
           fontWeight: weight,
           letterSpacing: letterSpacing,
-          color: color,
           fontFeatures: features,
+          fontFamilyFallback: _fontFallback,
         );
 
-    return TextTheme(
-      displaySmall: base(
-        34,
-        FontWeight.w700,
-        primary,
-        letterSpacing: -0.5,
-        features: const [FontFeature.tabularFigures()],
+    return GoogleFonts.openSansTextTheme(
+      TextTheme(
+        displaySmall: adapt(
+          tsDisplayLg,
+          primary,
+          weight: FontWeight.w700,
+          letterSpacing: -0.5,
+          features: const [FontFeature.tabularFigures()],
+        ),
+        headlineMedium: adapt(
+          tsDisplayMd,
+          primary,
+          weight: FontWeight.w700,
+          letterSpacing: -0.3,
+          features: const [FontFeature.tabularFigures()],
+        ),
+        titleLarge: adapt(tsS22W600, primary, weight: FontWeight.w700),
+        titleMedium: adapt(tsS16W600, primary),
+        titleSmall: adapt(tsS14W600, primary),
+        bodyLarge: adapt(tsS16W400, primary),
+        bodyMedium: adapt(tsS14W400, primary),
+        bodySmall: adapt(tsS12W400, secondary),
+        labelLarge: adapt(tsS14W600, primary),
+        labelMedium: adapt(tsS12W500, secondary, letterSpacing: 0.2),
+        labelSmall: adapt(tsS11W500, secondary, letterSpacing: 0.2),
       ),
-      headlineMedium: base(
-        26,
-        FontWeight.w700,
-        primary,
-        letterSpacing: -0.3,
-        features: const [FontFeature.tabularFigures()],
-      ),
-      titleLarge: base(22, FontWeight.w700, primary, letterSpacing: -0.2),
-      titleMedium: base(16, FontWeight.w600, primary),
-      titleSmall: base(14, FontWeight.w600, primary),
-      bodyLarge: base(16, FontWeight.w400, primary),
-      bodyMedium: base(14, FontWeight.w400, primary),
-      bodySmall: base(12, FontWeight.w400, secondary),
-      labelLarge: base(14, FontWeight.w600, primary),
-      labelMedium: base(12, FontWeight.w500, secondary, letterSpacing: 0.2),
-      labelSmall: base(11, FontWeight.w500, secondary, letterSpacing: 0.2),
     );
   }
 }

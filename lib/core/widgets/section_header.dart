@@ -37,9 +37,9 @@ class SectionHeader extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs.spMin),
                 minimumSize: Size(
                   AppSpacing.minTouchTarget.spMin,
-                  36.spMin,
+                  32.spMin,
                 ),
-                tapTargetSize: MaterialTapTargetSize.padded,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: Text(
                 actionLabel!,

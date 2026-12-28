@@ -75,11 +75,11 @@ class OnboardingSplitStep extends StatelessWidget {
           AppCard(
             child: Column(
               children: [
-                const DonutSplitChart(
+                DonutSplitChart(
                   essentialsPercent: AppConstants.defaultEssentialsPercent,
                   savingsPercent: AppConstants.defaultSavingsPercent,
                   flexiblePercent: AppConstants.defaultFlexiblePercent,
-                  size: 168,
+                  size: 168.spMin,
                 ),
                 SizedBox(height: AppSpacing.lg.spMin),
                 _BucketRow(

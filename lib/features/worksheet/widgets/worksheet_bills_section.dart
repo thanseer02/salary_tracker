@@ -58,6 +58,7 @@ class WorksheetBillsSection extends StatelessWidget {
         SizedBox(height: AppSpacing.md.spMin),
         if (worksheet.bills.isEmpty)
           AppCard(
+            padding: EdgeInsets.zero,
             child: EmptyState(
               icon: Icons.receipt_long_outlined,
               title: l10n.noBillsYet,

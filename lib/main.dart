@@ -131,6 +131,7 @@ class SalaryPlannerApp extends StatelessWidget {
             routes: {
               AppRoutes.home: (_) => _AppEntryGate(prefs: prefs),
               AppRoutes.settings: (_) => const SettingsScreen(),
+              AppRoutes.reports: (_) => const _ReportsRoutePage(),
             },
           );
         },
@@ -212,14 +213,12 @@ class _HomeShellState extends State<HomeShell> {
       const SalaryPlanScreen(),
       const TrackerScreen(),
       const WorksheetScreen(),
-      const ReportScreen(),
     ];
     final titles = [
       l10n.homeTitle,
       l10n.salaryPlanTitle,
       l10n.trackerTitle,
       l10n.worksheetTitle,
-      l10n.reportsTitle,
     ];
 
     return EmeraldBlobBackground(
@@ -230,6 +229,14 @@ class _HomeShellState extends State<HomeShell> {
         appBar: GlassAppBar(
           title: titles[_currentIndex],
           actions: [
+            IconButton(
+              tooltip: l10n.reportsTitle,
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                Navigator.of(context).pushNamed(AppRoutes.reports);
+              },
+            ),
             IconButton(
               tooltip: l10n.settingsTitle,
               icon: const Icon(Icons.settings_outlined),
@@ -273,13 +280,34 @@ class _HomeShellState extends State<HomeShell> {
               activeIcon: Icons.receipt_long_rounded,
               label: l10n.navWorksheet,
             ),
-            NavItem(
-              icon: Icons.picture_as_pdf_outlined,
-              activeIcon: Icons.picture_as_pdf_rounded,
-              label: l10n.navReports,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ReportsRoutePage extends StatelessWidget {
+  const _ReportsRoutePage();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return EmeraldBlobBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBodyBehindAppBar: true,
+        appBar: GlassAppBar(
+          title: l10n.reportsTitle,
+          actions: [
+            IconButton(
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              icon: const Icon(Icons.close_rounded),
+              onPressed: () => Navigator.of(context).maybePop(),
             ),
           ],
         ),
+        body: const ReportScreen(),
       ),
     );
   }

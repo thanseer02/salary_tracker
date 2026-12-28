@@ -53,12 +53,15 @@ class ReportScreen extends StatelessWidget {
     final isGenerating = vm.status == ReportStatus.generating;
     final topPadding = MediaQuery.paddingOf(context).top + kToolbarHeight;
 
+    final bottomPadding =
+        MediaQuery.paddingOf(context).bottom + AppSpacing.lg.spMin;
+
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.md.spMin,
         topPadding + AppSpacing.xs.spMin,
         AppSpacing.md.spMin,
-        AppSpacing.navBarClearance.spMin,
+        bottomPadding,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -93,6 +96,7 @@ class ReportScreen extends StatelessWidget {
           SizedBox(height: AppSpacing.md.spMin),
           if (data == null)
             AppCard(
+              padding: EdgeInsets.zero,
               child: EmptyState(
                 icon: Icons.picture_as_pdf_outlined,
                 title: l10n.emptyStateMessage,

@@ -28,6 +28,8 @@ class SalaryPlanScreen extends StatelessWidget {
     final vm = context.watch<SalaryPlanViewModel>();
     final plan = vm.plan;
     final topPadding = MediaQuery.paddingOf(context).top + kToolbarHeight;
+    final bottomPadding =
+        82.spMin + MediaQuery.paddingOf(context).bottom + AppSpacing.md.spMin;
 
     return StateView(
       isLoading: vm.isLoading,
@@ -41,7 +43,7 @@ class SalaryPlanScreen extends StatelessWidget {
                 AppSpacing.md.spMin,
                 topPadding + AppSpacing.xs.spMin,
                 AppSpacing.md.spMin,
-                AppSpacing.navBarClearance.spMin,
+                bottomPadding,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,7 +90,7 @@ class SalaryPlanScreen extends StatelessWidget {
                               essentialsPercent: plan.essentialsPercent,
                               savingsPercent: plan.savingsPercent,
                               flexiblePercent: plan.flexiblePercent,
-                              size: 176,
+                              size: 176.spMin,
                             ),
                             Column(
                               mainAxisSize: MainAxisSize.min,

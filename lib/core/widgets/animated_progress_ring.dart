@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../constants/design_tokens.dart';
 import '../theme/app_colors.dart';
@@ -23,11 +23,13 @@ class AnimatedProgressRing extends StatelessWidget {
     final tokens = context.tokens;
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final clamped = progress.clamp(0.0, 1.0);
+    final scaledSize = size;
+    final scaledStroke = strokeWidth;
 
     return RepaintBoundary(
       child: SizedBox(
-        width: size.spMin,
-        height: size.spMin,
+        width: scaledSize,
+        height: scaledSize,
         child: TweenAnimationBuilder<double>(
           tween: Tween<double>(end: clamped),
           duration: disableAnimations ? Duration.zero : AppDurations.slow,
@@ -38,14 +40,23 @@ class AnimatedProgressRing extends StatelessWidget {
                 progress: value,
                 color: tokens.savings,
                 trackColor: tokens.surfaceSubtle,
-                strokeWidth: strokeWidth.spMin,
+                strokeWidth: scaledStroke,
               ),
-              child: Center(
-                child: Text(
-                  '${(value * 100).round()}%',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+              child: Padding(
+                padding: EdgeInsets.all(scaledStroke + 4.spMin),
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '${(value * 100).round()}%',
+                      maxLines: 1,
+                      softWrap: false,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                    ),
+                  ),
                 ),
               ),
             );
@@ -73,6 +84,7 @@ class _RingPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (math.min(size.width, size.height) - strokeWidth) / 2;
+    if (radius <= 0) return;
     final rect = Rect.fromCircle(center: center, radius: radius);
 
     canvas.drawCircle(
@@ -101,5 +113,8 @@ class _RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _RingPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+      oldDelegate.progress != progress ||
+      oldDelegate.color != color ||
+      oldDelegate.trackColor != trackColor ||
+      oldDelegate.strokeWidth != strokeWidth;
 }

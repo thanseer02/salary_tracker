@@ -13,6 +13,7 @@ import '../../../core/widgets/glass_surface.dart';
 import '../../../core/widgets/money_text.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../utils/routes.dart';
 import '../../plan/viewmodel/salary_plan_viewmodel.dart';
 import '../../tracker/viewmodel/tracker_viewmodel.dart';
 import '../../worksheet/model/monthly_worksheet.dart';
@@ -50,13 +51,15 @@ class HomeScreen extends StatelessWidget {
 
     final monthTitle = DateFormat('MMMM yyyy').format(DateTime.now());
     final topPadding = MediaQuery.paddingOf(context).top + kToolbarHeight;
+    final bottomPadding =
+        82.spMin + MediaQuery.paddingOf(context).bottom + AppSpacing.md.spMin;
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.md.spMin,
         topPadding + AppSpacing.xs.spMin,
         AppSpacing.md.spMin,
-        AppSpacing.navBarClearance.spMin,
+        bottomPadding,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -77,8 +80,8 @@ class HomeScreen extends StatelessWidget {
                         children: [
                           AnimatedProgressRing(
                             progress: tracker?.progressRatio ?? 0,
-                            size: 40,
-                            strokeWidth: 4.5,
+                            size: 40.spMin,
+                            strokeWidth: 4.5.spMin,
                           ),
                           SizedBox(width: AppSpacing.xs.spMin),
                           Expanded(
@@ -160,9 +163,9 @@ class HomeScreen extends StatelessWidget {
           ),
           GlassCard(
             useBlur: false,
-            padding: EdgeInsets.all(
-              unpaidBills.isEmpty ? AppSpacing.sm.spMin : AppSpacing.xs.spMin,
-            ),
+            padding: unpaidBills.isEmpty
+                ? EdgeInsets.zero
+                : EdgeInsets.all(AppSpacing.xs.spMin),
             child: unpaidBills.isEmpty
                 ? EmptyState(
                     icon: Icons.check_circle_outline_rounded,
@@ -196,7 +199,10 @@ class HomeScreen extends StatelessWidget {
               GlassChip(
                 icon: Icons.picture_as_pdf_outlined,
                 label: l10n.homeActionReport,
-                onTap: () => _go(4),
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  Navigator.of(context).pushNamed(AppRoutes.reports);
+                },
               ),
             ],
           ),

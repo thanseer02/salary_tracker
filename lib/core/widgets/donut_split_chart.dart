@@ -27,8 +27,8 @@ class DonutSplitChart extends StatelessWidget {
 
     return RepaintBoundary(
       child: SizedBox(
-        width: size.spMin,
-        height: size.spMin,
+        width: size,
+        height: size,
         child: TweenAnimationBuilder<double>(
           tween: Tween<double>(begin: 0, end: 1),
           duration: disableAnimations ? Duration.zero : AppDurations.slow,

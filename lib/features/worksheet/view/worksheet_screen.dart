@@ -51,6 +51,8 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
     final vm = context.watch<WorksheetViewModel>();
     final ws = vm.worksheet;
     final topPadding = MediaQuery.paddingOf(context).top + kToolbarHeight;
+    final bottomPadding =
+        82.spMin + MediaQuery.paddingOf(context).bottom + AppSpacing.md.spMin;
 
     return StateView(
       isLoading: vm.isLoading,
@@ -64,7 +66,7 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
                 AppSpacing.md.spMin,
                 topPadding + AppSpacing.xs.spMin,
                 AppSpacing.md.spMin,
-                AppSpacing.navBarClearance.spMin,
+                bottomPadding,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

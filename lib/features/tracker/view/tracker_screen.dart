@@ -33,6 +33,8 @@ class TrackerScreen extends StatelessWidget {
     final hasMissedMonth =
         tracker?.entries.any((e) => e.isMissed && e.actualPaise > 0) ?? false;
     final topPadding = MediaQuery.paddingOf(context).top + kToolbarHeight;
+    final bottomPadding =
+        82.spMin + MediaQuery.paddingOf(context).bottom + AppSpacing.md.spMin;
 
     return StateView(
       isLoading: vm.isLoading,
@@ -46,7 +48,7 @@ class TrackerScreen extends StatelessWidget {
                 AppSpacing.md.spMin,
                 topPadding + AppSpacing.xs.spMin,
                 AppSpacing.md.spMin,
-                AppSpacing.navBarClearance.spMin,
+                bottomPadding,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -63,6 +65,7 @@ class TrackerScreen extends StatelessWidget {
                       ),
                       IconButton(
                         tooltip: l10n.editGoal,
+                        visualDensity: VisualDensity.compact,
                         onPressed: () => _showGoalSheet(context, vm, tracker),
                         icon: Icon(
                           Icons.edit_outlined,
@@ -72,14 +75,14 @@ class TrackerScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: AppSpacing.xs.spMin),
+                  SizedBox(height: AppSpacing.xxs.spMin),
                   AppCard(
                     child: Row(
                       children: [
                         AnimatedProgressRing(
                           progress: tracker.progressRatio,
-                          size: 76,
-                          strokeWidth: 8,
+                          size: 84.spMin,
+                          strokeWidth: 8.spMin,
                         ),
                         SizedBox(width: AppSpacing.md.spMin),
                         Expanded(
