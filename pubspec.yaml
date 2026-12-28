@@ -36,18 +36,19 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/icon/app_icon.png"
-  adaptive_icon_background: "#0F766E"
+  adaptive_icon_background: "#023D2D"
   adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
   remove_alpha_ios: true
 
 flutter_native_splash:
-  color: "#0F766E"
+  color: "#023D2D"
   color_dark: "#0B1220"
-  image: "assets/icon/app_icon_foreground.png"
+  image: "assets/icon/app_icon.png"
   android_12:
-    color: "#0F766E"
+    color: "#023D2D"
     color_dark: "#0B1220"
-    image: "assets/icon/app_icon_foreground.png"
+    image: "assets/icon/app_icon.png"
 
 flutter:
   uses-material-design: true
