@@ -32,15 +32,30 @@ class PlanSplitCard extends StatelessWidget {
                 flexiblePercent: plan.flexiblePercent,
                 size: 176.spMin,
               ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '${plan.essentialsPercent}/${plan.savingsPercent}/${plan.flexiblePercent}',
-                    style: text.titleSmall,
+              AnimatedSwitcher(
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : AppDurations.fast,
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: ScaleTransition(
+                    scale: Tween<double>(begin: 0.9, end: 1).animate(animation),
+                    child: child,
                   ),
-                  Text('100%', style: text.bodySmall),
-                ],
+                ),
+                child: Column(
+                  key: ValueKey<String>(
+                    '${plan.essentialsPercent}/${plan.savingsPercent}/${plan.flexiblePercent}',
+                  ),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '${plan.essentialsPercent}/${plan.savingsPercent}/${plan.flexiblePercent}',
+                      style: text.titleSmall,
+                    ),
+                    Text('100%', style: text.bodySmall),
+                  ],
+                ),
               ),
             ],
           ),
