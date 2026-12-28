@@ -4,20 +4,23 @@ import 'package:material_ui/material_ui.dart';
 import '../constants/design_tokens.dart';
 import 'app_colors.dart';
 
-/// Single source of truth for Material 3 light & dark themes.
+/// "Emerald Calm" Material 3 ThemeData (light & dark).
 class AppTheme {
   const AppTheme._();
+
+  static const String _fontFamily = 'Plus Jakarta Sans';
+  static const List<String> _fontFallback = ['Noto Sans', 'Roboto', 'sans-serif'];
 
   static ThemeData light() {
     const tokens = AppThemeExtension.light;
     const colorScheme = ColorScheme(
       brightness: Brightness.light,
       primary: AppColors.primaryLight,
-      onPrimary: Color(0xFFFFFFFF),
+      onPrimary: AppColors.onPrimaryLight,
       primaryContainer: AppColors.primaryContainerLight,
       onPrimaryContainer: AppColors.onPrimaryContainerLight,
       secondary: AppColors.primaryLight,
-      onSecondary: Color(0xFFFFFFFF),
+      onSecondary: AppColors.onPrimaryLight,
       secondaryContainer: AppColors.surfaceSubtleLight,
       onSecondaryContainer: AppColors.textPrimaryLight,
       error: AppColors.errorLight,
@@ -29,7 +32,7 @@ class AppTheme {
       onSurfaceVariant: AppColors.textSecondaryLight,
       outline: AppColors.borderLight,
       outlineVariant: AppColors.borderLight,
-      shadow: Color(0xFF0F172A),
+      shadow: Color(0xFF111A16),
     );
 
     return _buildTheme(
@@ -37,7 +40,7 @@ class AppTheme {
       tokens: tokens,
       scaffoldBg: AppColors.bgLight,
       textPrimary: AppColors.textPrimaryLight,
-      textMuted: AppColors.textMutedLight,
+      textSecondary: AppColors.textSecondaryLight,
     );
   }
 
@@ -70,7 +73,7 @@ class AppTheme {
       tokens: tokens,
       scaffoldBg: AppColors.bgDark,
       textPrimary: AppColors.textPrimaryDark,
-      textMuted: AppColors.textMutedDark,
+      textSecondary: AppColors.textSecondaryDark,
     );
   }
 
@@ -79,15 +82,17 @@ class AppTheme {
     required AppThemeExtension tokens,
     required Color scaffoldBg,
     required Color textPrimary,
-    required Color textMuted,
+    required Color textSecondary,
   }) {
-    final textTheme = _buildTextTheme(textPrimary, textMuted);
-    final radiusMd = BorderRadius.circular(AppRadius.md.spMin);
-    final radiusLg = BorderRadius.circular(AppRadius.lg.spMin);
+    final textTheme = _buildTextTheme(textPrimary, textSecondary);
+    final controlRadius = BorderRadius.circular(AppRadius.md.spMin);
+    final cardRadius = BorderRadius.circular(AppRadius.lg.spMin);
 
     return ThemeData(
       useMaterial3: true,
       brightness: colorScheme.brightness,
+      fontFamily: _fontFamily,
+      fontFamilyFallback: _fontFallback,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: scaffoldBg,
       textTheme: textTheme,
@@ -104,8 +109,8 @@ class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: radiusLg,
-          side: BorderSide(color: tokens.cardBorder),
+          borderRadius: cardRadius,
+          side: BorderSide(color: tokens.cardBorder, width: 1),
         ),
       ),
       dividerTheme: DividerThemeData(
@@ -121,35 +126,35 @@ class AppTheme {
           vertical: AppSpacing.sm.spMin,
         ),
         border: OutlineInputBorder(
-          borderRadius: radiusMd,
+          borderRadius: controlRadius,
           borderSide: BorderSide(color: tokens.cardBorder),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: radiusMd,
+          borderRadius: controlRadius,
           borderSide: BorderSide(color: tokens.cardBorder),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: radiusMd,
+          borderRadius: controlRadius,
           borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: radiusMd,
+          borderRadius: controlRadius,
           borderSide: BorderSide(color: colorScheme.error),
         ),
-        labelStyle: textTheme.bodyMedium?.copyWith(color: textMuted),
+        labelStyle: textTheme.bodyMedium?.copyWith(color: textSecondary),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: Size.fromHeight(AppSpacing.minTouchTarget.spMin),
-          shape: RoundedRectangleBorder(borderRadius: radiusMd),
+          minimumSize: Size.fromHeight(AppSpacing.buttonHeight.spMin),
+          shape: RoundedRectangleBorder(borderRadius: controlRadius),
           textStyle: textTheme.labelLarge,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: Size.fromHeight(AppSpacing.minTouchTarget.spMin),
+          minimumSize: Size.fromHeight(AppSpacing.buttonHeight.spMin),
           side: BorderSide(color: tokens.cardBorder),
-          shape: RoundedRectangleBorder(borderRadius: radiusMd),
+          shape: RoundedRectangleBorder(borderRadius: controlRadius),
           textStyle: textTheme.labelLarge,
         ),
       ),
@@ -162,28 +167,6 @@ class AppTheme {
           textStyle: textTheme.labelLarge,
         ),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        elevation: 0,
-        height: 68.spMin,
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        indicatorColor: colorScheme.primaryContainer,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return IconThemeData(
-            size: 22.spMin,
-            color: selected ? colorScheme.primary : textMuted,
-          );
-        }),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return textTheme.labelSmall?.copyWith(
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-            color: selected ? colorScheme.primary : textMuted,
-          );
-        }),
-      ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colorScheme.surface,
         showDragHandle: true,
@@ -195,77 +178,50 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: radiusMd),
+        shape: RoundedRectangleBorder(borderRadius: controlRadius),
       ),
       extensions: <ThemeExtension<dynamic>>[tokens],
     );
   }
 
-  /// Large, bold money figures paired with quiet labels.
-  static TextTheme _buildTextTheme(Color primary, Color muted) {
+  /// Type scale: 34 bold tabular big amount, 22 bold title, 16 semibold card title, 14 body, 12 medium label.
+  static TextTheme _buildTextTheme(Color primary, Color secondary) {
+    TextStyle base(double size, FontWeight weight, Color color,
+            {double letterSpacing = 0, List<FontFeature>? features}) =>
+        TextStyle(
+          fontFamily: _fontFamily,
+          fontFamilyFallback: _fontFallback,
+          fontSize: size.spMin,
+          fontWeight: weight,
+          letterSpacing: letterSpacing,
+          color: color,
+          fontFeatures: features,
+        );
+
     return TextTheme(
-      displaySmall: TextStyle(
-        fontSize: 32.spMin,
-        fontWeight: FontWeight.w800,
+      displaySmall: base(
+        34,
+        FontWeight.w700,
+        primary,
         letterSpacing: -0.5,
-        color: primary,
-        fontFeatures: const [FontFeature.tabularFigures()],
+        features: const [FontFeature.tabularFigures()],
       ),
-      headlineMedium: TextStyle(
-        fontSize: 24.spMin,
-        fontWeight: FontWeight.w700,
+      headlineMedium: base(
+        26,
+        FontWeight.w700,
+        primary,
         letterSpacing: -0.3,
-        color: primary,
-        fontFeatures: const [FontFeature.tabularFigures()],
+        features: const [FontFeature.tabularFigures()],
       ),
-      titleLarge: TextStyle(
-        fontSize: 20.spMin,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.2,
-        color: primary,
-      ),
-      titleMedium: TextStyle(
-        fontSize: 16.spMin,
-        fontWeight: FontWeight.w600,
-        color: primary,
-      ),
-      titleSmall: TextStyle(
-        fontSize: 14.spMin,
-        fontWeight: FontWeight.w600,
-        color: primary,
-      ),
-      bodyLarge: TextStyle(
-        fontSize: 16.spMin,
-        fontWeight: FontWeight.w400,
-        color: primary,
-      ),
-      bodyMedium: TextStyle(
-        fontSize: 14.spMin,
-        fontWeight: FontWeight.w400,
-        color: primary,
-      ),
-      bodySmall: TextStyle(
-        fontSize: 12.spMin,
-        fontWeight: FontWeight.w400,
-        color: muted,
-      ),
-      labelLarge: TextStyle(
-        fontSize: 14.spMin,
-        fontWeight: FontWeight.w600,
-        color: primary,
-      ),
-      labelMedium: TextStyle(
-        fontSize: 12.spMin,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.4,
-        color: muted,
-      ),
-      labelSmall: TextStyle(
-        fontSize: 11.spMin,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0.2,
-        color: muted,
-      ),
+      titleLarge: base(22, FontWeight.w700, primary, letterSpacing: -0.2),
+      titleMedium: base(16, FontWeight.w600, primary),
+      titleSmall: base(14, FontWeight.w600, primary),
+      bodyLarge: base(16, FontWeight.w400, primary),
+      bodyMedium: base(14, FontWeight.w400, primary),
+      bodySmall: base(12, FontWeight.w400, secondary),
+      labelLarge: base(14, FontWeight.w600, primary),
+      labelMedium: base(12, FontWeight.w500, secondary, letterSpacing: 0.2),
+      labelSmall: base(11, FontWeight.w500, secondary, letterSpacing: 0.2),
     );
   }
 }

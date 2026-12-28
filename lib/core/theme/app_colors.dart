@@ -1,36 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Single source of truth for Salary Planner colors.
-/// One primary emerald family, neutral surfaces, and semantic status colors.
+/// "Emerald Calm" color tokens for Salary Planner.
 class AppColors {
   const AppColors._();
 
   // Primary emerald
-  static const Color primaryLight = Color(0xFF0F766E);
-  static const Color primaryContainerLight = Color(0xFFCCFBF1);
-  static const Color onPrimaryContainerLight = Color(0xFF042F2E);
+  static const Color primaryLight = Color(0xFF047857);
+  static const Color onPrimaryLight = Color(0xFFFFFFFF);
+  static const Color primaryContainerLight = Color(0xFFD1FAE5);
+  static const Color onPrimaryContainerLight = Color(0xFF022C22);
 
-  static const Color primaryDark = Color(0xFF2DD4BF);
-  static const Color onPrimaryDark = Color(0xFF042F2E);
-  static const Color primaryContainerDark = Color(0xFF115E59);
-  static const Color onPrimaryContainerDark = Color(0xFFCCFBF1);
+  static const Color primaryDark = Color(0xFF34D399);
+  static const Color onPrimaryDark = Color(0xFF022C22);
+  static const Color primaryContainerDark = Color(0xFF064E3B);
+  static const Color onPrimaryContainerDark = Color(0xFFECF3EF);
 
   // Neutral surfaces
-  static const Color bgLight = Color(0xFFF8FAFC);
+  static const Color bgLight = Color(0xFFF6F8F7);
   static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceSubtleLight = Color(0xFFF1F5F9);
-  static const Color borderLight = Color(0xFFE2E8F0);
-  static const Color textPrimaryLight = Color(0xFF0F172A);
-  static const Color textSecondaryLight = Color(0xFF475569);
-  static const Color textMutedLight = Color(0xFF64748B);
+  static const Color surfaceSubtleLight = Color(0xFFEDF2EF);
+  static const Color borderLight = Color(0xFFE2E8E5);
+  static const Color textPrimaryLight = Color(0xFF111A16);
+  static const Color textSecondaryLight = Color(0xFF5B6B63);
 
-  static const Color bgDark = Color(0xFF0B1220);
-  static const Color surfaceDark = Color(0xFF111A2E);
-  static const Color surfaceSubtleDark = Color(0xFF1A253D);
-  static const Color borderDark = Color(0xFF24324F);
-  static const Color textPrimaryDark = Color(0xFFF1F5F9);
-  static const Color textSecondaryDark = Color(0xFFCBD5E1);
-  static const Color textMutedDark = Color(0xFF94A3B8);
+  static const Color bgDark = Color(0xFF0D1311);
+  static const Color surfaceDark = Color(0xFF161E1B);
+  static const Color surfaceSubtleDark = Color(0xFF1E2925);
+  static const Color borderDark = Color(0xFF27332E);
+  static const Color textPrimaryDark = Color(0xFFECF3EF);
+  static const Color textSecondaryDark = Color(0xFF9DB0A6);
 
   // Semantic
   static const Color successLight = Color(0xFF15803D);
@@ -48,14 +46,21 @@ class AppColors {
   static const Color errorDark = Color(0xFFF87171);
   static const Color errorBgDark = Color(0xFF450A0A);
 
-  // Bucket accents (harmonized with emerald primary)
-  static const Color essentialsLight = Color(0xFF475569);
-  static const Color savingsLight = Color(0xFF0F766E);
+  // Graph / bucket colors
+  static const Color essentialsLight = Color(0xFF4F46E5);
+  static const Color savingsLight = Color(0xFF059669);
   static const Color flexibleLight = Color(0xFFD97706);
 
-  static const Color essentialsDark = Color(0xFF94A3B8);
-  static const Color savingsDark = Color(0xFF2DD4BF);
+  static const Color essentialsDark = Color(0xFF818CF8);
+  static const Color savingsDark = Color(0xFF34D399);
   static const Color flexibleDark = Color(0xFFFBBF24);
+
+  /// The single app gradient — reserved for Splash and the main Home card.
+  static const LinearGradient heroGradient = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [Color(0xFF047857), Color(0xFF10B981)],
+  );
 }
 
 @immutable
@@ -73,6 +78,12 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.cardBorder,
     required this.surfaceSubtle,
     required this.textMuted,
+    required this.glassBlurSigma,
+    required this.glassTintTop,
+    required this.glassTintBottom,
+    required this.glassRimTopLeft,
+    required this.glassRimBottomRight,
+    required this.glassSolidFallback,
   });
 
   final Color essentials;
@@ -87,6 +98,12 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color cardBorder;
   final Color surfaceSubtle;
   final Color textMuted;
+  final double glassBlurSigma;
+  final Color glassTintTop;
+  final Color glassTintBottom;
+  final Color glassRimTopLeft;
+  final Color glassRimBottomRight;
+  final Color glassSolidFallback;
 
   static const light = AppThemeExtension(
     essentials: AppColors.essentialsLight,
@@ -100,7 +117,13 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     errorBg: AppColors.errorBgLight,
     cardBorder: AppColors.borderLight,
     surfaceSubtle: AppColors.surfaceSubtleLight,
-    textMuted: AppColors.textMutedLight,
+    textMuted: AppColors.textSecondaryLight,
+    glassBlurSigma: 20.0,
+    glassTintTop: Color(0xB3FFFFFF), // 70%
+    glassTintBottom: Color(0x80FFFFFF), // 50%
+    glassRimTopLeft: Color(0x99FFFFFF), // 60%
+    glassRimBottomRight: Color(0x1AE2E8E5), // 10%
+    glassSolidFallback: Color(0xFFFFFFFF),
   );
 
   static const dark = AppThemeExtension(
@@ -115,7 +138,13 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     errorBg: AppColors.errorBgDark,
     cardBorder: AppColors.borderDark,
     surfaceSubtle: AppColors.surfaceSubtleDark,
-    textMuted: AppColors.textMutedDark,
+    textMuted: AppColors.textSecondaryDark,
+    glassBlurSigma: 20.0,
+    glassTintTop: Color(0xAD161E1B), // 68%
+    glassTintBottom: Color(0x7A161E1B), // 48%
+    glassRimTopLeft: Color(0x47ECF3EF), // 28%
+    glassRimBottomRight: Color(0x0DECF3EF), // 5%
+    glassSolidFallback: Color(0xFF161E1B),
   );
 
   @override
@@ -132,6 +161,12 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? cardBorder,
     Color? surfaceSubtle,
     Color? textMuted,
+    double? glassBlurSigma,
+    Color? glassTintTop,
+    Color? glassTintBottom,
+    Color? glassRimTopLeft,
+    Color? glassRimBottomRight,
+    Color? glassSolidFallback,
   }) {
     return AppThemeExtension(
       essentials: essentials ?? this.essentials,
@@ -146,6 +181,12 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       cardBorder: cardBorder ?? this.cardBorder,
       surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
       textMuted: textMuted ?? this.textMuted,
+      glassBlurSigma: glassBlurSigma ?? this.glassBlurSigma,
+      glassTintTop: glassTintTop ?? this.glassTintTop,
+      glassTintBottom: glassTintBottom ?? this.glassTintBottom,
+      glassRimTopLeft: glassRimTopLeft ?? this.glassRimTopLeft,
+      glassRimBottomRight: glassRimBottomRight ?? this.glassRimBottomRight,
+      glassSolidFallback: glassSolidFallback ?? this.glassSolidFallback,
     );
   }
 
@@ -165,6 +206,15 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       cardBorder: Color.lerp(cardBorder, other.cardBorder, t)!,
       surfaceSubtle: Color.lerp(surfaceSubtle, other.surfaceSubtle, t)!,
       textMuted: Color.lerp(textMuted, other.textMuted, t)!,
+      glassBlurSigma:
+          glassBlurSigma + (other.glassBlurSigma - glassBlurSigma) * t,
+      glassTintTop: Color.lerp(glassTintTop, other.glassTintTop, t)!,
+      glassTintBottom: Color.lerp(glassTintBottom, other.glassTintBottom, t)!,
+      glassRimTopLeft: Color.lerp(glassRimTopLeft, other.glassRimTopLeft, t)!,
+      glassRimBottomRight:
+          Color.lerp(glassRimBottomRight, other.glassRimBottomRight, t)!,
+      glassSolidFallback:
+          Color.lerp(glassSolidFallback, other.glassSolidFallback, t)!,
     );
   }
 }

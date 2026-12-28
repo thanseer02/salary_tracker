@@ -1,6 +1,6 @@
 import 'package:flutter/animation.dart';
 
-/// 8pt spacing grid with 4pt half-step for tight inline gaps.
+/// 8pt spacing grid (8, 16, 24, 32) with 4pt half-step for tight inline gaps.
 class AppSpacing {
   const AppSpacing._();
 
@@ -12,19 +12,20 @@ class AppSpacing {
   static const double xl = 32;
   static const double xxl = 40;
 
+  static const double buttonHeight = 52;
+  static const double minTouchTarget = 48;
+
   /// Bottom clearance so scrollable content never hides behind the floating glass navbar.
   static const double navBarClearance = 104;
-
-  static const double minTouchTarget = 48;
 }
 
 class AppRadius {
   const AppRadius._();
 
   static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 16;
-  static const double xl = 20;
+  static const double md = 14;
+  static const double lg = 20;
+  static const double xl = 28;
   static const double pill = 999;
 }
 

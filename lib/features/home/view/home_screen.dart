@@ -221,14 +221,24 @@ class _BalanceHeroCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.lg.spMin),
-      child: AppCard(
+      child: Container(
+        padding: EdgeInsets.all(AppSpacing.md.spMin),
+        decoration: BoxDecoration(
+          gradient: AppColors.heroGradient,
+          borderRadius: BorderRadius.circular(AppRadius.lg.spMin),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(l10n.homeBalanceLabel.toUpperCase(), style: text.labelMedium),
+                Text(
+                  l10n.homeBalanceLabel.toUpperCase(),
+                  style: text.labelMedium?.copyWith(
+                    color: AppColors.onPrimaryLight.withValues(alpha: 0.85),
+                  ),
+                ),
                 AnimatedContainer(
                   duration: MediaQuery.disableAnimationsOf(context)
                       ? Duration.zero
@@ -279,7 +289,9 @@ class _BalanceHeroCard extends StatelessWidget {
             SizedBox(height: AppSpacing.xs.spMin),
             MoneyText(
               paise: ws?.balancePaise.abs() ?? 0,
-              style: text.displaySmall,
+              style: text.displaySmall?.copyWith(
+                color: AppColors.onPrimaryLight,
+              ),
             ),
             SizedBox(height: AppSpacing.xxs.spMin),
             Text(
@@ -288,7 +300,9 @@ class _BalanceHeroCard extends StatelessWidget {
                       CurrencyFormatter.formatPaise(ws.takeHomePaise),
                     )
                   : l10n.homeUnbalancedHint,
-              style: text.bodySmall,
+              style: text.bodySmall?.copyWith(
+                color: AppColors.onPrimaryLight.withValues(alpha: 0.85),
+              ),
             ),
             SizedBox(height: AppSpacing.md.spMin),
             ClipRRect(
