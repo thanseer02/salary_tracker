@@ -100,6 +100,12 @@ abstract class AppLocalizations {
   /// **'Salary Planner'**
   String get appTitle;
 
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
   /// No description provided for @navPlan.
   ///
   /// In en, this message translates to:
@@ -115,7 +121,7 @@ abstract class AppLocalizations {
   /// No description provided for @navWorksheet.
   ///
   /// In en, this message translates to:
-  /// **'Worksheet'**
+  /// **'Work'**
   String get navWorksheet;
 
   /// No description provided for @navReports.
@@ -123,6 +129,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reports'**
   String get navReports;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get homeTitle;
+
+  /// No description provided for @homeBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to assign'**
+  String get homeBalanceLabel;
+
+  /// No description provided for @homeIncomeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Income {amount} • 3 buckets set'**
+  String homeIncomeSummary(String amount);
+
+  /// No description provided for @homeSavingsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings Goal'**
+  String get homeSavingsGoal;
+
+  /// No description provided for @homeDailyFlex.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Flex'**
+  String get homeDailyFlex;
+
+  /// No description provided for @homePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days this month'**
+  String homePerDay(int days);
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeNoPendingBills.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up — no pending bills.'**
+  String get homeNoPendingBills;
+
+  /// No description provided for @homeQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get homeQuickActions;
+
+  /// No description provided for @homeActionSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Split'**
+  String get homeActionSplit;
+
+  /// No description provided for @homeActionWorksheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Worksheet'**
+  String get homeActionWorksheet;
+
+  /// No description provided for @homeActionReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get homeActionReport;
+
+  /// No description provided for @homeBalancedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every rupee has a purpose'**
+  String get homeBalancedHint;
+
+  /// No description provided for @homeUnbalancedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust allocations in Worksheet'**
+  String get homeUnbalancedHint;
+
+  /// No description provided for @homeDuePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String homeDuePrefix(String date);
 
   /// No description provided for @reportsTitle.
   ///
@@ -267,6 +363,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save Plan'**
   String get savePlan;
+
+  /// No description provided for @editSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Split'**
+  String get editSplit;
+
+  /// No description provided for @editIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Income'**
+  String get editIncome;
+
+  /// No description provided for @splitLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sliders always total 100%'**
+  String get splitLockedHint;
 
   /// No description provided for @planSaved.
   ///
@@ -601,8 +715,68 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingContinue.
   ///
   /// In en, this message translates to:
-  /// **'Continue to Planner'**
+  /// **'Continue'**
   String get onboardingContinue;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your monthly take-home salary?'**
+  String get onboardingStep1Title;
+
+  /// No description provided for @onboardingStep1Note.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored privately on this device. You can change it anytime.'**
+  String get onboardingStep1Note;
+
+  /// No description provided for @onboardingStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s your starting split'**
+  String get onboardingStep2Title;
+
+  /// No description provided for @onboardingStep2Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A balanced 52 / 24 / 24 starting point you can fine-tune later.'**
+  String get onboardingStep2Subtitle;
+
+  /// No description provided for @onboardingStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you saving for?'**
+  String get onboardingStep3Title;
+
+  /// No description provided for @onboardingStep3Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a simple 12-month goal to track your progress.'**
+  String get onboardingStep3Subtitle;
+
+  /// No description provided for @onboardingGoalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Fund'**
+  String get onboardingGoalHint;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Planning'**
+  String get onboardingStart;
 }
 
 class _AppLocalizationsDelegate

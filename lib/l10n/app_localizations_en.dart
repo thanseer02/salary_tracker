@@ -12,16 +12,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Salary Planner';
 
   @override
+  String get navHome => 'Home';
+
+  @override
   String get navPlan => 'Plan';
 
   @override
   String get navTracker => 'Tracker';
 
   @override
-  String get navWorksheet => 'Worksheet';
+  String get navWorksheet => 'Work';
 
   @override
   String get navReports => 'Reports';
+
+  @override
+  String get homeTitle => 'Overview';
+
+  @override
+  String get homeBalanceLabel => 'Left to assign';
+
+  @override
+  String homeIncomeSummary(String amount) {
+    return 'Income $amount • 3 buckets set';
+  }
+
+  @override
+  String get homeSavingsGoal => 'Savings Goal';
+
+  @override
+  String get homeDailyFlex => 'Daily Flex';
+
+  @override
+  String homePerDay(int days) {
+    return '$days days this month';
+  }
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeNoPendingBills => 'All caught up — no pending bills.';
+
+  @override
+  String get homeQuickActions => 'Quick Actions';
+
+  @override
+  String get homeActionSplit => 'Edit Split';
+
+  @override
+  String get homeActionWorksheet => 'Worksheet';
+
+  @override
+  String get homeActionReport => 'Report';
+
+  @override
+  String get homeBalancedHint => 'Every rupee has a purpose';
+
+  @override
+  String get homeUnbalancedHint => 'Adjust allocations in Worksheet';
+
+  @override
+  String homeDuePrefix(String date) {
+    return 'Due $date';
+  }
 
   @override
   String get reportsTitle => 'Monthly Reports';
@@ -102,6 +156,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savePlan => 'Save Plan';
+
+  @override
+  String get editSplit => 'Edit Split';
+
+  @override
+  String get editIncome => 'Edit Income';
+
+  @override
+  String get splitLockedHint => 'Sliders always total 100%';
 
   @override
   String get planSaved => 'Salary plan saved';
@@ -279,5 +342,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'ll split it into Essentials (52%), Savings (24%), and Flexible (24%). You can adjust anytime.';
 
   @override
-  String get onboardingContinue => 'Continue to Planner';
+  String get onboardingContinue => 'Continue';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingStep1Title => 'What\'s your monthly take-home salary?';
+
+  @override
+  String get onboardingStep1Note =>
+      'Stored privately on this device. You can change it anytime.';
+
+  @override
+  String get onboardingStep2Title => 'Here\'s your starting split';
+
+  @override
+  String get onboardingStep2Subtitle =>
+      'A balanced 52 / 24 / 24 starting point you can fine-tune later.';
+
+  @override
+  String get onboardingStep3Title => 'What are you saving for?';
+
+  @override
+  String get onboardingStep3Subtitle =>
+      'Set a simple 12-month goal to track your progress.';
+
+  @override
+  String get onboardingGoalHint => 'Emergency Fund';
+
+  @override
+  String get onboardingStart => 'Start Planning';
 }

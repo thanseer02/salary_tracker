@@ -448,21 +448,21 @@ class _BalanceHero extends StatelessWidget {
                             : worksheet.essentialsPaise
                                 .clamp(0, worksheet.takeHomePaise)
                                 .toInt(),
-                        child: Container(color: AppColors.essentials)),
+                        child: Container(color: context.tokens.essentials)),
                     Expanded(
                         flex: worksheet.takeHomePaise == 0
                             ? 1
                             : worksheet.plannedSavingsPaise
                                 .clamp(0, worksheet.takeHomePaise)
                                 .toInt(),
-                        child: Container(color: AppColors.savings)),
+                        child: Container(color: context.tokens.savings)),
                     Expanded(
                         flex: worksheet.takeHomePaise == 0
                             ? 1
                             : worksheet.flexiblePaise
                                 .clamp(0, worksheet.takeHomePaise)
                                 .toInt(),
-                        child: Container(color: AppColors.flexible))
+                        child: Container(color: context.tokens.flexible))
                   ]))),
           SizedBox(height: 8.spMin),
           Text('Essentials     Savings     Flexible',

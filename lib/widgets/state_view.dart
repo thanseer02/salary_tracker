@@ -1,9 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-import '../l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../utils/brand_colors.dart';
-import '../utils/styles.dart';
+import '../core/constants/design_tokens.dart';
+import '../core/theme/app_colors.dart';
+import '../core/widgets/empty_state.dart';
+import '../l10n/app_localizations.dart';
 
 class StateView extends StatelessWidget {
   const StateView({
@@ -24,7 +25,8 @@ class StateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final brand = context.brand;
+    final tokens = context.tokens;
+    final text = context.text;
 
     if (isLoading) {
       return const Center(child: CircularProgressIndicator());
@@ -33,18 +35,22 @@ class StateView extends StatelessWidget {
     if (errorMessage != null) {
       return Center(
         child: Padding(
-          padding: EdgeInsets.all(24.spMin),
+          padding: EdgeInsets.all(AppSpacing.lg.spMin),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.error_outline, size: 40.spMin, color: brand.danger),
-              SizedBox(height: 12.spMin),
+              Icon(
+                Icons.error_outline_rounded,
+                size: 40.spMin,
+                color: tokens.error,
+              ),
+              SizedBox(height: AppSpacing.sm.spMin),
               Text(
                 errorMessage!,
                 textAlign: TextAlign.center,
-                style: tsS14W400.copyWith(color: brand.onSurface),
+                style: text.bodyMedium,
               ),
-              SizedBox(height: 16.spMin),
+              SizedBox(height: AppSpacing.md.spMin),
               FilledButton(
                 onPressed: onRetry,
                 child: Text(l10n.retry),
@@ -56,15 +62,9 @@ class StateView extends StatelessWidget {
     }
 
     if (isEmpty) {
-      return Center(
-        child: Padding(
-          padding: EdgeInsets.all(24.spMin),
-          child: Text(
-            l10n.emptyStateMessage,
-            textAlign: TextAlign.center,
-            style: tsS14W400.copyWith(color: brand.onSurfaceVariant),
-          ),
-        ),
+      return EmptyState(
+        icon: Icons.inbox_outlined,
+        title: l10n.emptyStateMessage,
       );
     }
 

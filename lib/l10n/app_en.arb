@@ -1,10 +1,41 @@
 {
   "@@locale": "en",
   "appTitle": "Salary Planner",
+  "navHome": "Home",
   "navPlan": "Plan",
   "navTracker": "Tracker",
-  "navWorksheet": "Worksheet",
+  "navWorksheet": "Work",
   "navReports": "Reports",
+  "homeTitle": "Overview",
+  "homeBalanceLabel": "Left to assign",
+  "homeIncomeSummary": "Income {amount} • 3 buckets set",
+  "@homeIncomeSummary": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "homeSavingsGoal": "Savings Goal",
+  "homeDailyFlex": "Daily Flex",
+  "homePerDay": "{days} days this month",
+  "@homePerDay": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "homeSeeAll": "See all",
+  "homeNoPendingBills": "All caught up — no pending bills.",
+  "homeQuickActions": "Quick Actions",
+  "homeActionSplit": "Edit Split",
+  "homeActionWorksheet": "Worksheet",
+  "homeActionReport": "Report",
+  "homeBalancedHint": "Every rupee has a purpose",
+  "homeUnbalancedHint": "Adjust allocations in Worksheet",
+  "homeDuePrefix": "Due {date}",
+  "@homeDuePrefix": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
   "reportsTitle": "Monthly Reports",
   "generateReport": "Generate PDF Report",
   "generatingReport": "Generating report...",
@@ -48,6 +79,9 @@
   "realisticSavingsToggle": "Savings target not affordable? Set realistic amount",
   "realisticSavingsLabel": "Realistic Monthly Savings",
   "savePlan": "Save Plan",
+  "editSplit": "Edit Split",
+  "editIncome": "Edit Income",
+  "splitLockedHint": "Sliders always total 100%",
   "planSaved": "Salary plan saved",
   "trackerTitle": "12-Month Tracker",
   "goalNameLabel": "Goal Name",
@@ -119,5 +153,15 @@
   "onboardingTime": "Takes 30 seconds",
   "onboardingTitle": "Set your monthly take-home",
   "onboardingSubtitle": "We'll split it into Essentials (52%), Savings (24%), and Flexible (24%). You can adjust anytime.",
-  "onboardingContinue": "Continue to Planner"
+  "onboardingContinue": "Continue",
+  "onboardingSkip": "Skip",
+  "onboardingBack": "Back",
+  "onboardingStep1Title": "What's your monthly take-home salary?",
+  "onboardingStep1Note": "Stored privately on this device. You can change it anytime.",
+  "onboardingStep2Title": "Here's your starting split",
+  "onboardingStep2Subtitle": "A balanced 52 / 24 / 24 starting point you can fine-tune later.",
+  "onboardingStep3Title": "What are you saving for?",
+  "onboardingStep3Subtitle": "Set a simple 12-month goal to track your progress.",
+  "onboardingGoalHint": "Emergency Fund",
+  "onboardingStart": "Start Planning"
 }

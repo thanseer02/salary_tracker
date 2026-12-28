@@ -4,8 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/design_tokens.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../utils/brand_colors.dart';
-import '../../../utils/styles.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.onFinished});
@@ -28,76 +26,86 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final brand = context.brand;
+    final colors = context.colors;
     final tokens = context.tokens;
+    final text = context.text;
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
 
     return Scaffold(
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg.spMin,
-            vertical: AppSpacing.xxl.spMin,
+            horizontal: AppSpacing.md.spMin,
+            vertical: AppSpacing.xl.spMin,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              SizedBox(height: AppSpacing.xxl.spMin),
-              Column(
-                children: [
-                  Container(
-                    width: 96.spMin,
-                    height: 96.spMin,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24.spMin),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [tokens.savings, brand.primary],
+              SizedBox(height: AppSpacing.xl.spMin),
+              TweenAnimationBuilder<double>(
+                tween: Tween<double>(begin: 0.92, end: 1),
+                duration: disableAnimations ? Duration.zero : AppDurations.slow,
+                curve: AppCurves.easeOut,
+                builder: (context, scale, child) {
+                  return Transform.scale(
+                    scale: scale,
+                    child: child,
+                  );
+                },
+                child: Column(
+                  children: [
+                    Container(
+                      width: 96.spMin,
+                      height: 96.spMin,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(AppRadius.xl.spMin),
+                        boxShadow: [
+                          BoxShadow(
+                            color: colors.primary.withValues(alpha: 0.22),
+                            blurRadius: 24.spMin,
+                            offset: Offset(0, 10.spMin),
+                          ),
+                        ],
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: brand.primary.withOpacity(0.28),
-                          blurRadius: 32.spMin,
-                          offset: Offset(0, 12.spMin),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(AppRadius.xl.spMin),
+                        child: Image.asset(
+                          'assets/icon/app_icon.png',
+                          fit: BoxFit.cover,
+                          semanticLabel: l10n.appTitle,
                         ),
-                      ],
+                      ),
                     ),
-                    child: Icon(
-                      Icons.account_balance_wallet_outlined,
-                      size: 48.spMin,
-                      color: brand.onPrimary,
+                    SizedBox(height: AppSpacing.md.spMin),
+                    Text(
+                      l10n.appTitle,
+                      style: text.headlineMedium,
                     ),
-                  ),
-                  SizedBox(height: AppSpacing.lg.spMin),
-                  Text(
-                    l10n.appTitle,
-                    style: tsS22W700.copyWith(color: brand.onSurface),
-                  ),
-                  SizedBox(height: AppSpacing.xs.spMin),
-                  Text(
-                    l10n.splashTagline,
-                    style: tsS16W600.copyWith(color: brand.onSurfaceVariant),
-                  ),
-                ],
+                    SizedBox(height: AppSpacing.xxs.spMin),
+                    Text(
+                      l10n.splashTagline,
+                      style: text.bodyMedium?.copyWith(color: tokens.textMuted),
+                    ),
+                  ],
+                ),
               ),
               Column(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(999.spMin),
+                    borderRadius: BorderRadius.circular(AppRadius.pill.spMin),
                     child: SizedBox(
-                      width: 40.spMin,
+                      width: 48.spMin,
                       height: 4.spMin,
                       child: LinearProgressIndicator(
-                        value: 0.5,
                         backgroundColor: tokens.surfaceSubtle,
-                        color: brand.primary,
+                        color: colors.primary,
                       ),
                     ),
                   ),
-                  SizedBox(height: AppSpacing.sm.spMin),
+                  SizedBox(height: AppSpacing.xs.spMin),
                   Text(
                     l10n.splashFooter,
-                    style: tsS12W400.copyWith(color: brand.onSurfaceVariant),
+                    style: text.bodySmall,
                   ),
                 ],
               ),

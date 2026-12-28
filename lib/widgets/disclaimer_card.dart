@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-import '../l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../utils/brand_colors.dart';
-import '../utils/styles.dart';
+import '../core/constants/design_tokens.dart';
+import '../core/theme/app_colors.dart';
+import '../l10n/app_localizations.dart';
 
 class DisclaimerCard extends StatelessWidget {
   const DisclaimerCard({super.key});
@@ -11,36 +11,37 @@ class DisclaimerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final brand = context.brand;
+    final tokens = context.tokens;
+    final text = context.text;
 
     return Container(
-      padding: EdgeInsets.all(12.spMin),
+      padding: EdgeInsets.all(AppSpacing.sm.spMin),
       decoration: BoxDecoration(
-        color: brand.surfaceContainer,
-        borderRadius: BorderRadius.circular(12.spMin),
-        border: Border.all(color: brand.outlineVariant),
+        color: tokens.surfaceSubtle,
+        borderRadius: BorderRadius.circular(AppRadius.md.spMin),
+        border: Border.all(color: tokens.cardBorder),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            Icons.info_outline,
-            size: 18.spMin,
-            color: brand.secondary,
+            Icons.info_outline_rounded,
+            size: 16.spMin,
+            color: tokens.textMuted,
           ),
-          SizedBox(width: 10.spMin),
+          SizedBox(width: AppSpacing.xs.spMin),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   l10n.disclaimerTitle,
-                  style: tsS12W600.copyWith(color: brand.onSurface),
+                  style: text.labelMedium,
                 ),
-                SizedBox(height: 2.spMin),
+                SizedBox(height: AppSpacing.xxs.spMin),
                 Text(
                   l10n.disclaimerBody,
-                  style: tsS12W400.copyWith(color: brand.onSurfaceVariant),
+                  style: text.bodySmall,
                 ),
               ],
             ),

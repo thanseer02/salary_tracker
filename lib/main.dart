@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +9,7 @@ import 'core/constants/design_tokens.dart';
 import 'core/database/app_database.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/glass_surface.dart';
+import 'features/home/view/home_screen.dart';
 import 'features/onboarding/view/onboarding_screen.dart';
 import 'features/onboarding/view/splash_screen.dart';
 import 'features/plan/data/salary_plan_data_source.dart';
@@ -184,17 +186,24 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _currentIndex = 0;
 
-  static const _screens = <Widget>[
-    SalaryPlanScreen(),
-    TrackerScreen(),
-    WorksheetScreen(),
-    ReportScreen(),
-  ];
+  void _setTab(int index) {
+    if (_currentIndex == index) return;
+    HapticFeedback.selectionClick();
+    setState(() => _currentIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final screens = <Widget>[
+      HomeScreen(onNavigateTab: _setTab),
+      const SalaryPlanScreen(),
+      const TrackerScreen(),
+      const WorksheetScreen(),
+      const ReportScreen(),
+    ];
     final titles = [
+      l10n.homeTitle,
       l10n.salaryPlanTitle,
       l10n.trackerTitle,
       l10n.worksheetTitle,
@@ -214,6 +223,7 @@ class _HomeShellState extends State<HomeShell> {
                   : Icons.dark_mode_outlined,
             ),
             onPressed: () {
+              HapticFeedback.lightImpact();
               context
                   .read<ThemeProvider>()
                   .toggleTheme(Theme.of(context).brightness);
@@ -227,44 +237,44 @@ class _HomeShellState extends State<HomeShell> {
             : AppDurations.fast,
         child: KeyedSubtree(
           key: ValueKey<int>(_currentIndex),
-          child: _screens[_currentIndex],
+          child: screens[_currentIndex],
         ),
       ),
       bottomNavigationBar: SafeArea(
         minimum: EdgeInsets.fromLTRB(
-          AppSpacing.lg.spMin,
-          0,
-          AppSpacing.lg.spMin,
           AppSpacing.md.spMin,
+          0,
+          AppSpacing.md.spMin,
+          AppSpacing.sm.spMin,
         ),
         child: GlassSurface(
           child: NavigationBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
             selectedIndex: _currentIndex,
-            labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
-            onDestinationSelected: (index) {
-              setState(() => _currentIndex = index);
-            },
+            onDestinationSelected: _setTab,
             destinations: [
               NavigationDestination(
-                icon: const Icon(Icons.pie_chart_outline),
-                selectedIcon: const Icon(Icons.pie_chart),
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home_rounded),
+                label: l10n.navHome,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.pie_chart_outline_rounded),
+                selectedIcon: const Icon(Icons.pie_chart_rounded),
                 label: l10n.navPlan,
               ),
               NavigationDestination(
                 icon: const Icon(Icons.calendar_month_outlined),
-                selectedIcon: const Icon(Icons.calendar_month),
+                selectedIcon: const Icon(Icons.calendar_month_rounded),
                 label: l10n.navTracker,
               ),
               NavigationDestination(
                 icon: const Icon(Icons.receipt_long_outlined),
-                selectedIcon: const Icon(Icons.receipt_long),
+                selectedIcon: const Icon(Icons.receipt_long_rounded),
                 label: l10n.navWorksheet,
               ),
               NavigationDestination(
                 icon: const Icon(Icons.picture_as_pdf_outlined),
-                selectedIcon: const Icon(Icons.picture_as_pdf),
+                selectedIcon: const Icon(Icons.picture_as_pdf_rounded),
                 label: l10n.navReports,
               ),
             ],
