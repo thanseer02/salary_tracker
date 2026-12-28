@@ -379,6 +379,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toggleThemeTooltip => 'Toggle light/dark theme';
 
   @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsAccentColor => 'Accent Color';
+
+  @override
+  String get accentEmerald => 'Emerald';
+
+  @override
+  String get accentOcean => 'Ocean';
+
+  @override
+  String get accentViolet => 'Violet';
+
+  @override
+  String get accentRose => 'Rose';
+
+  @override
   String get splashTagline => 'Every rupee has a purpose';
 
   @override

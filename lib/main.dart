@@ -8,7 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/constants/design_tokens.dart';
 import 'core/database/app_database.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/emerald_blob_background.dart';
 import 'core/widgets/glass_nav_bar.dart';
+import 'core/widgets/glass_surface.dart';
 import 'features/home/view/home_screen.dart';
 import 'features/onboarding/view/onboarding_screen.dart';
 import 'features/onboarding/view/splash_screen.dart';
@@ -19,6 +21,10 @@ import 'features/plan/viewmodel/salary_plan_viewmodel.dart';
 import 'features/report/repository/report_repository.dart';
 import 'features/report/view/report_screen.dart';
 import 'features/report/viewmodel/report_viewmodel.dart';
+import 'features/settings/data/settings_data_source.dart';
+import 'features/settings/repository/settings_repository.dart';
+import 'features/settings/view/settings_screen.dart';
+import 'features/settings/viewmodel/theme_viewmodel.dart';
 import 'features/tracker/data/tracker_data_source.dart';
 import 'features/tracker/repository/tracker_repository.dart';
 import 'features/tracker/view/tracker_screen.dart';
@@ -28,7 +34,6 @@ import 'features/worksheet/repository/worksheet_repository.dart';
 import 'features/worksheet/view/worksheet_screen.dart';
 import 'features/worksheet/viewmodel/worksheet_viewmodel.dart';
 import 'utils/routes.dart';
-import 'widgets/theme_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,8 +62,13 @@ class SalaryPlannerApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<ThemeProvider>(
-          create: (_) => ThemeProvider(prefs),
+        Provider<SettingsRepository>(
+          create: (_) => SettingsRepositoryImpl(
+            SharedPreferencesSettingsDataSource(prefs),
+          ),
+        ),
+        ChangeNotifierProvider<ThemeViewModel>(
+          create: (ctx) => ThemeViewModel(ctx.read<SettingsRepository>()),
         ),
         Provider<SalaryPlanRepository>(
           create: (_) => SalaryPlanRepositoryImpl(
@@ -107,18 +117,20 @@ class SalaryPlannerApp extends StatelessWidget {
         designSize: const Size(428, 926),
         minTextAdapt: true,
         builder: (context, _) {
-          final themeProvider = context.watch<ThemeProvider>();
+          final themeVm = context.watch<ThemeViewModel>();
           return MaterialApp(
             debugShowCheckedModeBanner: false,
             onGenerateTitle: (ctx) => AppLocalizations.of(ctx)!.appTitle,
-            theme: AppTheme.light(),
-            darkTheme: AppTheme.dark(),
-            themeMode: themeProvider.themeMode,
+            theme: AppTheme.light(themeVm.accent),
+            darkTheme: AppTheme.dark(themeVm.accent),
+            themeMode: themeVm.themeMode,
+            themeAnimationDuration: AppDurations.normal,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: const [Locale('en')],
             initialRoute: AppRoutes.home,
             routes: {
               AppRoutes.home: (_) => _AppEntryGate(prefs: prefs),
+              AppRoutes.settings: (_) => const SettingsScreen(),
             },
           );
         },
@@ -210,66 +222,64 @@ class _HomeShellState extends State<HomeShell> {
       l10n.reportsTitle,
     ];
 
-    return Scaffold(
-      extendBody: true,
-      appBar: AppBar(
-        title: Text(titles[_currentIndex]),
-        actions: [
-          IconButton(
-            tooltip: l10n.toggleThemeTooltip,
-            icon: Icon(
-              Theme.of(context).brightness == Brightness.dark
-                  ? Icons.light_mode_outlined
-                  : Icons.dark_mode_outlined,
+    return EmeraldBlobBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBody: true,
+        extendBodyBehindAppBar: true,
+        appBar: GlassAppBar(
+          title: titles[_currentIndex],
+          actions: [
+            IconButton(
+              tooltip: l10n.settingsTitle,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                Navigator.of(context).pushNamed(AppRoutes.settings);
+              },
             ),
-            onPressed: () {
-              HapticFeedback.lightImpact();
-              context
-                  .read<ThemeProvider>()
-                  .toggleTheme(Theme.of(context).brightness);
-            },
-          ),
-        ],
-      ),
-      body: AnimatedSwitcher(
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : AppDurations.fast,
-        child: KeyedSubtree(
-          key: ValueKey<int>(_currentIndex),
-          child: screens[_currentIndex],
+          ],
         ),
-      ),
-      bottomNavigationBar: GlassNavBar(
-        currentIndex: _currentIndex,
-        onTap: _setTab,
-        items: [
-          NavItem(
-            icon: Icons.home_outlined,
-            activeIcon: Icons.home_rounded,
-            label: l10n.navHome,
+        body: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : AppDurations.fast,
+          child: KeyedSubtree(
+            key: ValueKey<int>(_currentIndex),
+            child: screens[_currentIndex],
           ),
-          NavItem(
-            icon: Icons.pie_chart_outline_rounded,
-            activeIcon: Icons.pie_chart_rounded,
-            label: l10n.navPlan,
-          ),
-          NavItem(
-            icon: Icons.calendar_month_outlined,
-            activeIcon: Icons.calendar_month_rounded,
-            label: l10n.navTracker,
-          ),
-          NavItem(
-            icon: Icons.receipt_long_outlined,
-            activeIcon: Icons.receipt_long_rounded,
-            label: l10n.navWorksheet,
-          ),
-          NavItem(
-            icon: Icons.picture_as_pdf_outlined,
-            activeIcon: Icons.picture_as_pdf_rounded,
-            label: l10n.navReports,
-          ),
-        ],
+        ),
+        bottomNavigationBar: GlassNavBar(
+          currentIndex: _currentIndex,
+          onTap: _setTab,
+          items: [
+            NavItem(
+              icon: Icons.home_outlined,
+              activeIcon: Icons.home_rounded,
+              label: l10n.navHome,
+            ),
+            NavItem(
+              icon: Icons.pie_chart_outline_rounded,
+              activeIcon: Icons.pie_chart_rounded,
+              label: l10n.navPlan,
+            ),
+            NavItem(
+              icon: Icons.calendar_month_outlined,
+              activeIcon: Icons.calendar_month_rounded,
+              label: l10n.navTracker,
+            ),
+            NavItem(
+              icon: Icons.receipt_long_outlined,
+              activeIcon: Icons.receipt_long_rounded,
+              label: l10n.navWorksheet,
+            ),
+            NavItem(
+              icon: Icons.picture_as_pdf_outlined,
+              activeIcon: Icons.picture_as_pdf_rounded,
+              label: l10n.navReports,
+            ),
+          ],
+        ),
       ),
     );
   }

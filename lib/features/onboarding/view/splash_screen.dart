@@ -27,12 +27,13 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = context.colors;
+    final tokens = context.tokens;
     final text = context.text;
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
 
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(gradient: AppColors.heroGradient),
+        decoration: BoxDecoration(gradient: tokens.heroGradient),
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(
@@ -84,14 +85,15 @@ class _SplashScreenState extends State<SplashScreen> {
                       Text(
                         l10n.appTitle,
                         style: text.headlineMedium?.copyWith(
-                          color: AppColors.onPrimaryLight,
+                          color: AppColors.onHeroGradient,
                         ),
                       ),
                       SizedBox(height: AppSpacing.xxs.spMin),
                       Text(
                         l10n.splashTagline,
                         style: text.bodyMedium?.copyWith(
-                          color: AppColors.onPrimaryLight.withValues(alpha: 0.85),
+                          color:
+                              AppColors.onHeroGradient.withValues(alpha: 0.85),
                         ),
                       ),
                     ],
@@ -106,8 +108,8 @@ class _SplashScreenState extends State<SplashScreen> {
                         height: 4.spMin,
                         child: LinearProgressIndicator(
                           backgroundColor:
-                              AppColors.onPrimaryLight.withValues(alpha: 0.25),
-                          color: AppColors.onPrimaryLight,
+                              AppColors.onHeroGradient.withValues(alpha: 0.25),
+                          color: AppColors.onHeroGradient,
                         ),
                       ),
                     ),
@@ -115,7 +117,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     Text(
                       l10n.splashFooter,
                       style: text.bodySmall?.copyWith(
-                        color: AppColors.onPrimaryLight.withValues(alpha: 0.8),
+                        color: AppColors.onHeroGradient.withValues(alpha: 0.8),
                       ),
                     ),
                   ],

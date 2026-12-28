@@ -4,27 +4,28 @@ import 'package:material_ui/material_ui.dart';
 import '../constants/design_tokens.dart';
 import 'app_colors.dart';
 
-/// "Emerald Calm" Material 3 ThemeData (light & dark).
+/// Material 3 ThemeData (light & dark) parameterized by [AppAccent].
 class AppTheme {
   const AppTheme._();
 
   static const String _fontFamily = 'Plus Jakarta Sans';
   static const List<String> _fontFallback = ['Noto Sans', 'Roboto', 'sans-serif'];
 
-  static ThemeData light() {
-    const tokens = AppThemeExtension.light;
-    const colorScheme = ColorScheme(
+  static ThemeData light([AppAccent accent = AppAccent.emerald]) {
+    final p = AppAccentPalette.of(accent);
+    final tokens = AppThemeExtension.lightFor(accent);
+    final colorScheme = ColorScheme(
       brightness: Brightness.light,
-      primary: AppColors.primaryLight,
-      onPrimary: AppColors.onPrimaryLight,
-      primaryContainer: AppColors.primaryContainerLight,
-      onPrimaryContainer: AppColors.onPrimaryContainerLight,
-      secondary: AppColors.primaryLight,
-      onSecondary: AppColors.onPrimaryLight,
+      primary: p.primaryLight,
+      onPrimary: p.onPrimaryLight,
+      primaryContainer: p.primaryContainerLight,
+      onPrimaryContainer: p.onPrimaryContainerLight,
+      secondary: p.primaryLight,
+      onSecondary: p.onPrimaryLight,
       secondaryContainer: AppColors.surfaceSubtleLight,
       onSecondaryContainer: AppColors.textPrimaryLight,
       error: AppColors.errorLight,
-      onError: Color(0xFFFFFFFF),
+      onError: const Color(0xFFFFFFFF),
       errorContainer: AppColors.errorBgLight,
       onErrorContainer: AppColors.errorLight,
       surface: AppColors.surfaceLight,
@@ -32,7 +33,7 @@ class AppTheme {
       onSurfaceVariant: AppColors.textSecondaryLight,
       outline: AppColors.borderLight,
       outlineVariant: AppColors.borderLight,
-      shadow: Color(0xFF111A16),
+      shadow: const Color(0xFF111A16),
     );
 
     return _buildTheme(
@@ -44,16 +45,17 @@ class AppTheme {
     );
   }
 
-  static ThemeData dark() {
-    const tokens = AppThemeExtension.dark;
-    const colorScheme = ColorScheme(
+  static ThemeData dark([AppAccent accent = AppAccent.emerald]) {
+    final p = AppAccentPalette.of(accent);
+    final tokens = AppThemeExtension.darkFor(accent);
+    final colorScheme = ColorScheme(
       brightness: Brightness.dark,
-      primary: AppColors.primaryDark,
-      onPrimary: AppColors.onPrimaryDark,
-      primaryContainer: AppColors.primaryContainerDark,
-      onPrimaryContainer: AppColors.onPrimaryContainerDark,
-      secondary: AppColors.primaryDark,
-      onSecondary: AppColors.onPrimaryDark,
+      primary: p.primaryDark,
+      onPrimary: p.onPrimaryDark,
+      primaryContainer: p.primaryContainerDark,
+      onPrimaryContainer: p.onPrimaryContainerDark,
+      secondary: p.primaryDark,
+      onSecondary: p.onPrimaryDark,
       secondaryContainer: AppColors.surfaceSubtleDark,
       onSecondaryContainer: AppColors.textPrimaryDark,
       error: AppColors.errorDark,
@@ -65,7 +67,7 @@ class AppTheme {
       onSurfaceVariant: AppColors.textSecondaryDark,
       outline: AppColors.borderDark,
       outlineVariant: AppColors.borderDark,
-      shadow: Color(0xFF000000),
+      shadow: const Color(0xFF000000),
     );
 
     return _buildTheme(
@@ -184,7 +186,6 @@ class AppTheme {
     );
   }
 
-  /// Type scale: 34 bold tabular big amount, 22 bold title, 16 semibold card title, 14 body, 12 medium label.
   static TextTheme _buildTextTheme(Color primary, Color secondary) {
     TextStyle base(double size, FontWeight weight, Color color,
             {double letterSpacing = 0, List<FontFeature>? features}) =>

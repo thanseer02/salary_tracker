@@ -1,0 +1,204 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/constants/design_tokens.dart';
+import '../../../core/currency_formatter.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/money_text.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../worksheet/model/monthly_worksheet.dart';
+
+class HomeBalanceHeroCard extends StatelessWidget {
+  const HomeBalanceHeroCard({
+    super.key,
+    required this.worksheet,
+    required this.onTap,
+  });
+
+  final MonthlyWorksheet? worksheet;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final tokens = context.tokens;
+    final text = context.text;
+
+    final ws = worksheet;
+    final isBalanced = ws?.isBalanced ?? true;
+    final isOver = ws?.isOverBudget ?? false;
+    final accent = isBalanced
+        ? tokens.success
+        : (isOver ? tokens.error : tokens.warning);
+    final accentBg = isBalanced
+        ? tokens.successBg
+        : (isOver ? tokens.errorBg : tokens.warningBg);
+
+    final total = (ws?.takeHomePaise ?? 0).clamp(1, 1 << 62);
+    final essFlex = ((ws?.essentialsPaise ?? 0) * 100 ~/ total).clamp(1, 100);
+    final savFlex = ((ws?.plannedSavingsPaise ?? 0) * 100 ~/ total).clamp(1, 100);
+    final flxFlex = ((ws?.flexiblePaise ?? 0) * 100 ~/ total).clamp(1, 100);
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppRadius.lg.spMin),
+      child: Container(
+        padding: EdgeInsets.all(AppSpacing.md.spMin),
+        decoration: BoxDecoration(
+          gradient: tokens.heroGradient,
+          borderRadius: BorderRadius.circular(AppRadius.lg.spMin),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.homeBalanceLabel.toUpperCase(),
+                  style: text.labelMedium?.copyWith(
+                    color: AppColors.onHeroGradient.withValues(alpha: 0.85),
+                  ),
+                ),
+                AnimatedContainer(
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : AppDurations.fast,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs.spMin,
+                    vertical: AppSpacing.xxs.spMin,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accentBg,
+                    borderRadius: BorderRadius.circular(AppRadius.pill.spMin),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        isBalanced
+                            ? Icons.check_circle_rounded
+                            : Icons.info_rounded,
+                        size: 14.spMin,
+                        color: accent,
+                      ),
+                      SizedBox(width: AppSpacing.xxs.spMin),
+                      Text(
+                        isBalanced
+                            ? l10n.everyRupeeHasPurpose
+                            : (isOver
+                                ? l10n.overBudgetAmount(
+                                    CurrencyFormatter.formatPaise(
+                                      ws!.balancePaise.abs(),
+                                    ),
+                                  )
+                                : l10n.remainingAmount(
+                                    CurrencyFormatter.formatPaise(
+                                      ws!.balancePaise,
+                                    ),
+                                  )),
+                        style: text.labelSmall?.copyWith(
+                          color: accent,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: AppSpacing.xs.spMin),
+            MoneyText(
+              paise: ws?.balancePaise.abs() ?? 0,
+              style: text.displaySmall?.copyWith(
+                color: AppColors.onHeroGradient,
+              ),
+            ),
+            SizedBox(height: AppSpacing.xxs.spMin),
+            Text(
+              ws != null
+                  ? l10n.homeIncomeSummary(
+                      CurrencyFormatter.formatPaise(ws.takeHomePaise),
+                    )
+                  : l10n.homeUnbalancedHint,
+              style: text.bodySmall?.copyWith(
+                color: AppColors.onHeroGradient.withValues(alpha: 0.85),
+              ),
+            ),
+            SizedBox(height: AppSpacing.md.spMin),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.pill.spMin),
+              child: SizedBox(
+                height: 8.spMin,
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: essFlex,
+                      child: Container(color: tokens.essentials),
+                    ),
+                    Expanded(
+                      flex: savFlex,
+                      child: Container(color: tokens.savings),
+                    ),
+                    Expanded(
+                      flex: flxFlex,
+                      child: Container(color: tokens.flexible),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class HomeBillRow extends StatelessWidget {
+  const HomeBillRow({super.key, required this.bill});
+
+  final UpcomingBill bill;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final text = context.text;
+    final tokens = context.tokens;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs.spMin,
+        vertical: AppSpacing.sm.spMin,
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 36.spMin,
+            height: 36.spMin,
+            decoration: BoxDecoration(
+              color: tokens.surfaceSubtle,
+              borderRadius: BorderRadius.circular(AppRadius.sm.spMin),
+            ),
+            child: Icon(
+              Icons.receipt_outlined,
+              size: 18.spMin,
+              color: tokens.textMuted,
+            ),
+          ),
+          SizedBox(width: AppSpacing.sm.spMin),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(bill.name, style: text.titleSmall),
+                Text(l10n.homeDuePrefix(bill.dueDate), style: text.bodySmall),
+              ],
+            ),
+          ),
+          MoneyText(paise: bill.amountPaise, style: text.titleSmall),
+        ],
+      ),
+    );
+  }
+}
